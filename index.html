@@ -417,7 +417,6 @@ h2.sub{font-size:clamp(22px,2.8vw,30px);margin:36px 0 10px}
 </section>
 <section class="view" id="v-lineup">
   <div class="pagehead"><h2>Lineup Manager</h2></div>
-  <p class="demo luintro">Build two lineups of up to five lines to see who is favoured.</p>
   <div class="lucols"><div class="lubox" id="luA"></div><div class="luvs">vs</div><div class="lubox" id="luB"></div></div>
   <div id="luRes"></div>
 </section>
@@ -427,10 +426,10 @@ h2.sub{font-size:clamp(22px,2.8vw,30px);margin:36px 0 10px}
   <div class="career" id="career"></div>
   <div class="pgrid">
     <div class="pleft">
-      <div class="box sbox"><h3>SR history</h3><svg id="chart" role="img" aria-label="SR history"></svg></div>
-      <div class="box sbox"><h3>Matchups</h3><div id="mustat"></div></div>
-      <div class="box sbox pwbox"><div class="pwtabs" role="tablist"><button type="button" role="tab" data-pw="with" aria-selected="true">Played with</button><button type="button" role="tab" data-pw="against" aria-selected="false">Played against</button></div><div id="pwlist"></div></div>
-      <div class="box sbox"><h3 id="sibH">Regiment</h3><div id="sibs"></div></div>
+      <div class="box sbx"><h3>SR history</h3><svg id="chart" role="img" aria-label="SR history"></svg></div>
+      <div class="box sbx"><h3>Matchups</h3><div id="mustat"></div></div>
+      <div class="box sbx pwbox"><div class="pwtabs" role="tablist"><button type="button" role="tab" data-pw="with" aria-selected="true">Played with</button><button type="button" role="tab" data-pw="against" aria-selected="false">Played against</button></div><div id="pwlist"></div></div>
+      <div class="box sbx"><h3 id="sibH">Regiment</h3><div id="sibs"></div></div>
     </div>
     <div class="pright"><div class="box hbox"><div class="hhead"><h3>Battle history</h3><div id="hsum" class="hsum"></div></div><div id="mhc" class="hcs"></div></div></div>
   </div>
@@ -496,8 +495,8 @@ h2.sub{font-size:clamp(22px,2.8vw,30px);margin:36px 0 10px}
   <div class="nhead" id="nhead"></div>
   <div class="career" id="ncareer"></div>
   <div class="cols ncols">
-    <div class="box"><h3>SR history</h3><p class="demo" style="margin:-4px 0 8px">Average SR of the nation's ranked regiments, every two weeks</p><svg id="nchart" role="img" aria-label="Nation SR history"></svg></div>
-    <div class="box"><h3>Recent battles</h3><div id="nmatches"></div></div>
+    <div class="box sbx"><h3>SR history</h3><p class="demo nchn">Average SR of its ranked lines after each battle</p><svg id="nchart" role="img" aria-label="Nation SR history"></svg></div>
+    <div class="box sbx nrb"><h3>Recent battles</h3><div id="nmatches"></div></div>
   </div>
   <div id="ncorps"></div>
 </section>
@@ -626,7 +625,7 @@ tr.gsub td:first-child{padding-left:28px}.fusl{color:var(--mute);font-style:ital
       <p class="demo"><b>Fusilier lines</b> are recorded in battles but never ranked. <b>Corps lines</b> (run by a corps rather than a regiment) work the same way. <b>Cavalry and artillery</b> are recorded in battles but not counted at all. Pick the type when you add a new line.</p>
       <p class="demo">Always check the numbers before saving.</p>
     </div>
-    <div id="review"><div class="exshot"><h3>What a good screenshot looks like</h3><img src="img/example-scoreboard.webp" alt="Example end-of-battle scoreboard showing both armies, their ticket totals and every line" width="1247" height="528" loading="lazy"><ul><li>Take it at the <b>end of the battle</b> with the scoreboard open.</li><li>Both <b>army ticket totals</b> (next to the laurel) must be visible.</li><li>Every line&#39;s <b>name, rankers</b> (e.g. 26/27) and <b>score</b> must show, with no rows cut off.</li><li>Use the <b>whole scoreboard</b>: don&#39;t crop it or cover it with other windows.</li></ul></div></div>
+    <div id="review"><div class="exshot"><h3>What a good screenshot looks like</h3><img src="img/example-scoreboard.webp" alt="Example end-of-battle scoreboard showing both armies, their ticket totals and every line" width="1247" height="528" loading="lazy"><ul><li>Take it at the <b>end of the battle</b> with the scoreboard open.</li><li>Both <b>army ticket totals</b> must be visible.</li><li>Every line&#39;s <b>name, rankers</b> (e.g. 26/27) and <b>score</b> must show, with no rows cut off.</li><li>Use the <b>whole scoreboard</b>: don&#39;t crop it or cover it with other windows.</li></ul></div></div>
   </div>
 </section>
 
@@ -880,14 +879,14 @@ tr.gsub td:first-child{padding-left:28px}.fusl{color:var(--mute);font-style:ital
 /* ---- line page, tracker style ---- */
 #v-reg .career{grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:8px;margin-top:14px}#v-reg .career>div{padding:10px 12px}#v-reg .career small{font-size:10px}#v-reg .career b{font-size:20px}
 .pgrid{grid-template-columns:minmax(300px,.72fr) minmax(0,1.6fr);gap:16px;margin-top:16px}
-.pleft{gap:14px}.sbox{padding:14px}.sbox h3{font-size:14px;margin-bottom:10px;padding-left:10px;border-left:3px solid var(--gold);line-height:1.1}
-.sbox #chart{height:190px}
+.pleft{gap:14px}.sbx{padding:14px}.sbx h3{font-size:14px;margin-bottom:10px;padding-left:10px;border-left:3px solid var(--gold);line-height:1.1}
+.sbx #chart{height:190px}
 .mus{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px}.mus>div{background:#1d1d1c;border-radius:6px;padding:8px 10px;min-width:0}.mus small{display:block;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--mute)}.mus b{display:block;font-size:16px;font-weight:800;margin-top:2px}
 .mus .mubw{font-size:13px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mus .mubw em{font-style:normal;color:var(--gold);font-size:11px}
-.sbox .pwl li{min-height:46px;grid-template-columns:28px minmax(0,1fr) auto 38px;gap:8px;padding:4px 0}.sbox .pwl .rpic,.sbox .pwph{width:28px!important;height:28px!important}
-.sbox .pwn a,.sbox .pwn>span{font-size:13px}.sbox .pwn small,.sbox .pwr small{font-size:11px}.sbox .pwr{font-size:12px}.sbox .pwp{font-size:13px}
-.sbox.pwbox #pwlist{min-height:calc(8 * 46px)}.sbox .pwtabs button{font-size:11px;padding:7px 4px}
-.sbox .sibl{padding:8px}.sbox .sibl b{font-size:14px}.sbox .glinkb{font-size:12px}.sbox p.demo{font-size:13px}
+.sbx .pwl li{min-height:46px;grid-template-columns:28px minmax(0,1fr) auto 38px;gap:8px;padding:4px 0}.sbx .pwl .rpic,.sbx .pwph{width:28px!important;height:28px!important}
+.sbx .pwn a,.sbx .pwn>span{font-size:13px}.sbx .pwn small,.sbx .pwr small{font-size:11px}.sbx .pwr{font-size:12px}.sbx .pwp{font-size:13px}
+.sbx.pwbox #pwlist{min-height:calc(8 * 46px)}.sbx .pwtabs button{font-size:11px;padding:7px 4px}
+.sbx .sibl{padding:8px}.sbx .sibl b{font-size:14px}.sbx .glinkb{font-size:12px}.sbx p.demo{font-size:13px}
 .pright{position:sticky;top:90px}.hbox{padding:14px;max-height:calc(100vh - 106px)}
 .hhead{display:flex;flex-direction:column;gap:10px;margin-bottom:10px}.hhead h3{font-size:14px;margin:0;padding-left:10px;border-left:3px solid var(--gold)}
 .hsum{display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px;background:#1d1d1c;border-radius:6px;padding:10px 14px}.hsum>div{display:flex;flex-direction:column;line-height:1.2}.hsum b{font-size:16px;font-weight:800}.hsum small{font-size:11px;color:var(--mute)}
@@ -902,7 +901,7 @@ tr.gsub td:first-child{padding-left:28px}.fusl{color:var(--mute);font-style:ital
 .pright .hcarmy{gap:1px}.pright .hcarmy small{font-size:10px;margin-bottom:1px}.pright .hcln{font-size:11.5px;line-height:1.35;gap:5px}.pright .hcln .rpic{width:14px!important;height:14px!important;flex-basis:14px}.pright .xsw{width:12px;height:12px;flex-basis:12px}
 @media(max-width:1150px){.pright .hc{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 28px}.pright .hca{grid-column:1/3;border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:8px}.pright .hcgo{grid-row:1/3;grid-column:3}}
 @media(max-width:1000px){.pgrid{grid-template-columns:minmax(0,1fr)}.pright{position:static;order:-1}.hbox{max-height:80vh}}
-@media(max-width:640px){.pright .hc{grid-template-columns:minmax(0,1fr) 28px}.pright .hcm,.pright .hca{grid-column:1;border-left:0;padding-left:0}.pright .hcgo{grid-row:1/4;grid-column:2}.sbox.pwbox #pwlist{min-height:0}}
+@media(max-width:640px){.pright .hc{grid-template-columns:minmax(0,1fr) 28px}.pright .hcm,.pright .hca{grid-column:1;border-left:0;padding-left:0}.pright .hcgo{grid-row:1/4;grid-column:2}.sbx.pwbox #pwlist{min-height:0}}
 
 .hsum{display:grid;grid-template-columns:minmax(0,1.5fr) repeat(4,minmax(0,1fr));gap:0;padding:10px 6px;align-items:center}
 .hsum>div{align-items:center;text-align:center;padding:2px 8px;border-left:1px solid var(--line);min-width:0}.hsum>div:first-child{border-left:0;justify-content:center}
@@ -927,6 +926,40 @@ button.hcmu.w{border-left-color:var(--up)}button.hcmu.l{border-left-color:var(--
 .muvs{display:flex;flex-direction:column;align-items:center;justify-content:center;font:800 18px Cinzel,Georgia,serif;color:var(--gold)}.muvs small{font:700 13px Archivo,sans-serif;margin-top:4px}.muvs small+small{font-size:10px;color:var(--mute);font-weight:600;margin-top:0}
 .cfmb a.btn{font:700 13px Cinzel,Georgia,serif;letter-spacing:.1em;text-transform:uppercase;min-height:42px;padding:8px 18px;display:inline-flex;align-items:center;text-decoration:none}
 @media(max-width:600px){.mugrid{grid-template-columns:minmax(0,1fr)}.muvs{flex-direction:row;gap:8px}}
+.lusize{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:14px 0 0}.lusl{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);margin-right:6px}
+.luseg{all:unset;cursor:pointer;padding:7px 12px;border-radius:6px;border:1px solid var(--line);background:#1b1b1a;font:700 13px Cinzel,Georgia,serif;letter-spacing:.06em;color:var(--mute)}.luseg:hover{color:var(--gold);border-color:rgb(246 180 14/.5)}.luseg[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#1c1c1b}.luseg:focus-visible{outline:2px solid var(--gold)}
+.lustep{width:34px;height:34px;font-size:18px}
+@media(max-width:560px){.luseg{padding:6px 9px;font-size:12px}}
+.luaddrow{all:unset;box-sizing:border-box;cursor:pointer;display:block;width:100%;margin-top:8px;padding:9px 12px;text-align:center;border:1px dashed rgb(246 180 14/.45);border-radius:6px;color:var(--gold);font:700 12px Cinzel,Georgia,serif;letter-spacing:.1em;text-transform:uppercase}.luaddrow:hover:not(:disabled),.luaddrow:focus-visible{background:rgb(246 180 14/.08);border-style:solid}.luaddrow:disabled{cursor:default;color:var(--mute);border-color:var(--line)}
+.mrow{transition:border-color .15s,box-shadow .15s}
+.mrow[open]{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold),0 10px 30px rgb(0 0 0/.45);margin:12px 0 14px}
+.mrow[open]>summary{background:linear-gradient(90deg,rgb(246 180 14/.22),rgb(246 180 14/.06) 60%,transparent) #2a2822;border-bottom:1px solid rgb(246 180 14/.45);box-shadow:inset 5px 0 0 var(--gold)}
+.mrow[open]>summary .mrb b{color:var(--gold)}
+.mrow[open] .mrx{color:var(--gold)}
+.mrow>summary:hover{box-shadow:inset 3px 0 0 rgb(246 180 14/.6)}
+#ngrid{grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:40px}#ngrid>*{min-width:0;height:100%}
+@media(max-width:900px){#ngrid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){#ngrid{grid-template-columns:minmax(0,1fr)}}
+
+.ncols{grid-template-columns:minmax(260px,.8fr) minmax(0,2fr);align-items:stretch;gap:16px}
+.ncols .sbx{display:flex;flex-direction:column;min-height:0}.nchn{margin:-6px 0 6px;font-size:12px}
+#nchart{height:240px}
+.nrb{max-height:340px}.nrb #nmatches{overflow-y:auto;min-height:0;flex:1;padding-right:4px;scrollbar-width:thin;scrollbar-color:rgb(246 180 14/.5) transparent;display:flex;flex-direction:column;gap:6px}
+.nbr{display:grid;grid-template-columns:minmax(140px,1.1fr) minmax(0,1.3fr) auto minmax(0,1.3fr) 18px;gap:12px;align-items:center;text-decoration:none;color:inherit;background:#1d1d1c;border:1px solid var(--line);border-left:4px solid var(--down);border-radius:6px;padding:8px 10px 8px 12px}
+.nbr.win{border-left-color:var(--up)}.nbr.draw{border-left-color:var(--mute)}.nbr:hover{border-color:var(--gold);border-left-color:inherit;background:#232320}.nbr.win:hover{border-left-color:var(--up)}.nbr.loss:hover{border-left-color:var(--down)}
+.nbl{display:flex;flex-direction:column;min-width:0;line-height:1.25}.nbl>b{font:800 12px Cinzel,Georgia,serif;letter-spacing:.06em;text-transform:uppercase}.nbr.win .nbl>b{color:var(--up)}.nbr.loss .nbl>b{color:var(--down)}
+.nbt{font-weight:700;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.nbl .small{font-size:11px}
+.nbs{display:flex;flex-direction:column;gap:3px;min-width:0}.nbs.r{align-items:flex-end;text-align:right}
+.nbn{display:flex;flex-direction:column;min-width:0}.nbn b{font-size:13px;font-weight:700;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.nbs.w .nbn b{color:var(--ink,#f2efe6)}.nbn small{font-size:10px;color:var(--gold);font-weight:700}
+.nbs .rmf{display:flex;flex-wrap:wrap;gap:2px}.nbs.r .rmf{justify-content:flex-end}.nbs .rmf img{width:16px;height:16px}
+.nbv{display:flex;align-items:center;gap:8px;font:700 15px Cinzel,Georgia,serif;color:var(--mute);white-space:nowrap}.nbv b.w{color:var(--gold)}.nbv i{font:500 11px Archivo,sans-serif;font-style:normal}
+.nbgo{color:var(--mute);font-size:18px;text-align:center}.nbr:hover .nbgo{color:var(--gold)}
+@media(max-width:1000px){.ncols{grid-template-columns:minmax(0,1fr)}.nrb{max-height:420px}}
+@media(max-width:640px){.nbr{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) 14px;row-gap:6px}.nbl{grid-column:1/-1}.nbs .rmf{display:none}}
+.nbn{width:100%}.nbs.r .nbn{align-items:flex-end}.nbn b{max-width:100%}
+.career>div{display:flex;flex-direction:column;justify-content:space-between;gap:6px;min-width:0}
+.career small{line-height:1.3;min-height:2.6em}.career b{line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#ncareer{grid-template-columns:repeat(7,minmax(0,1fr))}
+@media(max-width:1100px){#ncareer{grid-template-columns:repeat(4,minmax(0,1fr))}}@media(max-width:600px){#ncareer{grid-template-columns:repeat(2,minmax(0,1fr))}#ncareer>div:last-child:nth-child(odd){grid-column:1/-1}}
 </style>
 <section class="view" id="v-league">
   <div class="lhero">
@@ -1196,25 +1229,22 @@ function natStats(n){const rs=state.regs.filter(r=>r.nat===n.n),rk=rs.filter(r=>
 function renderNations(){
   $('natstrip').innerHTML=NATIONS.map(n=>`<a href="#nation-${n.f}"><img src="${fsrc(n)}" alt="" width="64" height="64">${esc(n.n)}</a>`).join('');
   const list=NATIONS.map(n=>({n,...natStats(n)})).sort((a,b)=>b.avg-a.avg);
-  $('ngrid').innerHTML=list.map(({n,rs,rk,avg})=>`<a class="nc" id="nat-${n.f}" href="#nation-${n.f}"><img src="${fsrc(n)}" alt="${esc(n.n)} flag" width="72" height="72"><h3>${esc(n.n)}</h3><div class="full">${esc(n.full)}</div><dl><div><dt>Regiments</dt><dd>${rs.length}</dd></div><div><dt>Ranked</dt><dd>${rk.length}</dd></div><div><dt>Avg SR</dt><dd>${avg||'—'}</dd></div></dl></a>`).join('');
+  $('ngrid').innerHTML=list.map(({n,rs,rk,avg})=>`<a class="nc" id="nat-${n.f}" href="#nation-${n.f}"><img src="${fsrc(n)}" alt="${esc(n.n)} flag" width="72" height="72"><h3>${esc(n.n)}</h3><div class="full">${esc(n.full)}</div><dl><div><dt>Regiments</dt><dd>${rs.length}</dd></div><div><dt>Ranked lines</dt><dd>${rk.length}</dd></div><div><dt>Avg SR</dt><dd>${avg||'—'}</dd></div></dl></a>`).join('');
 }
 /* nation page */
+/* the nation's average SR (its ranked lines) at the start and after each battle it fought */
 function natSeries(rs){
-  const ds=state.matches.map(m=>String(m.date)).sort();if(!ds.length)return[];
-  const end=today();let t=addDays(ds[0],-1);const pts=[];
-  while(t<end){pts.push(t);t=addDays(t,14)}pts.push(end);
-  return pts.map(d=>{let sum=0,n=0;for(const r of rs){const x=C.R[r.id];const h=x.hist.filter(e=>String(e.m.date)<=d);const placed=(r.id in seed)||h.length>=PLACE;if(!placed)continue;sum+=h.length?h[h.length-1].sr:x.start;n++}return{d,v:n?Math.round(sum/n):null}}).filter(p=>p.v!=null);
+  const ids=new Set(rs.map(r=>r.id)),ms=state.matches.slice().sort((x,y)=>x.date<y.date?-1:x.date>y.date?1:0).filter(m=>m.sides.some(sd=>sd.lines.some(l=>ids.has(l.reg))));
+  if(!ms.length)return[];const order=new Map(state.matches.slice().sort((x,y)=>x.date<y.date?-1:x.date>y.date?1:0).map((m,i)=>[m.id,i]));
+  const at=k=>{let sum=0,n=0;for(const r of rs){const x=C.R[r.id];if(!x)continue;const h=k<0?[]:x.hist.filter(e=>order.get(e.m.id)<=k);const placed=(r.id in seed)||h.length>=PLACE;if(!placed)continue;sum+=h.length?h[h.length-1].sr:x.start;n++}return n?Math.round(sum/n):null};
+  const P=[];const v0=at(-1);if(v0!=null)P.push({sr:v0,d:null,date:ms[0].date,t:'Before the first battle'});
+  ms.forEach(m=>{const v=at(order.get(m.id));if(v==null)return;const prev=P.length?P[P.length-1].sr:null;const side=m.sides.findIndex(sd=>sd.lines.some(l=>ids.has(l.reg)));P.push({sr:v,d:prev==null?null:v-prev,date:m.date,t:bTitle(m),res:m.win===2?'x':m.win===side?'v':'d'})});
+  return P;
 }
 let natRS=[];
 function drawNatChart(rs){
   if(rs)natRS=rs;const svg=$('nchart');if(!svg||!$('v-nation').classList.contains('on'))return;
-  const pts=natSeries(natRS),W=svg.clientWidth||560,H=230,p=34;svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
-  if(pts.length<2){svg.innerHTML=`<text x="${W/2}" y="${H/2}" text-anchor="middle" fill="#a7a7a1" font-size="14">History appears after two weeks of ranked battles</text>`;return}
-  const vs=pts.map(q=>q.v),lo=Math.min(...vs)-40,hi=Math.max(...vs)+40,X=i=>p+i*(W-2*p)/(pts.length-1),Y=v=>H-p-(v-lo)*(H-2*p)/(hi-lo);
-  const lines=RANKS.filter(r=>r[0]>lo&&r[0]<hi).map(r=>`<line x1="${p}" x2="${W-p}" y1="${Y(r[0])}" y2="${Y(r[0])}" stroke="${r[2]}" stroke-dasharray="4 4"/><text x="${p+4}" y="${Y(r[0])+15}" text-anchor="start" font-size="12" fill="${r[2]}">${r[1]} ${r[0]}</text>`).join('');
-  const line=pts.map((q,i)=>X(i)+','+Y(q.v)).join(' ');
-  const lab=(q)=>{const[y,m,d]=q.d.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString(undefined,{day:'numeric',month:'short'})};
-  svg.innerHTML=lines+`<polygon points="${X(0)},${H-p} ${line} ${X(pts.length-1)},${H-p}" fill="#f6b40e" opacity=".12"/><polyline fill="none" stroke="#f6b40e" stroke-width="3" points="${line}"/>`+pts.map((q,i)=>`<circle cx="${X(i)}" cy="${Y(q.v)}" r="4" fill="#f6b40e"><title>${lab(q)}: ${q.v} SR</title></circle><text x="${X(i)}" y="${H-12}" text-anchor="${i===0?'start':i===pts.length-1?'end':'middle'}" font-size="11" fill="#a7a7a1">${lab(q)}</text><text x="${X(i)}" y="${Y(q.v)-9}" text-anchor="middle" font-size="11" fill="#ededeb">${q.v}</text>`).join('');
+  srChart(svg,natSeries(natRS),'History appears after the nation\'s first ranked battle');
 }
 const nro=new ResizeObserver(()=>drawNatChart());
 
@@ -1229,12 +1259,14 @@ function renderNation(){
   const best=rk[0]?C.R[rk[0].id]:null;
   const groups={};rs.forEach(r=>(groups[r.c&&r.c!=='Unassigned'?r.c:'']??=[]).push(r));
   const keys=Object.keys(groups).filter(k=>k).sort((a,b)=>corpsRank(a)-corpsRank(b)||groups[b].length-groups[a].length||a.localeCompare(b));if(groups[''])keys.push('');
-  $('ncareer').innerHTML=[['Regiments',new Set(rs.map(r=>r.par||r.id)).size],['Lines',rs.length],['Corps & divisions',keys.filter(k=>k).length],['Ranked',rk.length],['Best ladder spot',best?'#'+best.pos:'—'],['Battles fought',rec.ms.length],[monthName+' line record',`${rec.mw}–${rec.ml}${rec.md?'–'+rec.md:''}`]].map(([a,b])=>`<div><small>${a}</small><b>${b}</b></div>`).join('');
+  $('ncareer').innerHTML=[['Regiments',new Set(rs.map(r=>r.par||r.id)).size],['Lines',rs.length],['Corps & divisions',keys.filter(k=>k).length],['Ranked lines',rk.length],['Best ladder spot',best?'#'+best.pos:'—'],['Battles fought',rec.ms.length],[monthName+' line record',`${rec.mw}–${rec.ml}${rec.md?'–'+rec.md:''}`]].map(([a,b])=>`<div><small>${a}</small><b>${b}</b></div>`).join('');
   const cid=k=>'corps-'+n.f+'-'+(keys.indexOf(k)+1);
   $('ncorps').innerHTML=keys.map(k=>{const list=groups[k].slice().sort((a,b)=>{const A=C.R[a.id],B=C.R[b.id];return(!!a.fus-!!b.fus)||(B.placed-A.placed)||(B.sr-A.sr)||(B.g-A.g)});const rkd=list.filter(r=>C.R[r.id].placed);const av=rkd.length?Math.round(rkd.reduce((q,r)=>q+C.R[r.id].sr,0)/rkd.length):0;
     return`<section class="corps" id="${cid(k)}" data-c="${esc(k)}"${av?` style="--cc:${rankOf(av)[2]}"`:''}><header><h3>${CORPS_ICONS[k]?`<img src="${CORPS_ICONS[k]}" alt="" width="32" height="32" style="width:32px;height:32px;vertical-align:-8px;margin-right:10px;object-fit:contain">`:''}${esc(k||'No corps listed')}</h3>${av?`<span class="csr" style="--c:${rankOf(av)[2]}" title="Average SR of ranked lines · ${rankOf(av)[1]}">${shield(rankOf(av)[2])}<b>${av}</b><small>SR</small></span>`:'<span class="csr none">— <small>SR</small></span>'}</header><div class="scroll"><table class="stack"><thead><tr><th>Line</th><th>Rank</th><th class="num">SR</th><th class="num">W–L ${monthName.slice(0,3)}</th><th class="num">Last 2</th></tr></thead><tbody>${natRows(list).map(it=>{if(it.h)return`<tr class="grow"><td colspan="5"><span class="rrow">${regPic(it.r0,32)}<span>${gLink(it.h)}<span class="small">Regiment · ${it.n} line${it.n>1?'s':''}</span></span></span></td></tr>`;const r=it.r,x=C.R[r.id];return`<tr class="${x.placed||r.fus?'':'unr'}${r.fus?' fusr':''}${it.sub?' gsub':''}"><td><span class="rrow">${regPic(r,36)}<span>${regLink(r.id)}${r.par&&!it.sub?`<span class="small">Line of ${gLink(r.par)}</span>`:!r.par?`<span class="small">Regiment · fields one line</span>`:''}</span></span></td><td>${r.fus?'<span class="small fusl">Fusilier line</span>':x.placed?badgeX(x):`<span class="small">Unranked · ${x.g}/${PLACE}</span>`}</td><td class="num sr">${x.placed?x.sr:'—'}</td><td class="num">${x.mg?`${x.mw}–${x.ml}${x.md?'–'+x.md:''}`:'—'}</td><td class="num" title="${esc(x.last2t)}">${delta(x.last2)}</td></tr>`}).join('')}</tbody></table></div></section>`}).join('')||'<p class="demo">No regiments listed for this nation yet. Add them on the Regiments page.</p>';
-  const ms=rec.ms.slice().sort((x,y)=>x.date<y.date?1:-1).slice(0,5);
-  $('nmatches').innerHTML=ms.map(m=>{const t=m.sides.map(tix);return`<a class="nbm" href="#battles" data-jump="${esc(m.id)}"><span class="rmh"><b>${esc(bTitle(m))}</b><span>${esc(fmtDate(m.date))}</span></span>${m.sides.map((sd,i)=>{const mine=sd.lines.filter(l=>rs.some(r=>r.id===l.reg));return`<span class="rms ${m.win===i?'w':''}"><span>${esc(sd.army||(i?'Right army':'Left army'))}${mine.length?` <small>${mine.length} line${mine.length>1?'s':''}</small>`:''}</span><span class="rmf">${sd.lines.map(l=>lineMark(l.reg)).join('')}</span><b>${fmt(t[i])}</b></span>`}).join('')}</a>`}).join('')||'<p class="demo">None of this nation\'s regiments has fought a recorded battle yet.</p>';
+  const ms=rec.ms.slice().sort((x,y)=>x.date<y.date?1:-1).slice(0,20);
+  $('nmatches').innerHTML=ms.map(m=>{const t=m.sides.map(tix),me=m.sides.findIndex(sd=>sd.lines.some(l=>rs.some(r=>r.id===l.reg))),res=m.win===2?'draw':m.win===me?'win':'loss';
+    const side=(i)=>{const sd=m.sides[i],mine=sd.lines.filter(l=>rs.some(r=>r.id===l.reg)).length;return`<span class="nbs ${i?'r':''} ${m.win===i?'w':''}"><span class="nbn"><b>${esc(sd.army||(i?'Right army':'Left army'))}</b>${mine?`<small>${mine} line${mine>1?'s':''} of ${esc(n.n)}</small>`:''}</span><span class="rmf">${sd.lines.map(l=>lineMark(l.reg)).join('')}</span></span>`};
+    return`<a class="nbr ${res}" href="#battles" data-jump="${esc(m.id)}"><span class="nbl"><b>${res==='win'?'Victory':res==='loss'?'Defeat':'Draw'}</b><span class="nbt">${esc(bTitle(m))}</span><span class="small">${esc(fmtDate(m.date))}${bSub(m)?' · '+esc(bSub(m)):''}</span></span>${side(0)}<span class="nbv"><b class="${m.win===0?'w':''}">${fmt(t[0])}</b><i>vs</i><b class="${m.win===1?'w':''}">${fmt(t[1])}</b></span>${side(1)}<span class="nbgo">›</span></a>`}).join('')||'<p class="demo">None of this nation\'s regiments has fought a recorded battle yet.</p>';
   drawNatChart(rs);
 }
 const regPic=(r,sz)=>picSrc(r)?`<img class="rpic" src="${picSrc(r)}" alt="" width="${sz}" height="${sz}" style="width:${sz}px;height:${sz}px" loading="lazy">`:(natOf(r.nat)?`<img class="rpic" src="${fsrc(natOf(r.nat))}" alt="" width="${sz}" height="${sz}" style="width:${sz}px;height:${sz}px;opacity:.55" loading="lazy">`:'');
@@ -1483,6 +1515,20 @@ function renderMatchups(id){
   el.innerHTML=`<div class="mus"><div><small>Record</small><b>${w}W ${l}L${e?' '+e+'D':''}</b></div><div><small>Win rate</small><b>${w+l?Math.round(w/(w+l)*100)+'%':'—'}</b></div><div><small>Edge / ranker</small><b class="${edge>0?'up':edge<0?'down':''}">${edge>0?'+':''}${edge.toFixed(1)}</b></div><div><small>Best win</small><b class="mubw" title="${beat?esc(byId[beat.opp]?.n||''):''}">${beat?esc(byId[beat.opp]?.n||'')+` <em>${beat.osr}</em>`:'—'}</b></div></div>
   <ul class="pwl mul">${rows.map(o=>{const r=byId[o.reg??o.opp];const pct=o.w+o.l?Math.round(o.w/(o.w+o.l)*100):50;return`<li>${r?regPic(r,28):'<span class="pwph"></span>'}<span class="pwn">${on(o.opp)}<small>${(o.a/o.n).toFixed(1)} vs ${(o.b/o.n).toFixed(1)} per ranker</small></span><span class="pwr"><b>${o.w}W / ${o.l}L</b><small>${o.n} met</small></span><span class="pwp ${pct>50?'up':pct<50?'down':''}">${pct}%</span></li>`}).join('')}</ul>`;
 }
+/* ---------- lineup manager ---------- */
+const LU_MINN=3,LU_MAXN=8;
+let LU=(()=>{try{const v=JSON.parse(localStorage.getItem('nwlLineup')||'null');if(v&&v.a&&v.b)return v}catch(e){}return{a:{name:'',nat:'',ids:[]},b:{name:'',nat:'',ids:[]}}})();
+if(!LU.x)LU.x={};
+/* lineup size: starts at 3v3 and can grow to 8v8 (older saved lineups keep the lines they had) */
+['a','b'].forEach(k=>{const S=LU[k];if(!(S.n>=LU_MINN&&S.n<=LU_MAXN)){const last=S.ids.reduce((q,id,i)=>id?i:q,-1);S.n=Math.min(LU_MAXN,Math.max(LU_MINN,LU.n||0,last+1))}S.ids=S.ids.slice(0,S.n)});delete LU.n;
+/* lines that aren't on the site yet, made up in the lineup: kept only in this browser */
+const luReg=id=>id?(byId[id]||(LU.x[id]?{id,n:LU.x[id].n,fus:!!LU.x[id].fus,lux:true,sr:LU.x[id].sr,nat:(LU.a.ids.includes(id)?LU.a.nat:LU.b.nat)||''}:null)):null;
+const luSave=()=>{try{localStorage.setItem('nwlLineup',JSON.stringify(LU))}catch(e){}};
+const luOk=r=>r&&!r.del&&r.sup!=='cav'&&r.sup!=='art';
+const luGhost=r=>!!(r&&(r.fus||r.sup==='corps'));
+const luBase=id=>{const r=luReg(id);if(!r||luGhost(r))return null;return r.lux?(r.sr!=null&&r.sr!==''?+r.sr:null):C.R[id]?.sr??null};
+const luPool=nat=>ALL.filter(r=>luOk(r)&&(state.regs.includes(r)||luGhost(r))&&(!nat||r.nat===nat)).sort((x,y)=>(C.R[y.id]?.sr??0)-(C.R[x.id]?.sr??0)||x.n.localeCompare(y.n));
+/* how each line usually scores per ranker, compared with its own army in the same battle (1 = the army's average) */
 function perfRatios(){const out={};state.matches.forEach(m=>m.sides.forEach(sd=>{const ls=sd.lines.filter(l=>l.reg&&num(l.players));const tp=ls.reduce((q,l)=>q+num(l.players),0),ts=ls.reduce((q,l)=>q+num(l.score),0);if(!tp||!ts)return;const av=ts/tp;ls.forEach(l=>(out[l.reg]??=[]).push(num(l.score)/num(l.players)/av))}));return out}
 const LU_K=2000,LU_MIN=3,clampN=(x,a,b)=>Math.max(a,Math.min(b,x)),meanN=a=>a.reduce((q,x)=>q+x,0)/a.length;
 /* SR each picked line takes in the lineup. Ranked and unranked lines: their own SR.
@@ -1507,10 +1553,11 @@ function luSide(k){
   const S=LU[k],L=k==='a'?'Left':'Right',pool=luPool(S.nat),srf=luSR();
   const nats=[...new Set(TEAMS)].filter(n=>ALL.some(r=>luOk(r)&&r.nat===n&&state.regs.includes(r)));
   return`<div class="luhead"><input data-lu="${k}" data-luf="name" value="${esc(S.name)}" placeholder="${L} team" aria-label="${L} team name"><select data-lu="${k}" data-luf="nat" aria-label="${L} team nation"><option value="">All nations</option>${nats.map(n=>`<option ${S.nat===n?'selected':''}>${esc(n)}</option>`).join('')}</select></div>
-  <ol class="lurows">${Array.from({length:LUN},(_,i)=>{const id=S.ids[i],r=id&&luReg(id),x=r&&C.R[id],kindSel=r&&r.lux?`<select class="lukind" data-lukind="${id}" aria-label="Type of new line ${i+1}"><option value="" ${r.fus?'':'selected'}>New line</option><option value="fus" ${r.fus?'selected':''}>New fusilier line</option></select>`:'';
+  <ol class="lurows">${Array.from({length:S.n},(_,i)=>{const id=S.ids[i],r=id&&luReg(id),x=r&&C.R[id],kindSel=r&&r.lux?`<select class="lukind" data-lukind="${id}" aria-label="Type of new line ${i+1}"><option value="" ${r.fus?'':'selected'}>New line</option><option value="fus" ${r.fus?'selected':''}>New fusilier line</option></select>`:'';
     const chip=!r?'':r.lux&&!r.fus?(e=>`<span class="luchip ghost">${kindSel}<label class="lusrin">SR <input type="number" min="1" max="5000" step="10" data-lusr="${id}" value="${r.sr??''}" placeholder="${Math.round(e.sr)}" aria-label="Estimated SR of ${esc(r.n)}"></label><span class="lupctag">${r.sr!=null&&r.sr!==''?'your estimate':'blank = team average'}</span></span>`)(srf.info(id)):r.lux?(e=>`<span class="luchip ghost">${kindSel} est. <b>${Math.round(e.sr)}</b> <span class="lupctag">${e.pct?(e.pct>0?'+':'')+e.pct+'% ':''}${esc(e.how)}</span></span>`)(srf.info(id)):luGhost(r)?(e=>`<span class="luchip ghost" title="Team average ${Math.round(e.ta)} SR, ${e.pct>=0?'+':''}${e.pct}% (${esc(e.how)})">${r.fus?'Fusilier':'Corps'} · est. <b>${Math.round(e.sr)}</b> <span class="lupctag">${e.pct?(e.pct>0?'+':'')+e.pct+'% ':''}${esc(e.how)}</span></span>`)(srf.info(id)):x.placed?`<span class="luchip">${badgeX(x)}<b>${x.sr}</b></span>`:`<span class="luchip ghost">Unranked · est. ${x.sr}</span>`;
-    return`<li><span class="lun">${i+1}</span><div class="luin">${r?`<span class="lupic">${regPic(r,28)}</span>`:''}<span class="lusw"><input id="lui${k}${i}" data-lu="${k}" data-lui="${i}" value="${esc(r?r.n:'')}" placeholder="${S.nat?'Pick a line of '+esc(S.nat):'Pick a line'}" aria-label="${L} team, line ${i+1}" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="lus${k}${i}"><ul class="sugg" id="lus${k}${i}" role="listbox"></ul></span>${chip}</div><span class="lubtns"><button type="button" class="lub" data-luup="${k}:${i}" aria-label="Move up" ${i?'':'disabled'}>▲</button><button type="button" class="lub" data-ludn="${k}:${i}" aria-label="Move down" ${i<LUN-1?'':'disabled'}>▼</button><button type="button" class="lub" data-lux="${k}:${i}" aria-label="Remove" ${r?'':'disabled'}>×</button></span></li>`}).join('')}</ol>
-  <div class="luacts"><button type="button" class="btn" data-lufill="${k}" ${S.nat?'':'disabled'} title="${S.nat?'':'Pick a nation first'}">Fill top 5${S.nat?' of '+esc(S.nat):''}</button><button type="button" class="btn" data-lubest="${k}">Best order</button><button type="button" class="btn" data-luclear="${k}">Clear</button></div><p class="demo lumsg" id="lum${k}"></p>`;
+    return`<li><span class="lun">${i+1}</span><div class="luin">${r?`<span class="lupic">${regPic(r,28)}</span>`:''}<span class="lusw"><input id="lui${k}${i}" data-lu="${k}" data-lui="${i}" value="${esc(r?r.n:'')}" placeholder="${S.nat?'Pick a line of '+esc(S.nat):'Pick a line'}" aria-label="${L} team, line ${i+1}" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="lus${k}${i}"><ul class="sugg" id="lus${k}${i}" role="listbox"></ul></span>${chip}</div><span class="lubtns"><button type="button" class="lub" data-luup="${k}:${i}" aria-label="Move up" ${i?'':'disabled'}>▲</button><button type="button" class="lub" data-ludn="${k}:${i}" aria-label="Move down" ${i<S.n-1?'':'disabled'}>▼</button><button type="button" class="lub" data-lux="${k}:${i}" aria-label="${r?'Remove this line':'Remove this row'}" title="${r?'Remove this line':'Remove this row'}" ${r||S.n>LU_MINN?'':'disabled'}>×</button></span></li>`}).join('')}</ol>
+  <button type="button" class="luaddrow" data-luaddrow="${k}" ${S.n>=LU_MAXN?'disabled':''}>${S.n>=LU_MAXN?'Up to '+LU_MAXN+' lines':'+ Add line'}</button>
+  <div class="luacts"><button type="button" class="btn" data-lufill="${k}" ${S.nat?'':'disabled'} title="${S.nat?'':'Pick a nation first'}">Fill top ${S.n}${S.nat?' of '+esc(S.nat):''}</button><button type="button" class="btn" data-lubest="${k}">Best order</button><button type="button" class="btn" data-luclear="${k}">Clear</button></div><p class="demo lumsg" id="lum${k}"></p>`;
 }
 function luProject(win){/* a close win for one side, every line scoring the same per ranker */
   const R={};for(const id in C.R)R[id]={...C.R[id]};const sr=luSR();['a','b'].forEach(k=>LU[k].ids.forEach(id=>{const r=luReg(id);if(r&&r.lux&&!r.fus)R[id]={sr:sr(id),placed:false}}));
@@ -1527,7 +1574,7 @@ function renderLineup(){
   const nA=esc(LU.a.name||'Left team'),nB=esc(LU.b.name||'Right team');
   const wA=luProject(0),wB=luProject(1),dl=(o,id)=>o&&o[id]!=null&&!luGhost(luReg(id))?delta(o[id]):'<span class="small">—</span>';
   let exA=0,exB=0;
-  const rows=Array.from({length:LUN},(_,i)=>{const a=LU.a.ids[i],b=LU.b.ids[i],ra=a&&luReg(a),rb=b&&luReg(b);if(!ra&&!rb)return'';
+  const rows=Array.from({length:Math.max(LU.a.n,LU.b.n)},(_,i)=>{const a=LU.a.ids[i],b=LU.b.ids[i],ra=a&&luReg(a),rb=b&&luReg(b);if(!ra&&!rb)return'';
     let cell='<span class="small">No opponent</span>';if(ra&&rb){const le=1/(1+10**((sr(b)-sr(a))/DIV)),x=Math.round(le*100);exA+=le;exB+=1-le;cell=`<div class="lubar" role="img" aria-label="${x}% to ${100-x}%"><i style="width:${x}%"></i></div><span class="lupct"><b class="${x>=50?'fav':''}">${x}%</b><b class="${x<50?'fav':''}">${100-x}%</b></span>`}
     const side=(r,id,w,l)=>r?`<span class="rrow">${regPic(r,30)}<span><b>${esc(r.n)}</b><span class="small">${r.lux?'<span class="lunew">New</span> ':''}${Math.round(sr(id))} SR${luGhost(r)||(r.lux&&luBase(id)==null)?' est.':''} · win ${dl(w,id)} / loss ${dl(l,id)}</span></span></span>`:'<span class="small">Empty</span>';
     return`<tr><td class="lun">${i+1}</td><td>${side(ra,a,wA,wB)}</td><td class="lumid">${cell}</td><td class="lur">${side(rb,b,wB,wA)}</td></tr>`}).join('');
@@ -1537,10 +1584,10 @@ function renderLineup(){
   if(f)document.getElementById(f)?.focus();
 }
 function luBest(k){/* tries every order of this side's lines against the other side and keeps the one that wins the most matchups */
-  const o=k==='a'?'b':'a',sr=luSR(),mine=LU[k].ids.slice(0,LUN),opp=LU[o].ids;while(mine.length<LUN)mine.push(null);
+  const o=k==='a'?'b':'a',sr=luSR(),mine=LU[k].ids.slice(0,LU[k].n),opp=LU[o].ids;while(mine.length<LU[k].n)mine.push(null);
   const sc=arr=>arr.reduce((q,id,i)=>{const b=opp[i];return id&&b&&luReg(id)&&luReg(b)?q+1/(1+10**((sr(b)-sr(id))/DIV)):q},0);
   let best=mine.slice(),bs=sc(best);const perm=(a,n)=>{if(n===1){const v=sc(a);if(v>bs+1e-9){bs=v;best=a.slice()}return}for(let i=0;i<n;i++){perm(a,n-1);const j=n%2?0:i;[a[j],a[n-1]]=[a[n-1],a[j]]}};
-  perm(mine.slice(),LUN);const changed=best.some((id,i)=>id!==LU[k].ids[i]);LU[k].ids=best;luSave();renderLineup();
+  perm(mine.slice(),LU[k].n);const changed=best.some((id,i)=>id!==LU[k].ids[i]);LU[k].ids=best;luSave();renderLineup();
   const m=$('lum'+k);if(m)m.textContent=!opp.some(Boolean)?'Add the other side first, then this sorts against it.':changed?'Reordered to win the most matchups.':'Already the best order.';
 }
 function renderReg(){
@@ -1558,18 +1605,22 @@ function renderReg(){
 }
 function drawChart(){
   const svg=$('chart');if(!open||!$('v-reg').classList.contains('on')||!C.R[open])return;
-  const x=C.R[open],W=svg.clientWidth||600,H=svg.clientHeight||260,pl=44,pr=18,pt=16,pb=34;svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  const x=C.R[open];
+  if(!x.placed){srChart(svg,[],`SR is hidden until ${PLACE} placement battles are done`);return}
+  srChart(svg,[{sr:x.start,d:null,date:x.hist[0]?.m.date,t:'Starting SR'},...x.hist.map(h=>({sr:h.sr,d:h.d,date:h.m.date,t:bTitle(h.m),res:h.res}))],'SR history appears after the first battle');
+}
+/* the SR line chart used on line and nation pages: gridlines, dates along the bottom, and a hover box */
+function srChart(svg,P,msg){
+  const W=svg.clientWidth||600,H=svg.clientHeight||260,pl=44,pr=18,pt=16,pb=34;svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
   const host=svg.parentNode;host.style.position='relative';let tip=host.querySelector('.ctip');if(!tip){tip=document.createElement('div');tip.className='ctip';tip.hidden=true;host.appendChild(tip)}tip.hidden=true;
-  if(!x.placed){svg.innerHTML=`<text x="${W/2}" y="${H/2}" text-anchor="middle" fill="#a7a7a1" font-size="15">SR is hidden until ${PLACE} placement battles are done</text>`;svg.onpointermove=null;return}
-  const P=[{sr:x.start,d:null,date:x.hist[0]?.m.date,t:'Starting SR'},...x.hist.map(h=>({sr:h.sr,d:h.d,date:h.m.date,t:bTitle(h.m),res:h.res}))];
-  if(P.length<2){svg.innerHTML=`<text x="${W/2}" y="${H/2}" text-anchor="middle" fill="#a7a7a1" font-size="15">SR history appears after the first battle</text>`;svg.onpointermove=null;return}
+  if(P.length<2){svg.innerHTML=`<text x="${W/2}" y="${H/2}" text-anchor="middle" fill="#a7a7a1" font-size="14">${esc(msg)}</text>`;svg.onpointermove=svg.onpointerdown=svg.onpointerleave=null;return}
   const v=P.map(q=>q.sr),mn=Math.min(...v),mx=Math.max(...v),span=Math.max(80,mx-mn);
   const step=[10,20,25,50,100,200,250,500,1000].find(st=>span/st<=5)||1000,lo=Math.floor((mn-span*.12)/step)*step,hi=Math.ceil((mx+span*.12)/step)*step;
   const X=i=>pl+i*(W-pl-pr)/(P.length-1),Y=s=>pt+(hi-s)*(H-pt-pb)/(hi-lo);
   let g='';for(let s=lo;s<=hi;s+=step)g+=`<line x1="${pl}" x2="${W-pr}" y1="${Y(s)}" y2="${Y(s)}" stroke="rgb(255 255 255/.07)"/><text x="${pl-8}" y="${Y(s)+4}" text-anchor="end" font-size="11" fill="#8f8f88">${s}</text>`;
   const ranks=RANKS.filter(r=>r[0]>lo&&r[0]<hi).map(r=>`<line x1="${pl}" x2="${W-pr}" y1="${Y(r[0])}" y2="${Y(r[0])}" stroke="${r[2]}" stroke-dasharray="4 4" opacity=".8"/><text x="${W-pr}" y="${Y(r[0])-5}" text-anchor="end" font-size="11" fill="${r[2]}">${r[1]} ${r[0]}</text>`).join('');
   const every=Math.max(1,Math.ceil(P.length/Math.max(2,Math.floor((W-pl-pr)/70))));let last='';
-  const xl=P.map((q,i)=>{const lab=i===0?'Start':fmtDate(q.date).replace(/,? \d{4}$/,'');if(i&&i%every&&i!==P.length-1)return'';if(i&&lab===last&&i!==P.length-1)return'';last=lab;return`<text x="${X(i)}" y="${H-12}" text-anchor="${i===0?'start':i===P.length-1?'end':'middle'}" font-size="11" fill="#8f8f88">${esc(lab)}</text>`}).join('');
+  const xl=P.map((q,i)=>{const lab=i===0?'Start':fmtDate(q.date).replace(/,? \d{4}$/,'');if(i&&i%every&&i!==P.length-1)return'';if(i&&lab===last)return'';last=lab;return`<text x="${X(i)}" y="${H-12}" text-anchor="${i===0?'start':i===P.length-1?'end':'middle'}" font-size="11" fill="#8f8f88">${esc(lab)}</text>`}).join('');
   const line=P.map((q,i)=>X(i)+','+Y(q.sr)).join(' ');
   svg.innerHTML=g+ranks+`<line x1="${pl}" x2="${W-pr}" y1="${H-pb}" y2="${H-pb}" stroke="rgb(255 255 255/.18)"/>`+xl+`<polygon points="${X(0)},${H-pb} ${line} ${X(P.length-1)},${H-pb}" fill="#f6b40e" opacity=".1"/><polyline fill="none" stroke="#f6b40e" stroke-width="2.5" points="${line}"/><line class="cguide" x1="0" x2="0" y1="${pt}" y2="${H-pb}" stroke="rgb(255 255 255/.25)" visibility="hidden"/>`+P.map((q,i)=>`<circle class="cdot" data-i="${i}" cx="${X(i)}" cy="${Y(q.sr)}" r="4" fill="${q.res==='v'?'#5bd08a':q.res==='d'?'#ef6b5f':'#f6b40e'}" stroke="#1d1d1c" stroke-width="1.5"/>`).join('');
   const guide=svg.querySelector('.cguide'),dots=[...svg.querySelectorAll('.cdot')];
@@ -1642,7 +1693,7 @@ const vsOf=(i,j)=>{const l=draft.sides[i].lines[j];if(l.vs!==undefined)return l.
 const vsOpts=(i,j)=>{const cur=vsOf(i,j);return`<option value="">No matchup</option>`+draft.sides[1-i].lines.map((o,k)=>`<option value="${k}" ${cur===String(k)?'selected':''}>Row ${k+1}${o.name?': '+esc(o.name):''}</option>`).join('')};
 function renderDraft(){
   $('v-upload').classList.toggle('rv',!!draft);
-  if(!draft){$('review').innerHTML='<div class="exshot"><h3>What a good screenshot looks like</h3><img src="img/example-scoreboard.webp" alt="Example end-of-battle scoreboard showing both armies, their ticket totals and every line" width="1247" height="528" loading="lazy"><ul><li>Take it at the <b>end of the battle</b> with the scoreboard open.</li><li>Both <b>army ticket totals</b> (next to the laurel) must be visible.</li><li>Every line&#39;s <b>name, rankers</b> (e.g. 26/27) and <b>score</b> must show, with no rows cut off.</li><li>Use the <b>whole scoreboard</b>: don&#39;t crop it or cover it with other windows.</li></ul></div>';return}
+  if(!draft){$('review').innerHTML='<div class="exshot"><h3>What a good screenshot looks like</h3><img src="img/example-scoreboard.webp" alt="Example end-of-battle scoreboard showing both armies, their ticket totals and every line" width="1247" height="528" loading="lazy"><ul><li>Take it at the <b>end of the battle</b> with the scoreboard open.</li><li>Both <b>army ticket totals</b> must be visible.</li><li>Every line&#39;s <b>name, rankers</b> (e.g. 26/27) and <b>score</b> must show, with no rows cut off.</li><li>Use the <b>whole scoreboard</b>: don&#39;t crop it or cover it with other windows.</li></ul></div>';return}
   const d=draft;
   const side=(s,i)=>`<div class="sidebox"><h3>${i?'Right army':'Left army'}</h3><div class="row3"><div><label for="a${i}">Army name</label><input id="a${i}" data-k="sides.${i}.army" value="${esc(s.army)}"></div><div><label for="an${i}">Nation</label><select id="an${i}" data-k="sides.${i}.nat"><option value="">Any nation</option>${[...new Set(TEAMS)].map(n=>`<option ${s.nat===n?'selected':''}>${esc(n)}</option>`).join('')}</select></div><div><label for="k${i}">Tickets</label><input id="k${i}" data-k="sides.${i}.tickets" inputmode="numeric" value="${esc(s.tickets)}"><span class="stat" id="t${i}"></span></div></div>
     ${s.lines.map((l,j)=>`<div class="lr"><div class="nmw"><label for="l${i}_${j}">Line ${j+1} regiment</label><input id="l${i}_${j}" data-k="sides.${i}.lines.${j}.name" data-sug="${i}:${j}" value="${esc(l.name)}" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sg${i}_${j}"><ul class="sugg" id="sg${i}_${j}" role="listbox"></ul><span class="stat" id="st${i}_${j}"></span><input class="newnat" id="nn${i}_${j}" data-k="sides.${i}.lines.${j}.nat" list="natList" placeholder="${esc(s.nat?'Nation: '+s.nat:'Nation of new regiment')}" aria-label="Nation of new regiment, line ${j+1}" value="${esc(l.nat||'')}" hidden><span class="newx" id="nx${i}_${j}" hidden><input data-k="sides.${i}.lines.${j}.par" list="parList" placeholder="Regiment it belongs to (optional)" aria-label="Regiment of new line ${j+1}" value="${esc(l.par||'')}"><select class="kindsel" data-k="sides.${i}.lines.${j}.kind" aria-label="Type of new line ${j+1}">${[['','Line infantry (ranked)'],['fus','Fusilier line (not ranked)'],['cav','Cavalry (not counted)'],['art','Artillery (not counted)'],['corps','Corps line (not counted)']].map(([v,t])=>`<option value="${v}" ${(l.kind||(l.fus?'fus':''))===v?'selected':''}>${t}</option>`).join('')}</select></span>${ADMIN?(()=>{const r0=findReg(String(l.name||'').trim());const cur=l.setKind??(r0?kindOf(r0):'');return`<label class="kindk" id="kw${i}_${j}" ${r0?'':'hidden'}><span>Type</span><select class="kindsel" id="kk${i}_${j}" data-k="sides.${i}.lines.${j}.setKind" aria-label="Type of line ${j+1}">${KINDS.map(([v,t])=>`<option value="${v}" ${cur===v?'selected':''}>${t}${v===''?' (ranked)':v==='fus'?' (not ranked)':' (not counted)'}</option>`).join('')}</select></label>`})():''}</div><div><label for="p${i}_${j}">Rankers</label><input id="p${i}_${j}" data-k="sides.${i}.lines.${j}.players" inputmode="numeric" value="${esc(l.players)}"></div><div><label for="c${i}_${j}">Of</label><input id="c${i}_${j}" data-k="sides.${i}.lines.${j}.cap" inputmode="numeric" value="${esc(l.cap)}"></div><div><label for="s${i}_${j}">Score</label><input id="s${i}_${j}" data-k="sides.${i}.lines.${j}.score" inputmode="numeric" value="${esc(l.score)}"></div><div><label for="r${i}_${j}">Stars</label><select id="r${i}_${j}" data-k="sides.${i}.lines.${j}.stars">${[0,1,2,3,4,5,6].map(n=>`<option ${num(l.stars)===n?'selected':''}>${n}</option>`).join('')}</select></div><div class="vs"><label for="v${i}_${j}">Matched against</label><select id="v${i}_${j}" data-vs="${i}:${j}">${vsOpts(i,j)}</select></div><button class="x" type="button" aria-label="Remove line ${j+1}" data-rmline="${i}:${j}">×</button></div>`).join('')}
@@ -1951,9 +2002,9 @@ function luSug(inp){const ul=inp.nextElementSibling,k=inp.dataset.lu,i=inp.datas
   if(!q||(exact&&list.length<=1)){ul.innerHTML='';inp.setAttribute('aria-expanded','false');return}
   const add=exact?'':`<li role="option" id="${ul.id}_${list.length}" class="luaddli"><button type="button" tabindex="-1" data-luaddq="${k}:${i}"><span class="luplus">+</span><span class="nm">Add “${esc(q.slice(0,60))}” as a new line</span></button></li>`;
   ul.innerHTML=list.map((r,n)=>{const x=C.R[r.id];return`<li role="option" id="${ul.id}_${n}"><button type="button" tabindex="-1" data-lupick="${k}:${i}:${r.id}">${regPic(r,28)}<span class="nm">${esc(r.n)}<small>${esc(r.nat)}${r.c?' · '+esc(r.c):''}</small></span><span class="s">${luGhost(r)?(r.fus?'Fusilier':'Corps'):x?.placed?x.sr+' SR':'Unranked'}</span></button></li>`}).join('')+add;inp.setAttribute('aria-expanded','true')}
-const luAddNew=(k,i,n,fus)=>{n=String(n||'').trim().slice(0,60);if(!n)return;const id='lx'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);LU.x[id]={n,fus:!!fus};LU[k].ids[+i]=id;luSave();renderLineup();const m=$('lum'+k);if(m)m.textContent=`Added “${n}” as a new ${fus?'fusilier':'standard'} line. It is only in this lineup, not on the site.`;$('lui'+k+(+i<LUN-1?+i+1:i))?.focus()};
+const luAddNew=(k,i,n,fus)=>{n=String(n||'').trim().slice(0,60);if(!n)return;const id='lx'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);LU.x[id]={n,fus:!!fus};LU[k].ids[+i]=id;luSave();renderLineup();const m=$('lum'+k);if(m)m.textContent=`Added “${n}” as a new ${fus?'fusilier':'standard'} line. It is only in this lineup, not on the site.`;$('lui'+k+(+i<LU[k].n-1?+i+1:i))?.focus()};
 const luChoose=b=>{if(b.dataset.lupick)luPick(b.dataset.lupick);else if(b.dataset.luaddq){const[k,i]=b.dataset.luaddq.split(':');luAddNew(k,i,$('lui'+k+i)?.value)}};
-const luPick=key=>{const[k,i,id]=key.split(':');if(!luReg(id))return;LU[k].ids[+i]=id;luSave();renderLineup();$('lui'+k+(+i<LUN-1?+i+1:i))?.focus()};
+const luPick=key=>{const[k,i,id]=key.split(':');if(!luReg(id))return;LU[k].ids[+i]=id;luSave();renderLineup();$('lui'+k+(+i<LU[k].n-1?+i+1:i))?.focus()};
 $('v-lineup').addEventListener('input',e=>{if(e.target.dataset.lui!=null)luSug(e.target)});
 $('v-lineup').addEventListener('mousedown',e=>{const b=e.target.closest('[data-lupick],[data-luaddq]');if(b){e.preventDefault();luChoose(b)}});
 $('v-lineup').addEventListener('keydown',e=>{const inp=e.target;if(inp.dataset.lui==null)return;const ul=inp.nextElementSibling,bs=[...ul.querySelectorAll('button')];
@@ -1962,15 +2013,16 @@ $('v-lineup').addEventListener('keydown',e=>{const inp=e.target;if(inp.dataset.l
   if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();luAct=(luAct+(e.key==='ArrowDown'?1:-1)+bs.length)%bs.length;bs.forEach((b,n)=>b.classList.toggle('act',n===luAct));inp.setAttribute('aria-activedescendant',ul.id+'_'+luAct)}
   else if(e.key==='Escape'){ul.innerHTML='';inp.setAttribute('aria-expanded','false')}});
 $('v-lineup').addEventListener('focusout',e=>{if(e.target.dataset.lui!=null){const ul=e.target.nextElementSibling;setTimeout(()=>{if(ul.isConnected&&!ul.contains(document.activeElement)){ul.innerHTML='';e.target.setAttribute('aria-expanded','false')}},150)}});
-$('v-lineup').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const sw=(k,i,j)=>{const a=LU[k].ids;while(a.length<LUN)a.push(null);[a[i],a[j]]=[a[j],a[i]];luSave();renderLineup()};
+$('v-lineup').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const sw=(k,i,j)=>{const a=LU[k].ids;while(a.length<LU[k].n)a.push(null);[a[i],a[j]]=[a[j],a[i]];luSave();renderLineup()};
   if(t.dataset.luup){const[k,i]=t.dataset.luup.split(':');sw(k,+i,+i-1)}
   else if(t.dataset.ludn){const[k,i]=t.dataset.ludn.split(':');sw(k,+i,+i+1)}
-  else if(t.dataset.lux){const[k,i]=t.dataset.lux.split(':');const old=LU[k].ids[+i];if(LU.x[old])delete LU.x[old];LU[k].ids[+i]=null;luSave();renderLineup()}
-  else if(t.dataset.lufill){const k=t.dataset.lufill,other=LU[k==='a'?'b':'a'].ids;LU[k].ids=luPool(LU[k].nat).filter(r=>state.regs.includes(r)&&C.R[r.id]?.placed&&!other.includes(r.id)).slice(0,LUN).map(r=>r.id);luSave();renderLineup()}
+  else if(t.dataset.lux){const[k,i]=t.dataset.lux.split(':');const old=LU[k].ids[+i];if(LU.x[old])delete LU.x[old];if(!old&&LU[k].n>LU_MINN){LU[k].ids.splice(+i,1);LU[k].n--}else LU[k].ids[+i]=null;luSave();renderLineup()}
+  else if(t.dataset.lufill){const k=t.dataset.lufill,other=LU[k==='a'?'b':'a'].ids;LU[k].ids=luPool(LU[k].nat).filter(r=>state.regs.includes(r)&&C.R[r.id]?.placed&&!other.includes(r.id)).slice(0,LU[k].n).map(r=>r.id);luSave();renderLineup()}
   else if(t.dataset.lubest)luBest(t.dataset.lubest);
+  else if(t.dataset.luaddrow){const k=t.dataset.luaddrow;if(LU[k].n<LU_MAXN){LU[k].n++;luSave();renderLineup();$('lui'+k+(LU[k].n-1))?.focus()}}
   else if(t.dataset.luadd!=null){const[k,i,f]=t.dataset.luadd.split(':');const n=luNew[k+i];if(!n)return;const id='lx'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);LU.x[id]={n,fus:f==='fus'};LU[k].ids[+i]=id;delete luNew[k+i];luSave();renderLineup();const m=$('lum'+k);if(m)m.textContent=`Added “${n}” as a new ${f==='fus'?'fusilier':'standard'} line. It is only in this lineup, not on the site.`}
   else if(t.dataset.lufix){const[k,i,id]=t.dataset.lufix.split(':');luPick(k+':'+i+':'+id)}
-  else if(t.dataset.luclear){LU[t.dataset.luclear].ids.forEach(id=>{if(LU.x[id])delete LU.x[id]});LU[t.dataset.luclear]={name:'',nat:'',ids:[]};luSave();renderLineup()}});
+  else if(t.dataset.luclear){LU[t.dataset.luclear].ids.forEach(id=>{if(LU.x[id])delete LU.x[id]});LU[t.dataset.luclear]={name:'',nat:'',ids:[],n:LU_MINN};luSave();renderLineup()}});
 $('mExpand').addEventListener('click',()=>{const all=[...document.querySelectorAll('#mlist .mon')];const anyClosed=all.some(d=>!d.open);all.forEach(d=>d.open=anyClosed);$('mExpand').textContent=anyClosed?'Close all months':'Open all months'});$('natF').addEventListener('change',renderBoard);$('sortF').addEventListener('change',renderBoard);document.getElementById('board').addEventListener('click',e=>{const b=e.target.closest('.thsort');if(!b)return;$('sortF').value=b.dataset.sort;renderBoard()});
 
 nro.observe($('nchart'));
