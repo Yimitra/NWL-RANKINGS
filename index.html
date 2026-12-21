@@ -145,7 +145,6 @@ button{cursor:pointer}
 </style>
   <div class="hero">
     <div class="hvid" aria-hidden="true"><video id="heroVid" data-src="img/hero.mp4" data-poster="img/hero-poster.jpg" autoplay muted loop playsinline preload="auto"></video></div>
-    <a class="hcue" href="#home" data-cue="1">Best in the genre<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></a>
     <div class="wrap">
       <span class="kick">Competitive rankings</span>
       <h1>NWL <span class="rk">Ranking<sup class="beta">Beta</sup></span></h1>
@@ -377,7 +376,7 @@ h2.sub{font-size:clamp(22px,2.8vw,30px);margin:36px 0 10px}
   <div class="tools"><input id="q" type="search" placeholder="Filter lines" aria-label="Filter lines"><select id="natF" aria-label="Filter by nation"></select><select id="sortF" aria-label="Sort the leaderboard"><option value="sr">Sort: SR</option><option value="nat">Sort: Nation</option><option value="wl">Sort: Monthly W–L</option><option value="avg">Sort: Avg score</option><option value="last2">Sort: Last 2</option></select></div>
   <div class="scroll"><table class="stack" id="board"><thead><tr><th>#</th><th>Line</th><th><button type="button" class="thsort" data-sort="nat">Nation</button></th><th>Rank</th><th class="num"><button type="button" class="thsort" data-sort="sr">SR</button></th><th class="num"><button type="button" class="thsort" data-sort="wl" id="wlHead">W–L</button></th><th class="num"><button type="button" class="thsort" data-sort="avg">Avg score</button></th><th class="num" title="SR change over the last two battles"><button type="button" class="thsort" data-sort="last2">Last 2</button></th></tr></thead><tbody></tbody></table></div>
   <h2 class="sub">Unranked</h2>
-  <p class="demo">These regiments aren't on the leaderboard yet. An unranked regiment gets its SR after 8 placement battles (about a month of battles), and its rating moves twice as fast during them.</p>
+  <p class="demo">These regiments aren't on the leaderboard yet. An unranked regiment gets its SR after 8 placement battles (about a month of battles), and its rating moves 25% faster during them.</p>
   <div class="place" id="place"></div>
 </section>
 
@@ -1120,6 +1119,10 @@ button.hcmu.w{border-left-color:var(--up)}button.hcmu.l{border-left-color:var(--
 .nc:hover,.nc:focus-visible{transform:none!important;box-shadow:0 0 0 1px rgb(246 180 14/.6)!important}
 .nc:hover img{transform:none!important}
 .mrow.elite .mrd{color:#f0d68a!important;font-weight:800!important;font-size:15px!important}
+.blink{flex:1 1 260px;min-width:0;background:#141413;border:1px solid var(--line);color:var(--ink);padding:8px 10px;border-radius:4px;font:13px Archivo,sans-serif}
+@media(min-width:641px){.mc .ln{min-height:120px}}
+.mc .ln .lnt .suptag,.mc .ln .lnt .mvp,.mc .ln .lnt>.small{margin-top:8px!important}
+.mrow{scroll-margin-top:90px}
 </style>
 <section class="view" id="v-league">
   <div class="lhero">
@@ -1148,17 +1151,18 @@ button.hcmu.w{border-left-color:var(--up)}button.hcmu.l{border-left-color:var(--
     <li>Each line's score per ranker is compared with its own army's average. A line that carried its army gains up to 40% more on a win and loses up to 40% less on a loss; a line that fell behind gains less and loses more.</li>
     <li>Whether it beat the line it was matched against (see line matchups below).</li>
   </ul>
-  <table class="gtab"><thead><tr><th>Rank</th><th>SR range</th><th>Per win or loss</th></tr></thead><tbody><tr><td>T1</td><td>4500+</td><td>10–30</td></tr><tr><td>T2</td><td>4300–4499</td><td>10–45</td></tr><tr><td>T3</td><td>4000–4299</td><td>12–65</td></tr><tr><td>T4</td><td>3500–3999</td><td>15–100</td></tr><tr><td>T5</td><td>under 3500</td><td>20–150</td></tr></tbody></table>
+  <table class="gtab"><thead><tr><th>Rank</th><th>SR range</th><th>Per win</th></tr></thead><tbody><tr><td>T1</td><td>4500+</td><td>6–18 (up to 25 for a win that beats its matchup by 30%+ per ranker)</td></tr><tr><td>T2</td><td>4300–4499</td><td>10–32</td></tr><tr><td>T3</td><td>4000–4299</td><td>12–65</td></tr><tr><td>T4</td><td>3500–3999</td><td>15–100</td></tr><tr><td>T5</td><td>under 3500</td><td>20–150</td></tr></tbody></table>
+  <p>Losses have no fixed cap. Higher ranks lose a little less (T1 lines lose 32% less than the formula gives, T2 27% less, T3 14% less, T4 6% less), and a loss bigger than the rank's win cap is softened: only about a third of the extra counts.</p>
   <p>Lines are usually matched row by row on the scoreboard (row 1 against row 1, and so on), and staff can change who fought whom when they check a battle. A line wins its matchup if it scored more per ranker than the line it faced. Winning and beating your matchup earns more; winning but losing it earns less. Losing but beating your matchup costs less; losing and losing it costs more. The swing is 15% to 45%, bigger when the opposing line has the higher SR.</p>
   <div class="ex ex5"><b>Examples by rank</b>
     <div class="exh"><span></span><i>T5</i><i>T4</i><i>T3</i><i>T2</i><i>T1</i></div>
     <div><span>Even armies, close win, average line</span><i class="up">+52</i><i class="up">+39</i><i class="up">+27</i><i class="up">+20</i><i class="up">+16</i></div>
-    <div><span>Even armies, close win, line 40% above its army</span><i class="up">+72</i><i class="up">+54</i><i class="up">+38</i><i class="up">+28</i><i class="up">+22</i></div>
-    <div><span>Even armies, 40% blowout, best line</span><i class="up">+108</i><i class="up">+81</i><i class="up">+57</i><i class="up">+41</i><i class="up">+30</i></div>
-    <div><span>Big upset (10% chance), blowout, best line</span><i class="up">+150</i><i class="up">+100</i><i class="up">+65</i><i class="up">+45</i><i class="up">+30</i></div>
-    <div><span>Heavy favourite (90%) scrapes a win</span><i class="up">+20</i><i class="up">+15</i><i class="up">+12</i><i class="up">+10</i><i class="up">+10</i></div>
-    <div><span>Even armies, close loss, average line</span><i class="down">−52</i><i class="down">−39</i><i class="down">−27</i><i class="down">−20</i><i class="down">−16</i></div>
-    <div><span>Heavy favourite loses badly, worst line</span><i class="down">−150</i><i class="down">−100</i><i class="down">−65</i><i class="down">−45</i><i class="down">−30</i></div>
+    <div><span>Even armies, close win, line 40% above its army</span><i class="up">+72</i><i class="up">+54</i><i class="up">+38</i><i class="up">+28</i><i class="up">+18</i></div>
+    <div><span>Even armies, 40% blowout, best line</span><i class="up">+108</i><i class="up">+81</i><i class="up">+57</i><i class="up">+32</i><i class="up">+18</i></div>
+    <div><span>Big upset (10% chance), blowout, best line</span><i class="up">+150</i><i class="up">+100</i><i class="up">+65</i><i class="up">+32</i><i class="up">+18</i></div>
+    <div><span>Heavy favourite (90%) scrapes a win</span><i class="up">+20</i><i class="up">+15</i><i class="up">+12</i><i class="up">+10</i><i class="up">+6</i></div>
+    <div><span>Even armies, close loss, average line</span><i class="down">−52</i><i class="down">−37</i><i class="down">−24</i><i class="down">−16</i><i class="down">−12</i></div>
+    <div><span>Heavy favourite loses badly, worst line</span><i class="down">−165</i><i class="down">−113</i><i class="down">−75</i><i class="down">−42</i><i class="down">−27</i></div>
     <p class="demo" style="margin:8px 0 0">Example SR: T5 3000, T4 3750, T3 4150, T2 4400, T1 4580.</p>
   </div>
   <p>Artillery, cavalry, fusilier and corps lines are not considered for rankings and are greyed out. Fusilier lines are still included in their regiment's info, however.</p>
@@ -1191,12 +1195,13 @@ let byId={};const reindex=()=>{byId={};ALL.forEach(r=>byId[r.id]=r)};relist();
 const BANDS={I:[4555,4598],II:[3950,4350],III:[3450,3850],IV:[2700,3300],V:[2200,2650],VI:[1700,2150]};
 const RANKS=[[1,'T5','#b9c1ca'],[3500,'T4','#3cc58c'],[4000,'T3','#86d3d4'],[4300,'T2','#6fb6ff'],[4500,'T1','#a06aea']];
 const rankOf=sr=>{let r=RANKS[0];for(const x of RANKS)if(sr>=x[0])r=x;return r};
-const PLACE=8,DIV=1000;
+const PLACE=8,DIV=1000,PLMULT=1.25;
 /* SR per win by rank: an even, average, close win earns about kAt(sr); every result is kept inside its rank's range */
 const KPTS=[[2000,60],[3500,42],[4000,30],[4300,21],[4500,16],[4800,12]];
 const kAt=sr=>{if(sr<=KPTS[0][0])return KPTS[0][1];for(let i=1;i<KPTS.length;i++){const[a,ka]=KPTS[i-1],[b,kb]=KPTS[i];if(sr<=b)return ka+(kb-ka)*(sr-a)/(b-a)}return KPTS[KPTS.length-1][1]};
-const GAIN={T5:[20,150],T4:[15,100],T3:[12,65],T2:[10,45],T1:[10,30]};
-const gainRange=sr=>{const[lo,hi]=GAIN[rankOf(sr)[1]];return[lo,sr>4600?Math.max(15,hi-15*(sr-4600)/200):hi]};
+const GAIN={T5:[20,150],T4:[15,100],T3:[12,65],T2:[10,32],T1:[6,18]};
+const LOSSF={T5:1,T4:.94,T3:.86,T2:.73,T1:.68};
+const gainRange=sr=>{const[lo,hi]=GAIN[rankOf(sr)[1]];return[lo,sr>4600?Math.max(Math.min(15,hi),hi-15*(sr-4600)/200):hi]};
 const TYPES=['Spec','Mixed','Fus-spec','Fusilier'];
 const TYPE_DESC={Spec:'Grenadiers, senior guard lines','Mixed':'A regiment rallying only itself','Fus-spec':'Between mixed and spec',Fusilier:'Auxiliaries, D1-style lines'};
 const ltOf=r=>r.lt||'';
@@ -1291,8 +1296,13 @@ function evalMatch(m,R){
   sv.forEach((v,i)=>{
     const S=i?1-S0:S0,E=i?1-E0:E0;v.E=E;v.S=S;v.base=2*(S-E);
     const by={};v.rl.forEach(l=>{const pp=num(l.players)?num(l.score)/num(l.players):0;(by[l.reg]??=[]).push(v.tpp?Math.max(.6,Math.min(1.4,pp/v.tpp)):1)});
-    const o=sv[1-i],mu={};v.rl.forEach(l=>{const j=m.sides[i].lines.indexOf(l);const vi=l.vs===undefined?j:l.vs;const ol=vi>=0?m.sides[1-i].lines[vi]:null;if(!ol||!ol.reg||!(isGhost(ol)||R[ol.reg]))return;const a=num(l.players)?num(l.score)/num(l.players):0,b=num(ol.players)?num(ol.score)/num(ol.players):0;if(a===b)return;const le=1/(1+10**((srOf(ol)-R[l.reg].sr)/DIV)),won=a>b,x=won?.15+.3*(1-le):.15+.3*le;(mu[l.reg]??=[]).push({won,x,opp:ol.reg})});
-    v.reg={};for(const id in by){const p=by[id].reduce((q,b)=>q+b,0)/by[id].length;const cur=R[id].sr;let mf=1,mres=null;if(mu[id]){const u=mu[id];mf=u.reduce((q,z)=>q+(z.won===(v.base>=0)?1+z.x:1-z.x),0)/u.length;mres=u.map(z=>({won:z.won,opp:z.opp}))}const raw=kAt(cur)*v.base*(v.base>=0?p:2-p)*mult*mf;let dd=raw;if(S!==.5){const[lo,hi]=gainRange(cur);dd=Math.sign(raw||1)*Math.min(hi,Math.max(lo,Math.abs(raw)))}let d=Math.round(dd);if(!R[id].placed)d*=2;v.reg[id]={d,perf:p,mu:mres}}
+    const o=sv[1-i],mu={};v.rl.forEach(l=>{const j=m.sides[i].lines.indexOf(l);const vi=l.vs===undefined?j:l.vs;const ol=vi>=0?m.sides[1-i].lines[vi]:null;if(!ol||!ol.reg||!(isGhost(ol)||R[ol.reg]))return;const a=num(l.players)?num(l.score)/num(l.players):0,b=num(ol.players)?num(ol.score)/num(ol.players):0;if(a===b)return;const le=1/(1+10**((srOf(ol)-R[l.reg].sr)/DIV)),won=a>b,x=won?.15+.3*(1-le):.15+.3*le;(mu[l.reg]??=[]).push({won,x,opp:ol.reg,r:b?a/b:9})});
+    v.reg={};for(const id in by){const p=by[id].reduce((q,b)=>q+b,0)/by[id].length;const cur=R[id].sr;let mf=1,mres=null;if(mu[id]){const u=mu[id];mf=u.reduce((q,z)=>q+(z.won===(v.base>=0)?1+z.x:1-z.x),0)/u.length;mres=u.map(z=>({won:z.won,opp:z.opp}))}const raw=kAt(cur)*v.base*(v.base>=0?p:2-p)*mult*mf;let dd=raw;if(S!==.5){let[lo,hi]=gainRange(cur);const tier=rankOf(cur)[1];
+      if(raw>=0){/* wins are capped by rank; a T1 line that wins and beats its matchup by a clear margin can earn up to 25 */
+        if(tier==='T1'&&mu[id]){const r=Math.max(...mu[id].map(z=>z.r));if(r>1)hi=Math.max(hi,Math.min(25,18+7*(r-1)/.3))}
+        dd=Math.min(hi,Math.max(lo,raw))}
+      else{/* losses have no hard cap: higher ranks lose a little less, and anything past the win cap is softened rather than cut off */
+        let a=Math.abs(raw)*LOSSF[tier];if(a>hi)a=hi+(a-hi)*.35;dd=-Math.max(lo,a)}}let d=Math.round(dd);if(!R[id].placed)d=Math.round(d*PLMULT);v.reg[id]={d,perf:p,mu:mres}}
     v.ls.forEach(l=>{if(isFusLine(l)&&!v.reg[l.reg])v.reg[l.reg]={d:0,perf:1,mu:null,fus:true}});
   });
   return sv;
@@ -1582,7 +1592,7 @@ function mCard(m){
   const ev=C.D[m.id],mv=C.M[m.id],rows=pairRows(m);
   const sides=m.sides.map((s,i)=>{const v=ev?.[i],won=m.win===i,tot=tix(s);
     return`<div class="sd ${won?'win':''}${i?' sdr':''}" style="grid-row:span ${rows.length+2}"><div class="army"><b>${esc(s.army||(i?'Right army':'Left army'))}</b><span class="tot"><span class="wl">${m.win===2?'Draw':won?'Victory':'Defeat'}</span><span class="totn">${fmt(tot)}<span class="small" style="text-align:right">${m.sk?'score':'tickets'}</span></span></span></div><div class="small" style="margin-bottom:6px">${v?'Average SR '+Math.round(v.avg):''}</div>${rows.map(rw=>rw[i]).map(l=>!l?'<div class="ln ln-empty" aria-hidden="true"></div>':`<div class="ln${byId[l.reg]?.sup||isFusLine(l)?' supr':''}"><span class="lnr">${tierChip(C.T[m.id]?.[l.reg])}</span><span class="r" title="${num(l.players)} players${num(l.cap)?' of '+num(l.cap):''}">${num(l.players)}</span><span class="lnn"><span class="lni">${lineIcons(l.reg)}</span><span class="lnt">${regLink(l.reg)}${l===mv?'<span class="mvp">MVP</span>':''}${l.type?`<span class="small">${esc(l.type)}</span>`:''}</span></span><span class="st">${starEmblem(l.stars,l===mv)}</span><span class="s">${fmt(num(l.score))}</span><span class="d">${v?.reg[l.reg]?delta(v.reg[l.reg].d):''}</span></div>`).join('')}</div>`});
-  return`<article class="mc" id="mc-${esc(m.id)}"><div class="hd"><b>${esc(bTitle(m))}</b><span>${esc(bSub(m))} · ${esc(fmtDate(m.date))}${m.demo?' · Sample':''}</span></div><div class="sides${m.win===0?' gl0':m.win===1?' gl1':''}">${sides.join('')}${(()=>{const d=tix(m.sides[0])-tix(m.sides[1]);return`<div class="sdiff" title="Score difference"><b>${d?fmt(Math.abs(d)):'0'}</b><span>${d>0?'◀ margin':d<0?'margin ▶':'even'}</span></div>`})()}</div><div class="ft">${shotSrc(m)?`<button class="btn" type="button" data-shot="${esc(shotSrc(m))}" style="display:inline-flex;align-items:center;gap:8px"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/></svg>View scoreboard</button>`:''}${okLink(m.link)?`<a class="btn" href="${esc(m.link)}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;text-decoration:none">View on Discord ↗</a>`:''}${ADMIN&&m.status!=='pending'?`<button class="btn" type="button" data-editm="${esc(m.id)}">Edit battle</button><button class="btn" type="button" data-del="${esc(m.id)}">Delete battle</button>`:''}</div></article>`;
+  return`<article class="mc" id="mc-${esc(m.id)}"><div class="hd"><b>${esc(bTitle(m))}</b><span>${esc(bSub(m))} · ${esc(fmtDate(m.date))}${m.demo?' · Sample':''}</span></div><div class="sides${m.win===0?' gl0':m.win===1?' gl1':''}">${sides.join('')}${(()=>{const d=tix(m.sides[0])-tix(m.sides[1]);return`<div class="sdiff" title="Score difference"><b>${d?fmt(Math.abs(d)):'0'}</b><span>${d>0?'◀ margin':d<0?'margin ▶':'even'}</span></div>`})()}</div><div class="ft"><button class="btn bshare" type="button" data-share="${esc(m.id)}" style="display:inline-flex;align-items:center;gap:8px"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg><span>Copy link</span></button>${shotSrc(m)?`<button class="btn" type="button" data-shot="${esc(shotSrc(m))}" style="display:inline-flex;align-items:center;gap:8px"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/></svg>View scoreboard</button>`:''}${okLink(m.link)?`<a class="btn" href="${esc(m.link)}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;text-decoration:none">View on Discord ↗</a>`:''}${ADMIN&&m.status!=='pending'?`<button class="btn" type="button" data-editm="${esc(m.id)}">Edit battle</button><button class="btn" type="button" data-del="${esc(m.id)}">Delete battle</button>`:''}</div></article>`;
 }
 let delArm=null;
 const openMon=new Set(),openM=new Set();let monInit=false;
@@ -1601,7 +1611,14 @@ function renderMatches(){
     return`<details class="mon" data-mon="${k}" ${q||openMon.has(k)?'open':''}><summary><span>${MONTHS[mo-1]} ${y}</span><small>${list.length} battle${list.length>1?'s':''}</small></summary>${wk.map(w=>{const a=w*7+1,b=w===4?last:w*7+7;return`<div class="wk"><h3>${MONTHS[mo-1]} ${a}–${b}<small>${wins[w].length} battle${wins[w].length>1?'s':''}</small></h3>${wins[w].map(mRow).join('')}</div>`}).join('')}</details>`}).join('')||`<p class="demo">${q?'No battles found.':'No battles yet. Upload one to start.'}</p>`;
   $('clearDemo').hidden=!state.matches.some(m=>m.demo);
 }
-$('mlist').addEventListener('toggle',e=>{const d=e.target;if(d.classList?.contains('mon')){d.open?openMon.add(d.dataset.mon):openMon.delete(d.dataset.mon)}else if(d.classList?.contains('mrow')){const id=d.dataset.mid;if(d.open){openM.add(id);const b=d.querySelector('.mbody');if(!b.innerHTML){const m=state.matches.find(x=>x.id===id);if(m)b.innerHTML=mCard(m)}}else openM.delete(id)}},true);
+$('mlist').addEventListener('toggle',e=>{const d=e.target;if(d.classList?.contains('mon')){d.open?openMon.add(d.dataset.mon):openMon.delete(d.dataset.mon)}else if(d.classList?.contains('mrow')){const id=d.dataset.mid;if(d.open){openM.add(id);try{history.replaceState(null,'','#battle-'+encodeURIComponent(id))}catch(e){}const b=d.querySelector('.mbody');if(!b.innerHTML){const m=state.matches.find(x=>x.id===id);if(m)b.innerHTML=mCard(m)}}else{openM.delete(id);if(location.hash==='#battle-'+encodeURIComponent(id)){try{history.replaceState(null,'','#battles')}catch(e){}}}}},true);
+/* shareable battle links: inside the Claude preview the page sits in a frame, so links point at the public site */
+const SITE_URL='https://yimitra.github.io/NWL-RANKINGS/';
+const battleLink=id=>{let base=location.origin+location.pathname;try{if(window.top!==window||!/^https?:/.test(location.protocol))base=SITE_URL}catch(e){base=SITE_URL}return base+'#battle-'+encodeURIComponent(id)};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-share]');if(!b)return;const url=battleLink(b.dataset.share),lab=b.querySelector('span');
+  const done=t=>{lab.textContent=t;setTimeout(()=>lab.textContent='Copy link',2200)};
+  const fallback=()=>{let x=b.parentNode.querySelector('.blink');if(!x){x=document.createElement('input');x.className='blink';x.readOnly=true;b.after(x)}x.value=url;x.focus();x.select();try{document.execCommand('copy')?done('Link copied'):done('Copy the link')}catch(_){done('Copy the link')}};
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(url).then(()=>done('Link copied'),fallback);else fallback()});
 function openMatch(id){const m=state.matches.find(x=>x.id===id);if(!m)return;openMon.add(String(m.date).slice(0,7));openM.add(id);if($('mq'))$('mq').value='';renderMatches();setTimeout(()=>document.querySelector(`.mrow[data-mid="${CSS.escape(id)}"]`)?.scrollIntoView({block:'start'}),60)}
 
 /* regiment profile */
@@ -2244,9 +2261,10 @@ const VIEWS=['leaderboard','matches','lineup','nations','league','upload','admin
 function route(){
   const h0=location.hash.slice(1),h=h0==='battles'?'matches':h0==='league-schedule'?'league':h0;if(h0==='league-schedule')setTimeout(()=>$('lsched')?.scrollIntoView({block:'start'}),50);
   if(h0==='matches'){try{history.replaceState(null,'','#battles')}catch(e){}}
+  const bm=h.startsWith('battle-')?decodeURIComponent(h.slice(7)):null;
   const nf=h.startsWith('nation-')?h.slice(7):null;
   const gp=h.startsWith('g-')?allPars().find(p=>gSlug(p)===h.slice(2)):null;
-  const v=VIEWS.includes(h)?h:byId[h]&&!byId[h].sup&&!byId[h].fus&&!byId[h].del?'reg':gp?'grp':nf&&NATIONS.some(x=>x.f===nf)?'nation':'home';
+  const v=bm?'matches':VIEWS.includes(h)?h:byId[h]&&!byId[h].sup&&!byId[h].fus&&!byId[h].del?'reg':gp?'grp':nf&&NATIONS.some(x=>x.f===nf)?'nation':'home';
   openG=gp||null;
   openNat=v==='nation'?nf:null;
   open=v==='reg'?h:null;
@@ -2256,6 +2274,7 @@ function route(){
   $('hsList').innerHTML='';delArm=null;document.querySelectorAll('.aeform').forEach(x=>x.remove());
   if(v==='reg')renderReg();if(v==='lineup')renderLineup();if(v==='admin')renderAdmin();if(v==='grp')renderGrp();if(v==='league')renderLeague();else $('leagueVid')?.pause();if(v==='matches')renderMatches();if(v==='nation')renderNation();
   document.body.classList.toggle('is-home',v==='home');if(h)scrollTo(0,0);
+  if(bm)openMatch(bm);
 }
 addEventListener('hashchange',route);
 
