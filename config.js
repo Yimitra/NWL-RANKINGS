@@ -7,11 +7,11 @@
   /* the old Google Apps Script address (used on GitHub Pages, and by Admin → "Move data from the Google Sheet") */
   var SHEETS = "https://script.google.com/macros/s/AKfycbyUEK2CRBmrCITql4y6EbWm8LiEOnBKRIpH4TiYXWzpEL2iVQLHpalMKS3iofx9wElo/exec";
 
-  /* your Cloudflare address. Change it if Cloudflare gave your project a different name. */
-  var CLOUDFLARE = "https://nwl-stats.nwlstats.workers.dev/";
+  /* your site's main address: Copy link and Discord previews use this */
+  var CLOUDFLARE = "https://nwlstats.com/";
 
-  /* if you later buy your own domain, add it here, e.g. ["nwlstats.com", "www.nwlstats.com"] */
-  var MY_DOMAINS = [];
+  /* your own domain(s); the workers.dev address keeps working too */
+  var MY_DOMAINS = ["nwlstats.com", "www.nwlstats.com"];
 
   /* set to true once everything is on Cloudflare: the old GitHub address then forwards visitors there */
   var SEND_GITHUB_VISITORS_TO_CLOUDFLARE = false;
@@ -27,4 +27,5 @@
   window.NWL_API = onCloudflare ? "/api" : SHEETS;
   window.NWL_OLD_API = SHEETS;
   window.NWL_SITE = CLOUDFLARE;
+  window.NWL_SITE_PREVIEWS = true;
 })();

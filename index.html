@@ -5,7 +5,7 @@
 <script>/* calm mode: phones, touch screens and people who ask for reduced motion get no background video and no motion */(function(){var m=matchMedia('(prefers-reduced-motion: reduce), (max-width: 760px), (hover: none) and (pointer: coarse)');var f=function(){document.documentElement.classList.toggle('calm',m.matches)};f();if(m.addEventListener)m.addEventListener('change',f)})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NWL Stats</title>
-<meta name="claude:search" content="A competitive rating site for Napoleonic Wars League regiments, with a skill rating in tiers T1 to T5. Visitors search regiments, open profiles with career stats, SR history and battle history, browse battles, and staff upload end-of-battle scoreboard screenshots that are read into line scores. Black and gold esports look.">
+<meta name="claude:search" content="NWL Stats: a battle and regiment stats site for the Roblox game Napoleonic Wars, with a skill rating in tiers T1 to T5. Visitors search regiments, open profiles with career stats, SR history and battle history, browse battles, and staff upload end-of-battle scoreboard screenshots that are read into line scores. Black and gold esports look.">
 <link rel="icon" href="img/fav/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="img/fav/icon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="img/fav/icon-192.png"><link rel="apple-touch-icon" href="img/fav/icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Cinzel:wght@600;700;800&family=Cormorant+Garamond:wght@600;700&display=swap">
@@ -2397,7 +2397,7 @@ const SITE_URL=typeof window.NWL_SITE==='string'&&/^https:\/\//.test(window.NWL_
 const SITE_CF=/\.(workers|pages)\.dev\/$/.test(SITE_URL)||window.NWL_SITE_PREVIEWS===true;
 const siteBase=()=>{let base=location.origin+location.pathname;try{if(window.top!==window||!/^https?:/.test(location.protocol))base=SITE_URL}catch(e){base=SITE_URL}return base};
 /* on Cloudflare, links use short addresses that show a rich preview in Discord */
-const prevBase=()=>CF?location.origin+'/':(SITE_CF&&siteBase()===SITE_URL?SITE_URL:'');
+const prevBase=()=>CF?(SITE_CF&&/^https:\/\//.test(SITE_URL)&&!/localhost|127\.0\.0\.1/.test(location.hostname)?SITE_URL:location.origin+'/'):(SITE_CF&&siteBase()===SITE_URL?SITE_URL:'');
 const battleLink=id=>prevBase()?prevBase()+'?b='+encodeURIComponent(id):siteBase()+'#battle-'+encodeURIComponent(id);
 const lineLink=id=>prevBase()?prevBase()+'?l='+encodeURIComponent(id):siteBase()+'#'+encodeURIComponent(id);
 const regimentLink=g=>prevBase()?prevBase()+'?g='+encodeURIComponent(g):siteBase()+'#g-'+encodeURIComponent(g);
