@@ -1,0 +1,13 @@
+// NWL Stats – Cloudflare Worker settings. Cloudflare reads this file every time it deploys from GitHub.
+{
+  "name": "nwl-stats",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-01",
+  // the site's files (index.html, img/, flags/ …) are served straight from the repo;
+  // anything that isn't a file (/api, /b/…, /l/…, /n/…) goes to worker.js
+  "assets": { "directory": "./", "binding": "ASSETS" },
+  // the database you created, named nwl-stats
+  "d1_databases": [
+    { "binding": "DB", "database_name": "nwl-stats", "database_id": "85f24731-7828-4014-8e23-3c63464ca82b" }
+  ]
+}

@@ -2394,7 +2394,7 @@ function renderMatches(){
 $('mlist').addEventListener('toggle',e=>{const d=e.target;if(d.classList?.contains('mon')){d.open?openMon.add(d.dataset.mon):openMon.delete(d.dataset.mon)}else if(d.classList?.contains('mrow')){const id=d.dataset.mid;if(d.open){openM.add(id);try{history.replaceState(null,'','#battle-'+encodeURIComponent(id))}catch(e){}const b=d.querySelector('.mbody');if(!b.innerHTML){const m=state.matches.find(x=>x.id===id);if(m)b.innerHTML=mCard(m)}}else{openM.delete(id);if(location.hash==='#battle-'+encodeURIComponent(id)){try{history.replaceState(null,'','#battles')}catch(e){}}}}},true);
 /* shareable battle links: inside the Claude preview the page sits in a frame, so links point at the public site */
 const SITE_URL=typeof window.NWL_SITE==='string'&&/^https:\/\//.test(window.NWL_SITE)?window.NWL_SITE.replace(/\/?$/,'/'):'https://yimitra.github.io/NWL-RANKINGS/';
-const SITE_CF=/\.pages\.dev\/$/.test(SITE_URL)||window.NWL_SITE_PREVIEWS===true;
+const SITE_CF=/\.(workers|pages)\.dev\/$/.test(SITE_URL)||window.NWL_SITE_PREVIEWS===true;
 const siteBase=()=>{let base=location.origin+location.pathname;try{if(window.top!==window||!/^https?:/.test(location.protocol))base=SITE_URL}catch(e){base=SITE_URL}return base};
 /* on Cloudflare, links use short addresses that show a rich preview in Discord */
 const prevBase=()=>CF?location.origin+'/':(SITE_CF&&siteBase()===SITE_URL?SITE_URL:'');

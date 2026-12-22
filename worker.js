@@ -1,0 +1,18 @@
+/* NWL Stats on Cloudflare Workers: the data API, link previews, and every other file served as-is. */
+import * as API from './functions/api/index.js';
+import { battlePreview, linePreview, nationPreview } from './server/preview.js';
+
+export default {
+  async fetch(request, env) {
+    const path = new URL(request.url).pathname;
+    if (path === '/api' || path === '/api/') {
+      const handler = { GET: API.onRequestGet, POST: API.onRequestPost, OPTIONS: API.onRequestOptions }[request.method];
+      return handler ? handler({ request, env }) : new Response('Method not allowed', { status: 405 });
+    }
+    let m;
+    if ((m = path.match(/^\/b\/([^/]+)\/?$/))) return battlePreview({ request, env, params: { id: decodeURIComponent(m[1]) } });
+    if ((m = path.match(/^\/l\/([^/]+)\/?$/))) return linePreview({ request, env, params: { id: decodeURIComponent(m[1]) } });
+    if ((m = path.match(/^\/n\/([^/]+)\/?$/))) return nationPreview({ request, env, params: { slug: decodeURIComponent(m[1]) } });
+    return env.ASSETS.fetch(request);
+  }
+};
