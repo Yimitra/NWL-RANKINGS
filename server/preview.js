@@ -103,18 +103,45 @@ function tags(origin, url, m) {
 <meta name="theme-color" content="${esc(m.color || '#f6b40e')}">`;
 }
 
-/* ---------- clean links: the site itself, with the right tags ---------- */
+/* ---------- page addresses: /profile/<code>/<name>, /battle/<code>, /regiment/<name>, /nation/<name> ---------- */
+
+const PATHS = { profile: 'l', battle: 'b', regiment: 'g', nation: 'n' };
+const KPATH = { l: 'profile', b: 'battle', g: 'regiment', n: 'nation' };
+const urlSlug = t => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+  .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60).replace(/-+$/, '');
+
+/* the address a page should have: a profile gets its current name after the code */
+async function canonPath(env, kind, value) {
+  let p = `/${KPATH[kind]}/${encodeURIComponent(value)}`;
+  if (kind === 'l') {
+    try { const x = ((await snapshot(env)).lines || {})[value]; const s = x && urlSlug(x.n); if (s) p += '/' + s; } catch (e) {}
+  }
+  return p;
+}
+
+function pageOf(url) {
+  const m = url.pathname.match(/^\/(profile|battle|regiment|nation)\/([^/]+)/);
+  if (m) { let v = m[2]; try { v = decodeURIComponent(v); } catch (e) {} return { kind: PATHS[m[1]], value: v }; }
+  const kind = Object.keys(KINDS).find(k => url.searchParams.get(k));
+  return kind ? { kind, value: url.searchParams.get(kind), old: true } : null;
+}
 
 export async function sitePreview({ request, env }) {
   const url = new URL(request.url);
+  const pg = pageOf(url);
+  if (pg && pg.old) {
+    try { if (env.DB) await ensure(env.DB); } catch (e) {}
+    return Response.redirect(url.origin + await canonPath(env, pg.kind, pg.value), 301);
+  }
   const page = await env.ASSETS.fetch(new Request(url.origin + '/', request));
   if (page.status !== 200) return page;
-  const kind = Object.keys(KINDS).find(k => url.searchParams.get(k));
-  const m = kind ? await metaFor(env, kind, url.searchParams.get(kind))
+  const m = pg ? await metaFor(env, pg.kind, pg.value)
     : { title: 'NWL Stats', desc: 'Battles and regiment statistics for Napoleonic Wars: SR rankings, battle results, nations and lineups.' };
-  const clean = kind ? `${url.origin}/?${kind}=${encodeURIComponent(url.searchParams.get(kind))}` : url.origin + '/';
+  const clean = url.origin + (pg ? await canonPath(env, pg.kind, pg.value) : '/');
   let html = await page.text();
-  html = html.replace(/<title>[^<]*<\/title>/, `<title>${kind ? esc(m.title) + ' · NWL Stats' : 'NWL Stats'}</title>\n${tags(url.origin, clean, m)}`);
+  /* pages live at /profile/… etc., so the site's own files are always looked up from the top */
+  html = html.replace(/<head>/i, '<head>\n<base href="/">');
+  html = html.replace(/<title>[^<]*<\/title>/, `<title>${pg ? esc(m.title) + ' · NWL Stats' : 'NWL Stats'}</title>\n${tags(url.origin, clean, m)}\n<link rel="canonical" href="${esc(clean)}">`);
   const headers = new Headers(page.headers);
   headers.set('content-type', 'text/html; charset=utf-8');
   headers.set('cache-control', 'public, max-age=60');
@@ -122,21 +149,12 @@ export async function sitePreview({ request, env }) {
   return new Response(html, { status: 200, headers });
 }
 
-/* ---------- short links: a tiny page that forwards into the site ---------- */
+/* ---------- old short links (/b/… /l/… /g/… /n/…) forward to the page address ---------- */
 
 async function shortLink(request, env, kind, value) {
   const origin = new URL(request.url).origin;
-  const m = await metaFor(env, kind, value);
-  const url = `${origin}/?${kind}=${encodeURIComponent(value)}`;
-  return new Response(`<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8">
-<title>${esc(m.title)} · NWL Stats</title>
-${tags(origin, url, m)}
-<meta http-equiv="refresh" content="0;url=${esc(url)}">
-<link rel="canonical" href="${esc(url)}">
-<script>location.replace(${JSON.stringify(url)})</script>
-</head><body style="background:#1c1c1b;color:#eee;font-family:sans-serif"><p><a href="${esc(url)}" style="color:#f6b40e">Open ${esc(m.title)} on NWL Stats</a></p></body></html>`,
-    { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'public, max-age=300' } });
+  try { if (env.DB) await ensure(env.DB); } catch (e) {}
+  return Response.redirect(origin + await canonPath(env, kind, value), 301);
 }
 
 export const battlePreview = ({ request, env, params }) => shortLink(request, env, 'b', String(params.id || ''));

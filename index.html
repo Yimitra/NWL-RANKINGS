@@ -1578,6 +1578,38 @@ body.ledlock{overflow:hidden}
 .hero .sub::after{background:linear-gradient(90deg,var(--gold),transparent)}
 .hero .sub b{color:var(--gold);font-weight:700}
 .hero .sub::before,.hero .sub::after{display:none!important}
+/* readable battle preview */
+.mdpv{font-size:14px;line-height:1.45}
+.mdh{font-size:16px;margin:0 0 8px}
+.mdt{width:100%;border-collapse:collapse;margin:6px 0 12px;font-size:13.5px}
+.mdt th,.mdt td{padding:5px 8px;border-bottom:1px solid rgba(255,255,255,.08);text-align:left;vertical-align:top}
+.mdt th{font:700 11px Archivo,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mute,#9b968a)}
+.mdt .r{text-align:right;white-space:nowrap}.mdt .c{text-align:center}
+.mdt .st{color:#f6b40e;letter-spacing:1px;white-space:nowrap}
+.mdt tr.won td{background:rgba(246,180,14,.07)}
+.mdst{font-weight:700;margin:4px 0 0}
+.mdwarn{margin:4px 0;padding:8px 10px;border-radius:8px;background:rgba(224,104,91,.12);color:#f0b2aa;font-size:13px}
+.discpv{flex-basis:100%;padding:12px;border-radius:8px;background:rgba(0,0,0,.25)}
+.discdupe{margin-top:4px;color:#f0b2aa;font-size:13px}
+.discdev{background:none;border:0;color:var(--mute,#9b968a);text-decoration:underline;cursor:pointer;font:inherit;font-size:12.5px;padding:0 4px}
+.dupit{border:1px solid var(--line,#3a3934);border-radius:10px;padding:12px;margin:10px 0}
+.dupit.certain{border-color:rgba(224,104,91,.6)}
+.duphd{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}
+.duptag{font:800 12px Archivo,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:5px 10px;border-radius:6px}
+.duptag.certain{background:rgba(224,104,91,.18);color:#f0b2aa}.duptag.likely{background:rgba(246,180,14,.15);color:#f6c445}
+.dupcols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:860px){.dupcols{grid-template-columns:1fr}}
+.btn.danger{border-color:rgba(224,104,91,.6);color:#f0b2aa}.btn.danger:hover{background:rgba(224,104,91,.15)}
+.dupcol{min-width:0;padding:10px;border-radius:8px;background:rgba(0,0,0,.2)}
+#secDisc .disctools{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.discit{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding:12px 14px;margin:8px 0;border:1px solid var(--line,#3a3934);border-radius:10px;background:rgba(255,255,255,.03)}
+.discit.new{border-color:rgba(246,180,14,.55);background:rgba(246,180,14,.06)}
+.discit.done,.discit.dismissed{opacity:.6}
+.discmain{flex:1 1 320px;min-width:0;line-height:1.5}
+.discarmy{font-weight:600}
+.discacts{display:flex;gap:8px;flex-wrap:wrap}
+.discraw{flex-basis:100%;max-height:320px;overflow:auto;font-size:12px;background:rgba(0,0,0,.35);padding:10px;border-radius:8px;white-space:pre-wrap;word-break:break-word;margin:0}
+.discerr{color:#e0685b}
 #readBtn.isreading{display:inline-flex;align-items:center;gap:8px;opacity:1!important;cursor:progress}
 #readBtn .spin{width:14px;height:14px;border-width:2px}
 .readwait{margin:8px 0 12px;color:var(--gold);font-weight:600;font-size:15px}
@@ -1820,6 +1852,9 @@ body.ledlock{overflow:hidden}
     <h2 class="sub">Pending battles <span class="pendn" id="pendN"></span></h2>
     <p class="demo">Battles sent in by visitors wait here. They don't change anyone's SR until you approve them.</p>
     <div id="pendList"></div>
+    <details class="admsec" id="secDup" hidden><summary><h2 class="sub">Possible duplicates <span id="dupN"></span></h2><span class="admchev" aria-hidden="true"></span></summary>
+      <div class="mvbox"><p class="demo">Battles that look like the same battle saved twice. <b>Certain</b>: both armies' tickets match exactly, within a day. <b>Likely</b>: mostly the same lines with nearly the same scores, within a day. Deleting one works out every SR again.</p><div id="dupList"></div></div>
+    </details>
     <h2 class="sub">Army structure</h2>
     <p class="demo">Corps → Regiments → Lines. Drag a line onto a regiment, a regiment onto a corps, or a line onto “New regiment”. Drag a line onto another line to put it above or below it. Click ✎ on a line to rename it or 🗑 to delete it, or click its EU/NA / AS/OC tag to switch region. Drag a corps by its header (◀ ▶) or a regiment onto another in the same corps (▲ ▼) to set the order they appear on the nation page. On a phone, tap a line or regiment, then tap where it should go. Nothing changes until you save.</p>
     <div class="tools"><select id="orgNat" aria-label="Nation"></select><button class="btn pri" id="orgSave" type="button" disabled>Save structure</button><button class="btn" id="orgUndo" type="button" disabled>Undo all</button><span id="orgMsg" class="demo" role="status"></span></div>
@@ -1833,6 +1868,13 @@ body.ledlock{overflow:hidden}
     <p class="demo">Rename a regiment, split it up (its lines stay, standalone), or delete it together with all its lines.</p>
     <div class="asec"><div class="admbar"><label class="admsearch"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="gq" type="search" placeholder="Find a regiment or nation" aria-label="Find a regiment"></label><select id="gNat" aria-label="Filter regiments by nation"><option value="">All nations</option></select><span class="admcount" id="gMore"></span></div>
     <div class="ggrid" id="gadm"></div></div>
+    </details>
+    <details class="admsec" id="secDisc" hidden><summary><h2 class="sub">Discord inbox <span id="discN"></span></h2><span class="admchev" aria-hidden="true"></span></summary>
+      <div class="mvbox">
+        <p class="demo" id="discStat">Battle posts from your Discord channel show up here about a minute after they are posted.</p>
+        <p class="disctools"><button class="btn" id="discCheck" type="button">Check now</button><label class="ck"><input type="checkbox" id="discAll"> Show reviewed and dismissed</label><span class="demo" id="discMsg" role="status"></span></p>
+        <div id="discList"></div>
+      </div>
     </details>
     <details class="admsec" id="secMove" hidden><summary><h2 class="sub">Data &amp; backups</h2><span class="admchev" aria-hidden="true"></span></summary>
       <div class="mvbox">
@@ -2398,10 +2440,12 @@ const SITE_CF=/\.(workers|pages)\.dev\/$/.test(SITE_URL)||window.NWL_SITE_PREVIE
 const siteBase=()=>{let base=location.origin+location.pathname;try{if(window.top!==window||!/^https?:/.test(location.protocol))base=SITE_URL}catch(e){base=SITE_URL}return base};
 /* on Cloudflare, links use short addresses that show a rich preview in Discord */
 const prevBase=()=>CF?(SITE_CF&&/^https:\/\//.test(SITE_URL)&&!/localhost|127\.0\.0\.1/.test(location.hostname)?SITE_URL:location.origin+'/'):(SITE_CF&&siteBase()===SITE_URL?SITE_URL:'');
-const battleLink=id=>prevBase()?prevBase()+'?b='+encodeURIComponent(id):siteBase()+'#battle-'+encodeURIComponent(id);
-const lineLink=id=>prevBase()?prevBase()+'?l='+encodeURIComponent(id):siteBase()+'#'+encodeURIComponent(id);
-const regimentLink=g=>prevBase()?prevBase()+'?g='+encodeURIComponent(g):siteBase()+'#g-'+encodeURIComponent(g);
-const nationLink=f=>prevBase()?prevBase()+'?n='+encodeURIComponent(f):siteBase()+'#nation-'+encodeURIComponent(f);
+const urlSlug=t=>String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,60).replace(/-+$/,'');
+const profPath=id=>'profile/'+encodeURIComponent(id)+(byId[id]&&urlSlug(byId[id].n)?'/'+urlSlug(byId[id].n):'');
+const battleLink=id=>prevBase()?prevBase()+'battle/'+encodeURIComponent(id):siteBase()+'#battle-'+encodeURIComponent(id);
+const lineLink=id=>prevBase()?prevBase()+profPath(id):siteBase()+'#'+encodeURIComponent(id);
+const regimentLink=g=>prevBase()?prevBase()+'regiment/'+encodeURIComponent(g):siteBase()+'#g-'+encodeURIComponent(g);
+const nationLink=f=>prevBase()?prevBase()+'nation/'+encodeURIComponent(f):siteBase()+'#nation-'+encodeURIComponent(f);
 document.addEventListener('click',e=>{const b=e.target.closest('[data-share]');if(!b)return;const k=b.dataset.sharek,url=k==='l'?lineLink(b.dataset.share):k==='n'?nationLink(b.dataset.share):k==='g'?regimentLink(b.dataset.share):battleLink(b.dataset.share),lab=b.querySelector('span');
   const done=t=>{lab.textContent=t;setTimeout(()=>lab.textContent='Copy link',2200)};
   const fallback=()=>{let x=b.parentNode.querySelector('.blink');if(!x){x=document.createElement('input');x.className='blink';x.readOnly=true;b.after(x)}x.value=url;x.focus();x.select();try{document.execCommand('copy')?done('Link copied'):done('Copy the link')}catch(_){done('Copy the link')}};
@@ -2683,7 +2727,7 @@ dz.addEventListener('dragleave',()=>dz.classList.remove('over'));
 dz.addEventListener('drop',e=>{e.preventDefault();dz.classList.remove('over');setFile(e.dataTransfer.files[0])});
 addEventListener('paste',e=>{if(!$('v-upload').classList.contains('on'))return;const f=[...(e.clipboardData?.files||[])].find(f=>/^image\//.test(f.type));if(f)setFile(f)});
 
-const PROMPT=`You are reading an end-of-battle scoreboard screenshot from the Roblox game "Campaign" (Napoleonic line battles).
+const PROMPT=`You are reading an end-of-battle scoreboard screenshot from the Roblox game "Napoleonic Wars" (Napoleonic line battles).
 Layout: two armies, left and right. Under the big army banner, each army shows a player count, a small national flag, a team name (for example "II. Severnaya Armiyay"), a count like "91/92 +2 Players", and the army's total tickets next to a laurel icon (for example 14,039). Put that ticket total in "score".
 For each army give "nation": the country of that small flag above the team name using one of these names: ${[...new Set(TEAMS)].join(", ")} (a Union Jack is "British Army"). If the flag matches none of them, give the country name, and "army": the team name.
 Between the two armies, centred, is the map name (for example "La Haye Sainte" or "Hougoumont Overflow #2"): put it in "map". Under it is the server name (for example "Waterloo #2"): put it in "server".
@@ -2695,6 +2739,39 @@ Copy regiment and army names exactly as written, keeping accents and quotes. Num
 Answer with JSON only, in this shape:
 {"map":"","server":"","sides":[{"nation":"","army":"","score":0,"lines":[{"name":"","kind":"","players":0,"cap":0,"stars":0,"score":0}]},{"army":"","score":0,"lines":[]}]}
 The left army is sides[0] and the right army is sides[1].`;
+/* Gemini only allows a few reads a minute, so the server keeps a queue: wait our turn, then read */
+async function readQueued(img){
+  const btn=$('readBtn'),wait=$('readWait'),file=shotFile;
+  const setBtn=h=>{btn.innerHTML=h};
+  let r=await apiPost({action:'read',prompt:PROMPT,...img});
+  while(r&&r.queued){
+    let until=Date.now()+(+r.wait||4000);
+    const show=()=>{const sec=Math.max(1,Math.ceil((until-Date.now())/1000)),pos=r.pos||1;setBtn(`<span class="spin"></span>In queue · #${pos}`);wait.textContent=(r.busy?'Gemini is busy right now':pos>1?`${pos-1} screenshot${pos>2?'s':''} ahead of you`:'Gemini is at its per-minute limit')+` · about ${sec}s. Keep this page open; it reads automatically.`};
+    btn.classList.add('isqueued');show();
+    /* check in every few seconds: that keeps the place in line, and starts reading as soon as it's our turn */
+    for(;;){
+      const tick=setInterval(show,500);
+      await new Promise(z=>setTimeout(z,Math.min(3000,Math.max(300,until-Date.now()))));clearInterval(tick);
+      if(shotFile!==file)throw Object.assign(new Error('cancelled'),{code:'cancelled'});
+      const q=await apiPost({action:'readq',ticket:r.ticket});
+      if(q.go)break;
+      r={...q,busy:!!r.busy&&q.pos===1};until=Date.now()+(+q.wait||4000);show();
+    }
+    btn.classList.remove('isqueued');setBtn('<span class="spin"></span>Reading…');wait.textContent='This may take a long time.';
+    r=await apiPost({action:'read',ticket:r.ticket,prompt:PROMPT,...img});
+  }
+  btn.classList.remove('isqueued');wait.textContent='This may take a long time.';
+  return r;
+}
+/* turn what a reader found (screenshot AI or a Discord post) into the upload form; returns how many army totals look off */
+function readToDraft(v,extra){
+  const d=newDraft();d.map=String(v?.map||'');d.srv=String(v?.server||'');if(extra)Object.assign(d,extra);
+  (v?.sides||[]).slice(0,2).forEach((sd,i)=>{d.sides[i].army=String(sd?.army||sd?.nation||'');{const nn=canonNat(sd?.nation||'');d.sides[i].nat=TEAMS.includes(nn)?nn:'';}const pool=natPool(d.sides[i].nat);d.sides[i].tickets=num(sd?.score)||'';d.sides[i].lines=(sd?.lines||[]).slice(0,8).map(l=>{const r=(pool&&bestReg(l?.name||'',.9,pool))||bestReg(l?.name||'');return{name:r?r.n:String(l?.name||''),read:String(l?.name||''),players:num(l?.players),cap:num(l?.cap),score:num(l?.score),stars:Math.max(0,Math.min(6,num(l?.stars))),type:'',kind:r?'':(['cav','art'].includes(l?.kind)?l.kind:'')}});
+    if(!d.sides[i].nat)d.sides[i].nat=sideNat(d.sides[i]);});
+  draft=d;renderDraft();scrollTo({top:$('v-upload').offsetTop-90});
+  const totals=(v?.sides||[]).map((sd,i)=>[num(sd?.score),d.sides[i].lines.reduce((q,l)=>q+l.score,0)]);
+  return totals.filter(([a,b])=>a&&Math.abs(a-b)>a*.03).length;
+}
 $('readBtn').addEventListener('click',async()=>{
   if(!shotFile)return;
   const msg=$('readMsg'),btn=$('readBtn');
@@ -2704,15 +2781,10 @@ $('readBtn').addEventListener('click',async()=>{
   try{const lim=await s.limits?.();if(lim&&!lim.images){msg.textContent='Reading images is not available here. Open the site in Claude to upload.';return}}catch(e){}}
   btn.disabled=true;btn.classList.add('isreading');btn.innerHTML='<span class="spin"></span>Reading…';msg.innerHTML='';$('readWait').hidden=false;
   try{
-    const v=API?(await apiPost({action:'read',prompt:PROMPT,...await shrinkShot(shotFile)})).result:await s.json(PROMPT,{images:[shotFile],modelTier:'default'});
-    const d=newDraft();d.map=String(v?.map||'');d.srv=String(v?.server||'');
-    (v?.sides||[]).slice(0,2).forEach((sd,i)=>{d.sides[i].army=String(sd?.army||sd?.nation||'');{const nn=canonNat(sd?.nation||'');d.sides[i].nat=TEAMS.includes(nn)?nn:'';}const pool=natPool(d.sides[i].nat);d.sides[i].tickets=num(sd?.score)||'';d.sides[i].lines=(sd?.lines||[]).slice(0,8).map(l=>{const r=(pool&&bestReg(l?.name||'',.9,pool))||bestReg(l?.name||'');return{name:r?r.n:String(l?.name||''),read:String(l?.name||''),players:num(l?.players),cap:num(l?.cap),score:num(l?.score),stars:Math.max(0,Math.min(6,num(l?.stars))),type:'',kind:r?'':(['cav','art'].includes(l?.kind)?l.kind:'')}});
-      if(!d.sides[i].nat)d.sides[i].nat=sideNat(d.sides[i]);});
-    draft=d;renderDraft();scrollTo({top:$('v-upload').offsetTop-90});
-    const totals=(v?.sides||[]).map((sd,i)=>[num(sd?.score),d.sides[i].lines.reduce((q,l)=>q+l.score,0)]);
-    const off=totals.filter(([a,b])=>a&&Math.abs(a-b)>a*.03).length;
-    msg.textContent=off?'Read, but the line scores add up to quite a bit less or more than the army tickets. Check the line scores below.':'Read. Check every name and number below before saving.';
-  }catch(e){msg.textContent=API?(e?.code==='auth'?'Wrong staff password.':'Could not read the screenshot: '+(e?.message||'unknown error')):e?.code==='rate_limited'?'Too many reads right now. Try again in a minute.':e?.code==='not_granted'?'Reading screenshots was not allowed, so this battle could not be read.':'Could not read the screenshot. Try again, or try a clearer screenshot.'}
+    let rby='';const v=API?await readQueued(await shrinkShot(shotFile)).then(r=>{rby=r.by&&r.by!=='gemini'?r.name||r.by:'';return r.result}):await s.json(PROMPT,{images:[shotFile],modelTier:'default'});
+    const off=readToDraft(v);
+    msg.textContent=(off?'Read, but the line scores add up to quite a bit less or more than the army tickets. Check the line scores below.':'Read. Check every name and number below before saving.')+(rby?` Gemini was busy, so the backup reader (${rby}) read this one: check it extra carefully.`:'');
+  }catch(e){if(e?.code==='cancelled'){msg.textContent='';}else msg.textContent=API?(e?.code==='auth'?'Wrong staff password.':'Could not read the screenshot: '+(e?.message||'unknown error')):e?.code==='rate_limited'?'Too many reads right now. Try again in a minute.':e?.code==='not_granted'?'Reading screenshots was not allowed, so this battle could not be read.':'Could not read the screenshot. Try again, or try a clearer screenshot.'}
   btn.disabled=false;$('readWait').hidden=true;btn.classList.remove('isreading');btn.textContent='Read scoreboard';
 });
 const sideNat=sd=>{const ns=sd.lines.map(l=>findReg(String(l.name||''))?.nat).filter(n=>n&&TEAMS.includes(n));return ns.length?mode(ns):''};
@@ -2790,7 +2862,7 @@ $('review').addEventListener('click',async e=>{
     else if(ADMIN&&kindOverrides().length){if(!await askConfirm('Change these line types?',kindOverrides().map(([r,k])=>chg(r.n,kName(kindOf(r)),kName(k))+' (everywhere on the site)')))return}
     let nid=allRegs().reduce((q,r)=>Math.max(q,+String(r.id).slice(1)||0),0);const added=[];
     m.sides.forEach((s,i)=>s.lines.forEach((l,j)=>{if(String(l.reg).startsWith('new:')){const nm=draft.sides[i].lines.filter(z=>String(z.name).trim())[j].name.trim();let r=findReg(nm);if(!r){const zl=draft.sides[i].lines.filter(z=>String(z.name).trim())[j];r={id:API?'n'+Date.now().toString(36)+Math.random().toString(36).slice(2,6):'r'+(++nid),n:nm,nat:canonNat(zl.nat)||(zl.par&&gLines(zl.par.trim())[0]?.nat)||canonNat(draft.sides[i].nat)||'Unknown',t:'U'};if(zl.par?.trim()){r.par=zl.par.trim();const sb=gLines(r.par)[0];if(sb){if(sb.c)r.c=sb.c;if(sb.im){r.im=1;r.imFrom=sb.id}}}if(zl.kind==='cav'||zl.kind==='art'||zl.kind==='corps'){r.sup=zl.kind;delete r.par;delete r.c;delete r.im;delete r.imFrom}else if(zl.fus||zl.kind==='fus')r.fus=1;delete l.fus;addReg(r);added.push(r)}l.reg=r.id}}));
-    const ed=draft.editId?state.pending.concat(state.matches).find(x=>x.id===draft.editId):null;
+    const ed=draft.editId?state.pending.concat(state.matches).find(x=>x.id===draft.editId):null,discId=draft.discId;
     m.id=ed?ed.id:'m'+Date.now().toString(36);m.by=draft.by.trim().slice(0,40);m.shot=null;
     if(ed){const k=draft.keep||{};if(k.img)m.img=k.img;if(k.shot)m.shot=k.shot;if(k.sk)m.sk=k.sk;if(k.newRegs)m.newRegs=k.newRegs;if(ed.status==='pending')m.status='pending'}
     if(shotFile){try{const as=await window.claude?.use?.('assets');if(as){$('upMsg').textContent='Uploading screenshot…';const a=await as.upload(shotFile);m.shot=a.id}}catch(err){}}
@@ -2801,6 +2873,7 @@ $('review').addEventListener('click',async e=>{
     if(asSubmit){ALL=ALL.filter(r=>!added.includes(r));relist();done();$('readMsg').textContent='Sent! An admin will check the battle before it counts.';renderDraft();render();return}
     const kc=kindOverrides();if(kc.length){kc.forEach(([r,k])=>applyLine(r,{kind:k}));try{await pushLines(kc.map(([r])=>r))}catch(err){$('upMsg').textContent='The battle was saved, but the line type change could not be: '+(err?.message||'unknown error')}relist()}
     if(ed){const L=ed.status==='pending'?state.pending:state.matches;L[L.indexOf(ed)]=m}else state.pending.push(m);
+    if(discId){apiPost({action:'inboxset',id:discId,status:'done'}).catch(()=>{});DISC.items.forEach(x=>{if(x.id===discId)x.status='done'})}
     done();$('readMsg').textContent=ed?'Battle updated.':'Saved. Approve it on the Admin page to make it count.';
     renderDraft();if(!ed)applyAdmin();save(ed?'Battle updated':'Battle saved for approval');location.hash=!ed||ed.status==='pending'?'admin':'battles';
   }
@@ -2897,7 +2970,7 @@ function renderAdmin(){
     return}
   gate.innerHTML=API?'<p class="demo">Signed in as admin. <button class="btn" type="button" id="admOut">Sign out</button></p>':'<p class="demo">You can manage the site because you own or edit this page.</p>';
   body.hidden=false;
-  $('pendN').textContent=state.pending.length?`(${state.pending.length})`:'';
+  $('pendN').textContent=state.pending.length?`(${state.pending.length})`:'';dupLoad();dupRender();
   $('pendList').innerHTML=state.pending.length?state.pending.slice().sort((a,b)=>a.date<b.date?-1:1).map(m=>{try{const t=m.sides.map(tix);return`<details class="pend"${PENDOPEN.has(m.id)?' open':''} data-pid="${esc(m.id)}"><summary class="pendsum"><span class="pdate">${esc(fmtDate(m.date))}</span><span class="pmap"><b>${esc(bTitle(m))}</b><small>${rgPill(rgOf(m))}${m.srv?'Server '+esc(m.srv):''}${m.by?' · sent by '+esc(m.by):''}</small></span><span class="parm">${esc(m.sides[0].army||'Left army')}</span><span class="pscore"><b class="${m.win===0?'w':''}">${fmt(t[0])}</b> vs <b class="${m.win===1?'w':''}">${fmt(t[1])}</b></span><span class="parm r">${esc(m.sides[1].army||'Right army')}</span><span class="pqa"><button class="btn pri" type="button" data-approve="${esc(m.id)}">Approve</button></span><span class="pchev" aria-hidden="true">▾</span></summary>${mCard(m)}<div class="pendpv">${(()=>{try{const R={};for(const id in C.R)R[id]={...C.R[id]};return battlePreview(m,evalMatch(m,R),l=>byId[l.reg]?.n||'')}catch(e){return''}})()}</div><div class="pendact"><button class="btn pri" type="button" data-approve="${esc(m.id)}">Approve</button><button class="btn" type="button" data-editm="${esc(m.id)}">Edit</button><button class="btn" type="button" data-reject="${esc(m.id)}">Reject</button></div></details>`}catch(err){return`<div class="pend"><p class="demo" style="padding:12px">A pending battle (${esc(m.id||'?')}) could not be shown. <button class="btn" type="button" data-reject="${esc(m.id)}">Reject it</button></p></div>`}}).join(''):'<p class="demo">Nothing waiting.</p>';
   const q=norm($('aq').value),cnt=battleCounts(),fN=$('aNat').value,fK=$('aKind').value;
   {const nats=[...new Set(ALL.filter(r=>!r.del).map(r=>r.nat||'Unknown'))].sort();const opt=(sel,all,list,cur)=>{sel.innerHTML=`<option value="">${all}</option>`+list.map(n=>`<option ${n===cur?'selected':''}>${esc(n)}</option>`).join('')};opt($('aNat'),'All nations',nats,fN);opt($('gNat'),'All nations',nats,$('gNat').value);
@@ -3117,8 +3190,100 @@ document.addEventListener('keydown',e=>{if(!LED.id||e.target.id!=='ledP')return;
   else if(e.key==='Escape'&&bs.length){e.preventDefault();e.stopPropagation();ledSugHide()}},true);
 document.addEventListener('change',e=>{if(!LED.id)return;if(e.target.id==='ledC'){const v=e.target.value;LED.newC=v==='__new';if(!LED.newC)LED.c=v;$('ledCn').hidden=!LED.newC;if(LED.newC)$('ledCn').focus();ledSync();return}if(e.target.id==='ledNat'){LED.newC=false;if(!ledNatLines().some(z=>z.c===LED.c))LED.c='';ledCorpsOpts();ledSync();return}if(e.target.id==='ledFile'){const f=e.target.files[0];if(f){LED.file=f;LED.rm=false}ledSync()}else if(e.target.closest('#ledF'))ledSync()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&LED.id&&!$('cfm')?.offsetParent){e.preventDefault();$('led').querySelector('[data-ledclose]').click()}});
+/* ---------- readable battle preview (the same layout for Discord posts and saved battles) ---------- */
+const starTxt=n=>n>0?'★'.repeat(Math.min(6,n)):'<span class="demo">–</span>';
+function mdPreview(v,opt={}){
+  const sd=v?.sides||[],tot=sd.map(s=>+s.score||0),win=tot[0]===tot[1]?-1:tot[0]>tot[1]?0:1;
+  const head=`<div class="mdh"><b>⚔️ ${esc([v?.map,v?.server].filter(Boolean).join(' · ')||'Battle')}</b>${opt.sub?` <span class="demo">${esc(opt.sub)}</span>`:''}</div>`;
+  const armies=`<table class="mdt"><thead><tr><th>Army</th><th>Side</th><th class="r">Tickets</th></tr></thead><tbody>${sd.map((s,i)=>`<tr${i===win?' class="won"':''}><td><b>${esc(s.army||'Army '+(i+1))}</b></td><td>${esc([s.role,s.players?s.players+' players':''].filter(Boolean).join(' · ')||(i?'Right':'Left'))}</td><td class="r">${i===win?'<b>':''}${(+s.score||0).toLocaleString()}${i===win?'</b> 🏆':''}</td></tr>`).join('')}</tbody></table>`;
+  const warn=[];
+  const sides=sd.map((s,i)=>{const sum=(s.lines||[]).reduce((q,l)=>q+(+l.score||0),0);if(s.score&&Math.abs(sum-s.score)>s.score*.03)warn.push(`${esc(s.army||'Army '+(i+1))}: line scores add up to ${sum.toLocaleString()}, the army has ${(+s.score).toLocaleString()} tickets.`);
+    return`<div class="mds"><div class="mdst">${i?'⚔️':'🛡️'} ${esc([s.role,s.army].filter(Boolean).join(' · ')||'Army '+(i+1))}</div><table class="mdt"><thead><tr><th class="r">Players</th><th>Line</th><th class="c">Stars</th><th class="r">Score</th></tr></thead><tbody>${(s.lines||[]).map(l=>`<tr><td class="r">${+l.players||''}</td><td>${esc(l.name||'')}</td><td class="c st">${starTxt(+l.stars||0)}</td><td class="r">${(+l.score||0).toLocaleString()}</td></tr>`).join('')}</tbody></table></div>`}).join('');
+  return`<div class="mdpv">${head}${armies}${sides}${warn.map(w=>`<p class="mdwarn">⚠️ <b>Check:</b> ${w}</p>`).join('')}</div>`;
+}
+const battleToRead=m=>({map:m.battle||'',server:m.map||'',sides:m.sides.map(s=>({army:s.army,score:tix(s),lines:s.lines.map(l=>({name:byId[l.reg]?.n||String(l.reg).replace(/^new:/,''),players:l.players,stars:l.stars,score:l.score}))}))});
+/* ---------- duplicate battles ---------- */
+const DUP={ignore:new Set(),loaded:false};
+const dayNo=d=>{const[y,m,dd]=String(d||'').split('-').map(Number);return y?Date.UTC(y,m-1,dd)/864e5:NaN};
+const pairKey=(a,b)=>[a,b].sort().join('|');
+/* how alike two battles look: 'certain', 'likely' or '' */
+function dupLevel(a,b){
+  const da=dayNo(a.date),db=dayNo(b.date);if(!(Math.abs(da-db)<=1))return'';
+  const ta=a.sides.map(tix),tb=b.sides.map(tix);
+  for(const sw of[0,1]){const B=sw?[...b.sides].reverse():b.sides,T=sw?[...tb].reverse():tb;
+    if(ta[0]>0&&ta[0]===T[0]&&ta[1]===T[1])return'certain';
+    const close=ta.every((t,i)=>t&&T[i]&&Math.abs(t-T[i])<=Math.max(t,T[i])*.02);
+    const same=a.sides.every((s,i)=>{const A=new Set(s.lines.map(l=>l.reg)),Bs=B[i].lines.map(l=>l.reg);if(!A.size||!Bs.length)return false;const hit=Bs.filter(r=>A.has(r)).length;return hit/Math.max(A.size,Bs.length)>=.7});
+    if(close&&same)return'likely'}
+  return'';
+}
+function findDups(){
+  const all=state.matches.concat(state.pending),out=[];
+  for(let i=0;i<all.length;i++)for(let j=i+1;j<all.length;j++){const lv=dupLevel(all[i],all[j]);if(lv&&!DUP.ignore.has(pairKey(all[i].id,all[j].id)))out.push({a:all[i],b:all[j],lv})}
+  return out.sort((x,y)=>(x.lv===y.lv?0:x.lv==='certain'?-1:1)||(x.a.date<y.a.date?1:-1));
+}
+const dupsOf=m=>state.matches.concat(state.pending).filter(x=>x!==m&&x.id!==m.id&&dupLevel(m,x)&&!DUP.ignore.has(pairKey(m.id,x.id)));
+async function dupLoad(){if(DUP.loaded)return;DUP.loaded=true;let pairs=[];
+  if(CF){try{pairs=(await apiPost({action:'dupignore'})).pairs||[]}catch(e){}}else{try{pairs=JSON.parse(localStorage.getItem('nwlDupIgnore')||'[]')}catch(e){}}
+  DUP.ignore=new Set(pairs);dupRender()}
+async function dupIgnore(key){DUP.ignore.add(key);const pairs=[...DUP.ignore];
+  if(CF){try{await apiPost({action:'dupignore',pairs})}catch(e){}}else{try{localStorage.setItem('nwlDupIgnore',JSON.stringify(pairs))}catch(e){}}dupRender()}
+function dupRender(){
+  const sec=$('secDup');if(!sec)return;sec.hidden=!ADMIN;if(!ADMIN)return;
+  const ds=findDups();$('dupN').textContent=ds.length?`(${ds.length})`:'';
+  $('dupList').innerHTML=ds.length?ds.map(({a,b,lv})=>`<div class="dupit ${lv}"><div class="duphd"><span class="duptag ${lv}">${lv==='certain'?'Certain duplicate':'Likely duplicate'}</span><button class="btn" type="button" data-dupok="${esc(pairKey(a.id,b.id))}">Not a duplicate</button></div>
+    <div class="dupcols">${[a,b].map(m=>`<div class="dupcol">${mdPreview(battleToRead(m),{sub:[fmtDate(m.date),m.status==='pending'?'Pending':'Approved',m.by?'sent by '+m.by:''].filter(Boolean).join(' · ')})}<p><button class="btn danger" type="button" data-dupdel="${esc(m.id)}">Delete this one</button></p></div>`).join('')}</div></div>`).join(''):'<p class="demo">No duplicates found.</p>';
+}
+document.addEventListener('click',async e=>{const t=e.target.closest('[data-dupok],[data-dupdel]');if(!t||!ADMIN)return;
+  if(t.dataset.dupok){dupIgnore(t.dataset.dupok);return}
+  const id=t.dataset.dupdel,m=state.matches.find(x=>x.id===id)||state.pending.find(x=>x.id===id);if(!m)return;
+  if(!await askConfirm('Delete this battle?',[`<b>${esc(bTitle(m))}</b>: ${esc(m.sides[0].army||'Left army')} vs ${esc(m.sides[1].army||'Right army')} · ${esc(fmtDate(m.date))}`,m.status==='pending'?'It is still pending, so no SR changes.':'Every SR is worked out again without it.'],'Delete battle',true))return;
+  if(m.status==='pending'){admBattle(id,'reject');return}
+  if(API){t.textContent='Deleting…';try{await apiPost({action:'delete',id})}catch(err){t.textContent=err?.code==='auth'?'Sign in as admin again':'Could not delete';return}}
+  state.matches=state.matches.filter(x=>x.id!==id);save('Battle deleted');dupRender()});
+/* Discord inbox: battle posts read by the NWL Stats bot */
+const DISC={items:[],setup:null,checked:'',error:'',raw:{},open:'',pv:''};
+/* a battle already saved with the same tickets (either order) within a day of the post */
+function discDupe(x,d){const t=(d.sides||[]).map(s=>+s.score||0);if(!(t[0]>0))return null;const day=(()=>{const q=new Date(x.at);return isNaN(q)?NaN:Date.UTC(q.getFullYear(),q.getMonth(),q.getDate())/864e5})();
+  return state.matches.concat(state.pending).find(m=>{const T=m.sides.map(tix);return((T[0]===t[0]&&T[1]===t[1])||(T[0]===t[1]&&T[1]===t[0]))&&!(Math.abs(dayNo(m.date)-day)>1)})||null}
+const discTitle=d=>[d?.map,d?.server].filter(Boolean).join(' · ')||'Battle';
+function discWhen(iso){const t=Date.parse(iso);if(!t)return'';const s=(Date.now()-t)/1000;if(s<90)return'just now';if(s<3600)return Math.round(s/60)+' min ago';if(s<86400)return Math.round(s/3600)+' h ago';return new Date(t).toLocaleDateString(undefined,{month:'short',day:'numeric'})}
+async function discLoad(check){
+  const msg=$('discMsg');if(check)msg.textContent=' Checking Discord…';
+  try{const r=await apiPost({action:check?'inboxcheck':'inbox'});DISC.items=r.items||[];DISC.setup=r.setup;DISC.checked=r.checked;DISC.error=r.error;msg.textContent=check?(r.added?` Found ${r.added} new battle${r.added>1?'s':''}.`:' Nothing new.'):''}
+  catch(e){msg.textContent=' '+(e?.message||'Could not reach Discord.')}
+  discRender();
+}
+function discRender(){
+  const box=$('discList');if(!box)return;
+  const st=DISC.setup,news=DISC.items.filter(x=>x.status==='new');
+  $('discN').textContent=news.length?`(${news.length})`:'';
+  $('discStat').innerHTML=!st?'Loading…':!st.token||!st.channel?`Not set up yet: add <b>DISCORD_BOT_TOKEN</b> (as a Secret) and <b>DISCORD_CHANNEL_ID</b> in Cloudflare, then wait a minute. ${st.token?'':'The bot token is missing. '}${st.channel?'':'The channel ID is missing.'}`
+    :DISC.error?`<span class="discerr">Problem: ${esc(DISC.error)}</span>`:`Watching your battle channel. Last checked ${esc(discWhen(DISC.checked)||'not yet')}.`;
+  const all=$('discAll').checked,list=DISC.items.filter(x=>all||x.status==='new'||x.status==='unread');
+  box.innerHTML=list.length?list.map(x=>{const d=x.data,sd=d?.sides||[];
+    const vs=sd.length?sd.map(s=>`<span class="discarmy">${esc(s.army||s.role||'Army')}</span> <b>${(s.score||0).toLocaleString()}</b>`).join(' <span class="demo">vs</span> '):'';
+    const ln=sd.map(s=>s.lines.length).join(' v ');
+    const dupe=d?discDupe(x,d):null;
+    return`<div class="discit ${esc(x.status)}"><div class="discmain"><b>${esc(discTitle(d))}</b> <span class="demo">${esc(discWhen(x.at))}${ln?` · ${ln} lines`:''}${x.status==='done'?' · saved':x.status==='dismissed'?' · dismissed':''}</span><div>${vs||`<span class="demo">${esc(x.note||'Not a battle post')}</span>`}</div>${dupe&&x.status!=='done'?`<div class="discdupe">Already on the site: ${esc(bTitle(dupe))} · ${esc(fmtDate(dupe.date))}${dupe.status==='pending'?' (pending)':''}</div>`:''}</div>
+      <div class="discacts">${d?`<button class="btn" type="button" data-discpv="${esc(x.id)}">${DISC.pv===x.id?'Hide preview':'Preview'}</button>`:''}${d&&x.status!=='done'?`<button class="btn${dupe?'':' pri'}" type="button" data-discrev="${esc(x.id)}">${dupe?'Review anyway':'Review'}</button>`:''}${x.status==='new'||x.status==='unread'?`<button class="btn" type="button" data-discdis="${esc(x.id)}">Dismiss</button>`:x.status==='dismissed'?`<button class="btn" type="button" data-discundo="${esc(x.id)}">Restore</button>`:''}<button class="discdev" type="button" data-discraw="${esc(x.id)}">${DISC.open===x.id?'Hide developer data':'Developer data'}</button></div>
+      ${DISC.pv===x.id&&d?`<div class="discpv">${mdPreview(d,{sub:discWhen(x.at)})}</div>`:''}
+      ${DISC.open===x.id?`<pre class="discraw">${esc(JSON.stringify(DISC.raw[x.id]||'Loading…',null,1))}</pre>`:''}</div>`}).join(''):`<p class="demo">${st&&st.token&&st.channel?'No new battle posts.':''}</p>`;
+}
+document.addEventListener('change',e=>{if(e.target.id==='discAll')discRender()});
+document.addEventListener('click',async e=>{
+  const t=e.target.closest('#discCheck,[data-discrev],[data-discdis],[data-discundo],[data-discraw],[data-discpv]');if(!t)return;
+  if(t.dataset.discpv){DISC.pv=DISC.pv===t.dataset.discpv?'':t.dataset.discpv;discRender();return}
+  if(t.id==='discCheck'){t.disabled=true;await discLoad(true);t.disabled=false;return}
+  if(t.dataset.discrev){const x=DISC.items.find(i=>i.id===t.dataset.discrev);if(!x?.data)return;
+    const go=()=>{location.hash='upload';setTimeout(()=>{const off=readToDraft(x.data,{discId:x.id,date:(()=>{const t=new Date(x.at);return isNaN(t)?today():`${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,'0')}-${String(t.getDate()).padStart(2,'0')}`})(),by:'Discord'});$('readMsg').textContent=(off?'From Discord, but the line scores add up to quite a bit less or more than the army tickets. Check the line scores below.':'Filled in from the Discord post. Check the names, pick the region, then save.')+' Which army is left or right follows the order in the post.'},60)};
+    if(draft)askConfirm('Replace the battle in the upload form?',['What is in the upload form now is cleared.'],'Replace').then(ok=>ok&&go());else go();return}
+  if(t.dataset.discdis||t.dataset.discundo){const id=t.dataset.discdis||t.dataset.discundo,st=t.dataset.discdis?'dismissed':'new';try{await apiPost({action:'inboxset',id,status:st});const x=DISC.items.find(i=>i.id===id);if(x)x.status=st}catch(err){$('discMsg').textContent=' '+(err?.message||'Could not save')}discRender();return}
+  if(t.dataset.discraw){const id=t.dataset.discraw;if(DISC.open===id){DISC.open='';discRender();return}DISC.open=id;discRender();if(!DISC.raw[id]){try{DISC.raw[id]=(await apiPost({action:'inboxraw',id})).raw}catch(err){DISC.raw[id]=String(err?.message||err)}discRender()}}
+});
+function discShow(){const d=$('secDisc');if(!d)return;const on=CF&&ADMIN;d.hidden=!on;if(on&&!DISC.setup)discLoad(false)}
 /* Cloudflare admin tools: backup and moving in from the Google Sheet */
-function mvShow(){const d=$('secMove');if(!d)return;d.hidden=!(CF&&ADMIN);const u=$('mvUrl');if(u&&!u.value&&typeof window.NWL_OLD_API==='string')u.value=window.NWL_OLD_API}
+function mvShow(){discShow();const d=$('secMove');if(!d)return;d.hidden=!(CF&&ADMIN);const u=$('mvUrl');if(u&&!u.value&&typeof window.NWL_OLD_API==='string')u.value=window.NWL_OLD_API}
 document.addEventListener('click',async e=>{
   if(e.target.id==='mvExport'){const m=$('mvExMsg');m.textContent=' Preparing…';try{const j=await apiPost({action:'export'});const blob=new Blob([JSON.stringify(j,null,1)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='nwl-stats-backup-'+today()+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);m.textContent=` Downloaded: ${j.battles.length} battles, ${j.lines.length} line records.`}catch(err){m.textContent=' Could not make the backup: '+(err?.message||err)}return}
   if(e.target.id!=='mvGo')return;
@@ -3163,6 +3328,7 @@ async function admGroup(p,mode){
 }
 async function admBattle(id,act){
   const m=state.pending.find(x=>x.id===id)||state.matches.find(x=>x.id===id);if(!m)return;
+  if(act==='approve'){const d=state.matches.filter(x=>dupLevel(m,x)&&!DUP.ignore.has(pairKey(m.id,x.id)));if(d.length&&!await askConfirm('This battle may already be on the site',d.slice(0,3).map(x=>`<b>${esc(bTitle(x))}</b>: ${esc(x.sides[0].army||'Left army')} vs ${esc(x.sides[1].army||'Right army')} · ${esc(fmtDate(x.date))} (${dupLevel(m,x)==='certain'?'same tickets':'nearly the same'})`).concat(['Approving it anyway counts the battle twice.']),'Approve anyway'))return}
   try{if(API)await apiPost({action:act==='approve'?'approve':'reject',id})}catch(err){note(err?.code==='auth'?'Your admin sign-in ran out. Sign in again.':'Could not update the battle.');return}
   state.pending=state.pending.filter(x=>x!==m);
   if(act==='approve'){delete m.status;state.matches.push(m)}
@@ -3305,12 +3471,14 @@ setVids();matchMedia('(prefers-reduced-motion: reduce), (max-width: 760px), (hov
 const VIEWS=['leaderboard','matches','lineup','nations','league','upload','admin','how'];
 /* Cloudflare: battles, profiles, regiments and nations get clean addresses (?b= ?l= ?g= ?n=) that show a Discord preview */
 const QKEYS=[['b','battle-'],['n','nation-'],['g','g-'],['l','']];
-function curHash(){if(location.hash.length>1)return location.hash.slice(1);if(!CF)return'';const q=new URLSearchParams(location.search);for(const[k,pre]of QKEYS){const v=q.get(k);if(v)return pre+(k==='b'?encodeURIComponent(v):v)}return''}
-function prettyOf(h){if(!h)return'/';if(h.startsWith('battle-'))return'/?b='+h.slice(7);if(h.startsWith('nation-'))return'/?n='+h.slice(7);if(h.startsWith('g-'))return'/?g='+h.slice(2);if(byId[h]&&!byId[h].sup&&!byId[h].del)return'/?l='+encodeURIComponent(h);return'/#'+h}
+const PATHK={battle:'battle-',nation:'nation-',regiment:'g-',profile:''};
+function curHash(){if(location.hash.length>1)return location.hash.slice(1);if(!CF)return'';const pm=location.pathname.match(/^\/(profile|battle|regiment|nation)\/([^/]+)/);if(pm){let v=pm[2];try{v=decodeURIComponent(v)}catch(e){}return PATHK[pm[1]]+(pm[1]==='battle'?encodeURIComponent(v):v)}const q=new URLSearchParams(location.search);for(const[k,pre]of QKEYS){const v=q.get(k);if(v)return pre+(k==='b'?encodeURIComponent(v):v)}return''}
+function prettyOf(h){if(!h)return'/';if(h.startsWith('battle-'))return'/battle/'+h.slice(7);if(h.startsWith('nation-'))return'/nation/'+encodeURIComponent(h.slice(7));if(h.startsWith('g-'))return'/regiment/'+encodeURIComponent(h.slice(2));if(byId[h]&&!byId[h].sup&&!byId[h].del)return'/'+profPath(h);return'/#'+h}
 function setUrl(h){try{history.replaceState(null,'',CF?prettyOf(h):'#'+h)}catch(e){}}
 let urlReady=false;/* wait until the battles have loaded, so a link to a new line isn't lost */
 function syncUrl(h){if(!CF||!urlReady)return;const want=prettyOf(h);if(location.pathname+location.search+location.hash!==want){try{history.replaceState(null,'',want)}catch(e){}}}
 if(CF)addEventListener('popstate',()=>{if(!location.hash)route()});
+if(CF&&document.querySelector('base'))addEventListener('click',e=>{if(e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;const a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a||a.target)return;e.preventDefault();const h=a.getAttribute('href').slice(1);if(h&&location.hash.slice(1)!==h)location.hash=h;else if(h&&location.pathname!=='/')route()});
 function route(){
   const h0=curHash(),h=h0==='battles'?'matches':h0==='league-schedule'?'league':h0;if(h0==='league-schedule')setTimeout(()=>$('lsched')?.scrollIntoView({block:'start'}),50);
   if(h0==='matches'){try{history.replaceState(null,'','#battles')}catch(e){}}

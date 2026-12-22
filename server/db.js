@@ -10,7 +10,7 @@
 
 export const EMOJIS = ['fire', 'skull', 'crown', 'clap'];
 /* how many screenshot reads, battle submissions and reactions anyone may make, per 10 minutes, across the whole site */
-export const LIMITS = { read: 40, submit: 20, react: 300 };
+export const LIMITS = { read: 40, submit: 20, react: 300, readq: 3000 };
 const DEFAULT_MODELS = ['gemini-flash-latest', 'gemini-2.5-flash'];
 
 let ready = false;
@@ -21,7 +21,10 @@ export async function ensure(db) {
     db.prepare(`CREATE TABLE IF NOT EXISTS lines (id TEXT PRIMARY KEY, data TEXT NOT NULL, saved_at TEXT)`),
     db.prepare(`CREATE TABLE IF NOT EXISTS reactions (battle TEXT NOT NULL, line TEXT NOT NULL, emoji TEXT NOT NULL, voter TEXT NOT NULL, at TEXT, PRIMARY KEY (battle, line, emoji, voter))`),
     db.prepare(`CREATE TABLE IF NOT EXISTS rl (k TEXT PRIMARY KEY, n INTEGER NOT NULL, exp INTEGER NOT NULL)`),
-    db.prepare(`CREATE TABLE IF NOT EXISTS meta (k TEXT PRIMARY KEY, v TEXT)`)
+    db.prepare(`CREATE TABLE IF NOT EXISTS meta (k TEXT PRIMARY KEY, v TEXT)`),
+    /* the screenshot-reading queue: waiting tickets, and recent Gemini calls */
+    db.prepare(`CREATE TABLE IF NOT EXISTS gq (id TEXT PRIMARY KEY, t INTEGER NOT NULL, seen INTEGER NOT NULL, slot INTEGER NOT NULL DEFAULT 0, tries INTEGER NOT NULL DEFAULT 0)`),
+    db.prepare(`CREATE TABLE IF NOT EXISTS gcalls (t INTEGER NOT NULL, tk TEXT)`)
   ]);
   ready = true;
 }
@@ -204,32 +207,153 @@ export async function getMeta(db, k) {
 
 /* ---------- Gemini ---------- */
 
-export async function readScreenshot(env, b) {
-  const key = env.GEMINI_API_KEY;
-  if (!key) throw new ApiError('GEMINI_API_KEY is not set in the Cloudflare project settings');
-  if (!b.data || !b.mime) throw new ApiError('No screenshot was sent');
-  if (String(b.data).length > 8000000) throw new ApiError('Screenshot is too large');
+/* ---------- reading a scoreboard screenshot: Gemini first, then backups ----------
+   Gemini (GEMINI_API_KEY), waiting in a queue when its per-minute limit is reached. Only if Gemini is down or
+   out for the day: Mistral (if MISTRAL_API_KEY is set), then Cloudflare Workers AI (needs no key). */
+
+const tidyJson = t => JSON.parse(String(t || '').replace(/^\s*```(?:json)?\s*|\s*```\s*$/g, '').trim());
+
+async function readGemini(env, key, b) {
   const models = env.GEMINI_MODEL ? [env.GEMINI_MODEL] : DEFAULT_MODELS;
-  const payload = {
-    contents: [{ role: 'user', parts: [
-      { text: String(b.prompt || '').slice(0, 6000) },
-      { inline_data: { mime_type: String(b.mime), data: String(b.data) } }
-    ] }],
-    generationConfig: { temperature: 0, responseMimeType: 'application/json' }
-  };
   let lastErr = '';
   for (const model of models) {
-    const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, {
-      method: 'POST', headers: { 'content-type': 'application/json', 'x-goog-api-key': key }, body: JSON.stringify(payload)
-    });
-    const text = await res.text();
-    if (res.status === 404) { lastErr = `Model ${model} was not found`; continue; }
-    if (res.status === 429) throw new ApiError('Gemini is busy or the free limit was reached. Try again in a minute.', 'rate_limited');
-    if (res.status !== 200) throw new ApiError(`Gemini error ${res.status}: ${text.slice(0, 300)}`);
-    const data = JSON.parse(text);
-    const parts = (((data.candidates || [])[0] || {}).content || {}).parts || [];
-    const answer = parts.map(p => p.text || '').join('').replace(/^```(?:json)?\s*|\s*```$/g, '').trim();
-    return JSON.parse(answer);
+    for (const think of [true, false]) {
+      const payload = {
+        contents: [{ role: 'user', parts: [{ text: b.prompt }, { inline_data: { mime_type: b.mime, data: b.data } }] }],
+        generationConfig: { temperature: 0, responseMimeType: 'application/json', ...(think ? { thinkingConfig: { thinkingLevel: 'low' } } : {}) }
+      };
+      const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, {
+        method: 'POST', headers: { 'content-type': 'application/json', 'x-goog-api-key': key }, body: JSON.stringify(payload)
+      });
+      const text = await res.text();
+      if (res.status === 400 && think && /think/i.test(text)) continue; /* this model doesn't take a thinking level: ask again without it */
+      if (res.status === 404) { lastErr = `model ${model} not found`; break; }
+      if (res.status === 429) { const er = new ApiError('Gemini is busy or its free limit was reached', 'rate_limited'); er.daily = /per\s*day|PerDay|daily/i.test(text); throw er; }
+      if (res.status !== 200) throw new ApiError(`Gemini error ${res.status}: ${text.slice(0, 200)}`);
+      const parts = ((((JSON.parse(text).candidates || [])[0] || {}).content || {}).parts || []).filter(p => !p.thought);
+      return tidyJson(parts.map(p => p.text || '').join(''));
+    }
   }
-  throw new ApiError(lastErr + '. Set GEMINI_MODEL in the Cloudflare project settings to a current model id.');
+  throw new ApiError(`Gemini: ${lastErr}. Set GEMINI_MODEL in the Cloudflare settings to a current model id.`);
+}
+
+async function readMistral(env, b) {
+  const res = await fetch('https://api.mistral.ai/v1/chat/completions', {
+    method: 'POST',
+    headers: { 'content-type': 'application/json', authorization: 'Bearer ' + env.MISTRAL_API_KEY },
+    body: JSON.stringify({
+      model: env.MISTRAL_MODEL || 'mistral-small-latest', temperature: 0, response_format: { type: 'json_object' },
+      messages: [{ role: 'user', content: [{ type: 'text', text: b.prompt }, { type: 'image_url', image_url: `data:${b.mime};base64,${b.data}` }] }]
+    })
+  });
+  const text = await res.text();
+  if (res.status === 429) throw new ApiError('Mistral is busy or its free limit was reached', 'rate_limited');
+  if (res.status !== 200) throw new ApiError(`Mistral error ${res.status}: ${text.slice(0, 200)}`);
+  return tidyJson((((JSON.parse(text).choices || [])[0] || {}).message || {}).content);
+}
+
+async function readWorkersAI(env, b) {
+  const model = env.WORKERS_AI_MODEL || '@cf/meta/llama-4-scout-17b-16e-instruct';
+  const out = await env.AI.run(model, {
+    max_tokens: 2500, temperature: 0, response_format: { type: 'json_object' },
+    messages: [{ role: 'user', content: [{ type: 'text', text: b.prompt }, { type: 'image_url', image_url: { url: `data:${b.mime};base64,${b.data}` } }] }]
+  });
+  const r = out && out.response;
+  if (r && typeof r === 'object') return r;
+  return tidyJson(r);
+}
+
+/* ---------- the queue ----------
+   Gemini's free tier allows only a few reads a minute. Instead of being refused, each read takes a ticket.
+   Tickets go in arrival order; a ticket may read once a slot is free in the last 60 seconds. A page that
+   stops checking in (closed tab) loses its place after 20 seconds. */
+
+const gemRpm = env => Math.max(1, Math.min(60, +env.GEMINI_RPM || 4));
+const newTicket = () => (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(36).slice(2));
+
+export async function queueTurn(db, env, ticket) {
+  const now = Date.now(), rpm = gemRpm(env);
+  await db.batch([
+    db.prepare(`DELETE FROM gcalls WHERE t < ?`).bind(now - 120000),
+    db.prepare(`DELETE FROM gq WHERE seen < ?`).bind(now - 20000)
+  ]);
+  ticket = String(ticket || '').slice(0, 64) || newTicket();
+  await db.batch([
+    db.prepare(`INSERT OR IGNORE INTO gq (id, t, seen) VALUES (?, ?, ?)`).bind(ticket, now, now),
+    db.prepare(`UPDATE gq SET seen = ? WHERE id = ?`).bind(now, ticket)
+  ]);
+  const me = await db.prepare(`SELECT t, slot FROM gq WHERE id = ?`).bind(ticket).first();
+  if (me.slot && now - me.slot < 45000) return { go: true, ticket };
+  const ahead = (await db.prepare(`SELECT COUNT(*) AS n FROM gq WHERE slot = 0 AND (t < ? OR (t = ? AND id < ?))`).bind(me.t, me.t, ticket).first()).n;
+  const pos = ahead + 1;
+  const times = (await db.prepare(`SELECT t FROM gcalls WHERE t > ? ORDER BY t`).bind(now - 60000).all()).results.map(r => r.t);
+  const free = rpm - times.length;
+  if (pos <= free) {
+    const got = await db.prepare(`INSERT INTO gcalls (t, tk) SELECT ?, ? WHERE (SELECT COUNT(*) FROM gcalls WHERE t > ?) < ? RETURNING t`)
+      .bind(now, ticket, now - 60000, rpm).first();
+    if (got) { await db.prepare(`UPDATE gq SET slot = ? WHERE id = ?`).bind(now, ticket).run(); return { go: true, ticket }; }
+  }
+  const need = pos - Math.max(0, free);               /* how many slots must free up before it's our turn */
+  const k = Math.min(times.length - 1, Math.max(0, need - 1));
+  const wait = times.length ? times[k] + 60000 - now + Math.floor((need - 1) / rpm) * 60000 : 5000;
+  return { queued: true, ticket, pos, wait: Math.max(1500, Math.min(180000, wait + 300)) };
+}
+
+/* Gemini said "too many" even though the queue let us through: everyone waits for the minute to pass */
+async function queueBackOff(db, env, ticket) {
+  const now = Date.now(), rpm = gemRpm(env);
+  const st = [db.prepare(`UPDATE gq SET slot = 0, tries = tries + 1 WHERE id = ?`).bind(ticket)];
+  for (let i = 0; i < rpm; i++) st.push(db.prepare(`INSERT INTO gcalls (t, tk) VALUES (?, '')`).bind(now));
+  await db.batch(st);
+  return (await db.prepare(`SELECT tries FROM gq WHERE id = ?`).bind(ticket).first() || {}).tries || 0;
+}
+
+const doneTicket = (db, ticket) => db.prepare(`DELETE FROM gq WHERE id = ?`).bind(ticket).run().catch(() => {});
+
+export async function readScreenshot(env, body, db) {
+  const b = { prompt: String(body.prompt || '').slice(0, 8000), mime: String(body.mime || ''), data: String(body.data || '') };
+  const backups = [];
+  if (env.MISTRAL_API_KEY) backups.push({ by: 'mistral', name: 'Mistral', run: () => readMistral(env, b) });
+  if (env.AI && env.WORKERS_AI !== 'off') backups.push({ by: 'workers-ai', name: 'Cloudflare AI', run: () => readWorkersAI(env, b) });
+  const fails = [];
+  let ticket = '';
+
+  if (env.GEMINI_API_KEY) {
+    /* wait our turn (no image needed for that: action "readq" checks in without one) */
+    const turn = await queueTurn(db, env, body.ticket);
+    ticket = turn.ticket;
+    if (!turn.go) return turn;
+    if (!b.data || !b.mime) return { go: true, ticket };
+    if (b.data.length > 8000000) { await doneTicket(db, ticket); throw new ApiError('Screenshot is too large'); }
+    await limit(db, 'read');
+    try {
+      const result = await readGemini(env, env.GEMINI_API_KEY, b);
+      if (!result || !Array.isArray(result.sides)) throw new ApiError('answer was not a scoreboard');
+      await doneTicket(db, ticket);
+      return { result, by: 'gemini', name: 'Gemini', fallback: [] };
+    } catch (e) {
+      const daily = e.code === 'rate_limited' && e.daily;
+      if (e.code === 'rate_limited' && !daily) {
+        const tries = await queueBackOff(db, env, ticket);
+        /* a few minutes of "too many" in a row: Gemini is probably out for the day, so try a backup */
+        if (tries < 4 || !backups.length) return { queued: true, ticket, pos: 1, wait: 30000, busy: true };
+      }
+      fails.push({ name: 'Gemini', code: e.code, msg: String(e.message || e).slice(0, 200) });
+    }
+  } else if (!b.data || !b.mime) throw new ApiError('No screenshot was sent');
+  else await limit(db, 'read');
+
+  /* Gemini is down, out for the day, or not set up: backups */
+  for (const r of backups) {
+    try {
+      const result = await r.run();
+      if (!result || !Array.isArray(result.sides)) throw new ApiError('answer was not a scoreboard');
+      if (ticket) await doneTicket(db, ticket);
+      return { result, by: r.by, name: r.name, fallback: fails.map(f => f.name) };
+    } catch (e) { fails.push({ name: r.name, code: e.code, msg: String(e.message || e).slice(0, 200) }); }
+  }
+  if (ticket) await doneTicket(db, ticket);
+  if (!fails.length) throw new ApiError('No AI reader is set up: add GEMINI_API_KEY in the Cloudflare settings');
+  if (fails.every(f => f.code === 'rate_limited')) throw new ApiError('Gemini has used up its free reads for today. Try again tomorrow, or fill the battle in by hand.', 'rate_limited');
+  throw new ApiError(fails.map(f => `${f.name}: ${f.msg}`).join(' · '));
 }

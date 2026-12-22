@@ -6,6 +6,10 @@
   // the site's files (img/, flags/ …) are served straight from the repo;
   // the home page (for link previews) and anything that isn't a file (/api, /b/…) go to worker.js
   "assets": { "directory": "./", "binding": "ASSETS", "run_worker_first": ["/", "/index.html"] },
+  // every minute the Worker checks the Discord channel for new battle posts (free)
+  "triggers": { "crons": ["* * * * *"] },
+  // Cloudflare Workers AI: the free backup screenshot reader (no key needed)
+  "ai": { "binding": "AI" },
   // the database you created, named nwl-stats
   "d1_databases": [
     { "binding": "DB", "database_name": "nwl-stats", "database_id": "85f24731-7828-4014-8e23-3c63464ca82b" }

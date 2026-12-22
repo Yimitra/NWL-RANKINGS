@@ -94,16 +94,35 @@ After that, new battles go only to Cloudflare. Leave the Google Sheet alone for 
 
 ## Link previews
 
-On the Cloudflare site, whenever a **battle, line profile, regiment or nation** is open, the address bar shows a clean link:
+Every page has its own address:
 
-- `…workers.dev/?b=<battle>`
-- `…workers.dev/?l=<line>`
-- `…workers.dev/?g=<regiment>`
-- `…workers.dev/?n=<nation>`
+- `nwlstats.com/profile/<code>/<name>`, e.g. `nwlstats.com/profile/r4/d3-imperial-vanguard`
+- `nwlstats.com/battle/<code>`, e.g. `nwlstats.com/battle/gc01`
+- `nwlstats.com/regiment/<name>`
+- `nwlstats.com/nation/<name>`, e.g. `nwlstats.com/nation/austria`
 
-Copy it straight from the address bar (or use **Copy link** on the page: it gives the same link). Pasted into Discord, it shows the score, SR or summary with a picture; clicking it opens that exact page. Older short links (`/b/…`, `/l/…`) keep working too.
+Copy it from the address bar or use **Copy link**. Pasted into Discord, it shows the score, SR or summary with a picture. On a profile only the code counts: `/profile/r4` works on its own, and after a rename the name at the end updates itself, so old links keep working. Older links (`?l=…`, `/l/…`, `/b/…`) forward to the new addresses.
 
-Line, regiment and nation previews use a summary of everyone's SR that the site saves whenever an **admin** opens the site or saves a change. Discord also remembers a preview for a while, so a just-changed SR can take a little time to show.
+## Screenshot readers (AI)
+
+**Gemini** (your `GEMINI_API_KEY`) reads every screenshot. Its free tier only allows a few reads a minute, so the site keeps a **queue**: when the limit is reached, the button shows **In queue · #2** with a countdown, then **Reading…** when it's that person's turn. Keep the page open while queued.
+
+- The queue lets **4 reads a minute** through by default. If your Gemini limit is different, add a variable `GEMINI_RPM` (for example `10`).
+- Only if Gemini is down or has used up its free reads **for the whole day** does a backup read instead: **Cloudflare Workers AI** (no key needed), or **Mistral** first if you add a free `MISTRAL_API_KEY`. The upload page says when a backup was used.
+
+Add keys under **Workers & Pages → nwl-stats → Settings → Variables and Secrets** as type **Secret**, never in GitHub.
+
+## Discord inbox (battle posts from Discord)
+
+The NWL Stats bot reads battle posts in one Discord channel (posted there by the game's bot, through Follow, or forwarded by hand) about once a minute, and reacts ✅ on each one it picks up.
+
+1. In Cloudflare (**Workers & Pages → nwl-stats → Settings → Variables and Secrets**), add:
+   - `DISCORD_BOT_TOKEN`, type **Secret**: the bot's token from discord.com/developers
+   - `DISCORD_CHANNEL_ID`, type **Text**: right-click the channel in Discord → Copy Channel ID (turn on Developer Mode first)
+2. Open **Admin → Discord inbox**. New battles appear there. Press **Review**: the battle fills the upload form, names matched to your lines. Check it, pick the region, and save. It then waits in Pending like any other battle.
+3. **Raw data** shows exactly what Discord sent, useful if a post is read wrongly. **Check now** looks straight away instead of waiting for the minute.
+
+To stop the ✅ reactions, add a Text variable `DISCORD_REACT` = `off`.
 
 ## Keeping it healthy
 
