@@ -1651,6 +1651,16 @@ body.ledlock{overflow:hidden}
 .admsec>:not(summary){margin-left:16px;margin-right:16px}
 .admsec>.demo{margin-top:14px}
 .admsec .alist,.admsec .ggrid{margin-bottom:16px}
+
+.pacts{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}.pacts .admedit{margin:0}
+.shareb{display:inline-flex!important;align-items:center;gap:8px}
+.nhead .acts .shareb{min-height:44px}
+.mvbox{padding:4px 0 18px}.mvbox h3{font:700 15px Cinzel,Georgia,serif;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);margin:16px 0 4px}
+.mvgrid{display:grid;gap:6px;max-width:640px;margin:10px 0}.mvgrid label{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);margin-top:6px}
+.mvgrid label small{text-transform:none;letter-spacing:0;font-weight:500}.mvgrid input[type=url],.mvgrid input[type=password]{min-height:42px;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:#141413;color:var(--ink);font-size:15px}
+.mvgrid .ck{display:flex;align-items:center;gap:8px;text-transform:none;letter-spacing:0;font-size:14px;color:var(--ink);font-weight:500}
+.pacts .shareb{font-size:13px!important;min-height:34px!important;padding:4px 12px!important;gap:6px!important}.pacts .shareb svg{width:14px;height:14px}
+.nhead .acts .shareb{font:700 13px Cinzel,Georgia,serif!important;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)!important;border:1px solid rgba(246,180,14,.55)!important;border-radius:2px!important;background:transparent!important;padding:8px 18px!important}.nhead .acts .shareb:hover{background:var(--gold)!important;color:#141414!important}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
@@ -1823,6 +1833,19 @@ body.ledlock{overflow:hidden}
     <p class="demo">Rename a regiment, split it up (its lines stay, standalone), or delete it together with all its lines.</p>
     <div class="asec"><div class="admbar"><label class="admsearch"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="gq" type="search" placeholder="Find a regiment or nation" aria-label="Find a regiment"></label><select id="gNat" aria-label="Filter regiments by nation"><option value="">All nations</option></select><span class="admcount" id="gMore"></span></div>
     <div class="ggrid" id="gadm"></div></div>
+    </details>
+    <details class="admsec" id="secMove" hidden><summary><h2 class="sub">Data &amp; backups</h2><span class="admchev" aria-hidden="true"></span></summary>
+      <div class="mvbox">
+        <h3>Download a backup</h3>
+        <p class="demo">Saves every battle (pending ones too), line and reaction as one file on your computer. Keep one now and then.</p>
+        <p><button class="btn" id="mvExport" type="button">Download backup</button><span class="demo" id="mvExMsg" role="status"></span></p>
+        <h3>Move data from the Google Sheet</h3>
+        <p class="demo">Copies every battle, pending battle, line change and reaction from your old Google Sheet into this site's database. Do this once, right after setting up Cloudflare.</p>
+        <div class="mvgrid"><label for="mvUrl">Google Apps Script address</label><input id="mvUrl" type="url" placeholder="https://script.google.com/macros/s/…/exec" autocomplete="off">
+        <label for="mvPw">Google Sheet admin password <small>(only if it is different from this site's)</small></label><input id="mvPw" type="password" autocomplete="off">
+        <label class="ck"><input type="checkbox" id="mvReplace"> Replace what is already in this database</label></div>
+        <p><button class="btn pri" id="mvGo" type="button">Copy data from Google Sheet</button><span class="demo" id="mvMsg" role="status"></span></p>
+      </div>
     </details>
   </div>
 </section>
@@ -2053,7 +2076,9 @@ let lio=null;
 /* Off Claude (e.g. GitHub Pages) real YouTube thumbnails and an in-page player work; on Claude they are blocked, so flags and links are used */
 const ONCLAUDE=!!window.claude;
 /* GitHub mode: battles live in a Google Sheet and screenshots are read by Gemini, through the Apps Script URL in config.js */
-const API=(!ONCLAUDE&&typeof window.NWL_API==='string'&&/^https:\/\/script\.google(usercontent)?\.com\//.test(window.NWL_API))?window.NWL_API:'';
+const API=(()=>{if(ONCLAUDE)return'';const u=window.NWL_API;if(typeof u!=='string')return'';return /^https:\/\/script\.google(usercontent)?\.com\//.test(u)||u==='/api'||/^https:\/\/[\w.-]+\/api$/.test(u)?u:''})();
+/* Cloudflare mode: data lives in the site's own database at /api, and links get rich previews */
+const CF=!!API&&!/script\.google/.test(API);
 
 async function apiPost(body){const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({...body,admin:(()=>{try{return sessionStorage.getItem('nwladm')||''}catch(e){return''}})()})});const j=await r.json();if(j.error){const er=new Error(j.error);er.code=j.code;throw er}return j}
 function shrinkShot(f){return new Promise((res,rej)=>{const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{const k=Math.min(1,2000/im.naturalWidth),c=document.createElement('canvas');c.width=Math.round(im.naturalWidth*k);c.height=Math.round(im.naturalHeight*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);res({mime:'image/jpeg',data:c.toDataURL('image/jpeg',.92).split(',')[1]})};im.onerror=rej;im.src=u})}
@@ -2166,7 +2191,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-sqrg]');if
 function renderNation(){
   const n=NATIONS.find(x=>x.f===openNat);if(!n)return;
   const{rs,rk,avg}=natStats(n),rec=natRecord(rs,true),nids=new Set(rs.map(r=>r.id));
-  $('nhead').innerHTML=`<img class="big" src="${fsrc(n)}" alt="${esc(n.n)} flag" width="120" height="120"><div>${editBtn('nat',n.f)}<h2>${esc(n.n)}</h2><div class="full">${esc(n.full)}</div><div class="acts"><a class="rbx" href="https://www.roblox.com/communities/${n.g}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M5.2 2 2 18.8 18.8 22 22 5.2 5.2 2Zm8.3 12.6-4.1-.8.8-4.1 4.1.8-.8 4.1Z"/></svg><span>Join the Roblox group</span><i>→</i></a></div></div><div class="srbig"><b style="color:var(--gold)">${avg||'—'}${avg?'<small class="srunit">SR</small>':''}</b></div>`;
+  $('nhead').innerHTML=`<img class="big" src="${fsrc(n)}" alt="${esc(n.n)} flag" width="120" height="120"><div>${editBtn('nat',n.f)}<h2>${esc(n.n)}</h2><div class="full">${esc(n.full)}</div><div class="acts"><a class="rbx" href="https://www.roblox.com/communities/${n.g}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M5.2 2 2 18.8 18.8 22 22 5.2 5.2 2Zm8.3 12.6-4.1-.8.8-4.1 4.1.8-.8 4.1Z"/></svg><span>Join the Roblox group</span><i>→</i></a><button class="btn shareb" type="button" data-share="${esc(n.f)}" data-sharek="n"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg><span>Copy link</span></button></div></div><div class="srbig"><b style="color:var(--gold)">${avg||'—'}${avg?'<small class="srunit">SR</small>':''}</b></div>`;
   const best=rk[0]?C.R[rk[0].id]:null;
   const groups={};rs.forEach(r=>(groups[r.c&&r.c!=='Unassigned'?r.c:'']??=[]).push(r));
   const coOf=k=>Math.min(...groups[k].map(r=>Number.isFinite(r.co)?r.co:999));const keys=Object.keys(groups).filter(k=>k).sort((a,b)=>coOf(a)-coOf(b)||corpsRank(a)-corpsRank(b)||groups[b].length-groups[a].length||a.localeCompare(b));if(groups[''])keys.push('');
@@ -2368,9 +2393,15 @@ function renderMatches(){
 }
 $('mlist').addEventListener('toggle',e=>{const d=e.target;if(d.classList?.contains('mon')){d.open?openMon.add(d.dataset.mon):openMon.delete(d.dataset.mon)}else if(d.classList?.contains('mrow')){const id=d.dataset.mid;if(d.open){openM.add(id);try{history.replaceState(null,'','#battle-'+encodeURIComponent(id))}catch(e){}const b=d.querySelector('.mbody');if(!b.innerHTML){const m=state.matches.find(x=>x.id===id);if(m)b.innerHTML=mCard(m)}}else{openM.delete(id);if(location.hash==='#battle-'+encodeURIComponent(id)){try{history.replaceState(null,'','#battles')}catch(e){}}}}},true);
 /* shareable battle links: inside the Claude preview the page sits in a frame, so links point at the public site */
-const SITE_URL='https://yimitra.github.io/NWL-RANKINGS/';
-const battleLink=id=>{let base=location.origin+location.pathname;try{if(window.top!==window||!/^https?:/.test(location.protocol))base=SITE_URL}catch(e){base=SITE_URL}return base+'#battle-'+encodeURIComponent(id)};
-document.addEventListener('click',e=>{const b=e.target.closest('[data-share]');if(!b)return;const url=battleLink(b.dataset.share),lab=b.querySelector('span');
+const SITE_URL=typeof window.NWL_SITE==='string'&&/^https:\/\//.test(window.NWL_SITE)?window.NWL_SITE.replace(/\/?$/,'/'):'https://yimitra.github.io/NWL-RANKINGS/';
+const SITE_CF=/\.pages\.dev\/$/.test(SITE_URL)||window.NWL_SITE_PREVIEWS===true;
+const siteBase=()=>{let base=location.origin+location.pathname;try{if(window.top!==window||!/^https?:/.test(location.protocol))base=SITE_URL}catch(e){base=SITE_URL}return base};
+/* on Cloudflare, links use short addresses that show a rich preview in Discord */
+const prevBase=()=>CF?location.origin+'/':(SITE_CF&&siteBase()===SITE_URL?SITE_URL:'');
+const battleLink=id=>prevBase()?prevBase()+'b/'+encodeURIComponent(id):siteBase()+'#battle-'+encodeURIComponent(id);
+const lineLink=id=>prevBase()?prevBase()+'l/'+encodeURIComponent(id):siteBase()+'#'+encodeURIComponent(id);
+const nationLink=f=>prevBase()?prevBase()+'n/'+encodeURIComponent(f):siteBase()+'#nation-'+encodeURIComponent(f);
+document.addEventListener('click',e=>{const b=e.target.closest('[data-share]');if(!b)return;const k=b.dataset.sharek,url=k==='l'?lineLink(b.dataset.share):k==='n'?nationLink(b.dataset.share):battleLink(b.dataset.share),lab=b.querySelector('span');
   const done=t=>{lab.textContent=t;setTimeout(()=>lab.textContent='Copy link',2200)};
   const fallback=()=>{let x=b.parentNode.querySelector('.blink');if(!x){x=document.createElement('input');x.className='blink';x.readOnly=true;b.after(x)}x.value=url;x.focus();x.select();try{document.execCommand('copy')?done('Link copied'):done('Copy the link')}catch(_){done('Copy the link')}};
   if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(url).then(()=>done('Link copied'),fallback);else fallback()});
@@ -2575,7 +2606,7 @@ function luBest(k){/* tries every order of this side's lines against the other s
 function renderReg(){
   if(!open||!byId[open]||!C.R[open])return;const r=byId[open],x=C.R[open],t=tier(x),c=x.placed?t.c:'#77776f';
   $('prof').style.setProperty('--c',c);
-  $('prof').innerHTML=`<div class="shield">${picSrc(r)?`<img class="rpic" src="${picSrc(r)}" alt="${esc(r.n)} colours" width="128" height="128">`:x.placed?t.svg:hollow}</div><div>${ADMIN?`<button class="btn admedit" type="button" data-led="${esc(r.id)}">✎ Edit line</button>`:''}<div class="tags">${r.par?`<span>Line of ${gLink(r.par)}</span>`:''}${natOf(r.nat)?`<span><a href="#nation-${natOf(r.nat).f}">${flag(r.nat)}${esc(r.nat)}</a></span>`:''}${corpsTag(r.nat,r.c)}<span class="rgtags">${rgPill(lineRg(r))}</span></div><h2>${esc(r.n)}</h2></div><div class="srbig"><small class="small" style="display:inline-flex;align-items:center;gap:6px">${x.placed?`<span style="width:24px;display:inline-block">${t.svg}</span>`+(t.top?rankOf(x.sr)[1]+' · '+t.label:t.label):r.fus?'Fusilier line · not ranked':'Unranked · '+x.g+'/'+PLACE+' battles'}</small><b>${x.placed?x.sr+'<small class="srunit">SR</small>':r.fus?'N/A':'—'}</b></div>`;
+  $('prof').innerHTML=`<div class="shield">${picSrc(r)?`<img class="rpic" src="${picSrc(r)}" alt="${esc(r.n)} colours" width="128" height="128">`:x.placed?t.svg:hollow}</div><div><div class="pacts"><button class="btn shareb" type="button" data-share="${esc(r.id)}" data-sharek="l"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg><span>Copy link</span></button>${ADMIN?`<button class="btn admedit" type="button" data-led="${esc(r.id)}">✎ Edit line</button>`:''}</div><div class="tags">${r.par?`<span>Line of ${gLink(r.par)}</span>`:''}${natOf(r.nat)?`<span><a href="#nation-${natOf(r.nat).f}">${flag(r.nat)}${esc(r.nat)}</a></span>`:''}${corpsTag(r.nat,r.c)}<span class="rgtags">${rgPill(lineRg(r))}</span></div><h2>${esc(r.n)}</h2></div><div class="srbig"><small class="small" style="display:inline-flex;align-items:center;gap:6px">${x.placed?`<span style="width:24px;display:inline-block">${t.svg}</span>`+(t.top?rankOf(x.sr)[1]+' · '+t.label:t.label):r.fus?'Fusilier line · not ranked':'Unranked · '+x.g+'/'+PLACE+' battles'}</small><b>${x.placed?x.sr+'<small class="srunit">SR</small>':r.fus?'N/A':'—'}</b></div>`;
   const wr=x.g?Math.round(x.w/x.g*100)+'%':'—';
   $('career').innerHTML=[['Battles',x.g],['Win rate',wr],[monthName+' record',`${x.mw}–${x.ml}${x.md?'–'+x.md:''}`],['All-time record',`${x.w}–${x.l}${x.d?'–'+x.d:''}`],['Avg line score',x.lines?fmt(x.score/x.lines):'—'],['Score per ranker',x.players?(x.score/x.players).toFixed(1):'—'],['Best line',x.best?fmt(x.best):'—'],['MVP awards',x.mvp],['Avg rankers',x.lines?(x.players/x.lines).toFixed(1):'—']].map(([a,b])=>`<div><small>${a}</small><b>${b}</b></div>`).join('');
   const sib=r.par?gLines(r.par).filter(z=>z.id!==r.id):[];
@@ -2843,7 +2874,7 @@ async function checkAdmin(){
   if(ok&&API)await loadRemote(true);
 }
 function applyAdmin(){
-  document.body.classList.toggle('is-admin',ADMIN);
+  document.body.classList.toggle('is-admin',ADMIN);mvShow();
   $('navAdmin').hidden=!ADMIN;$('fAdmin').hidden=!(ADMIN||API);
   const n=state.pending.length;$('navAdmin').textContent=n?`Admin (${n})`:'Admin';
   try{render()}catch(err){console.error(err)}
@@ -3085,6 +3116,22 @@ document.addEventListener('keydown',e=>{if(!LED.id||e.target.id!=='ledP')return;
   else if(e.key==='Escape'&&bs.length){e.preventDefault();e.stopPropagation();ledSugHide()}},true);
 document.addEventListener('change',e=>{if(!LED.id)return;if(e.target.id==='ledC'){const v=e.target.value;LED.newC=v==='__new';if(!LED.newC)LED.c=v;$('ledCn').hidden=!LED.newC;if(LED.newC)$('ledCn').focus();ledSync();return}if(e.target.id==='ledNat'){LED.newC=false;if(!ledNatLines().some(z=>z.c===LED.c))LED.c='';ledCorpsOpts();ledSync();return}if(e.target.id==='ledFile'){const f=e.target.files[0];if(f){LED.file=f;LED.rm=false}ledSync()}else if(e.target.closest('#ledF'))ledSync()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&LED.id&&!$('cfm')?.offsetParent){e.preventDefault();$('led').querySelector('[data-ledclose]').click()}});
+/* Cloudflare admin tools: backup and moving in from the Google Sheet */
+function mvShow(){const d=$('secMove');if(!d)return;d.hidden=!(CF&&ADMIN);const u=$('mvUrl');if(u&&!u.value&&typeof window.NWL_OLD_API==='string')u.value=window.NWL_OLD_API}
+document.addEventListener('click',async e=>{
+  if(e.target.id==='mvExport'){const m=$('mvExMsg');m.textContent=' Preparing…';try{const j=await apiPost({action:'export'});const blob=new Blob([JSON.stringify(j,null,1)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='nwl-stats-backup-'+today()+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);m.textContent=` Downloaded: ${j.battles.length} battles, ${j.lines.length} line records.`}catch(err){m.textContent=' Could not make the backup: '+(err?.message||err)}return}
+  if(e.target.id!=='mvGo')return;
+  const msg=$('mvMsg'),url=$('mvUrl').value.trim(),pw=$('mvPw').value||getAdm(),rep=$('mvReplace').checked;
+  if(!/^https:\/\/script\.google(usercontent)?\.com\//.test(url)){msg.textContent=' That is not a Google Apps Script address (it starts with https://script.google.com/).';return}
+  msg.textContent=' Reading the Google Sheet…';
+  let j;try{j=await (await fetch(url,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'list',admin:pw})})).json();if(j.error)throw new Error(j.code==='auth'?'The Google Sheet did not accept that admin password.':j.error)}catch(err){msg.textContent=' '+(err?.message||'Could not reach the Google Sheet.');return}
+  const bs=Array.isArray(j.battles)?j.battles:[],ls=Array.isArray(j.lines)?j.lines:[],np=bs.filter(b=>b.status==='pending').length,nr=Object.values(j.reactions||{}).reduce((q,o)=>q+Object.values(o).reduce((a,b)=>a+(+b||0),0),0);
+  msg.textContent='';
+  if(!await askConfirm('Copy this into the Cloudflare database?',[`<b>${bs.length}</b> battles (${np} pending)`,`<b>${ls.length}</b> line changes`,`<b>${nr}</b> reactions`,rep?'<b>Everything already in the Cloudflare database is replaced.</b>':'Only works while the Cloudflare database is still empty.'],'Copy data',rep))return;
+  msg.textContent=' Copying…';
+  try{const r=await apiPost({action:'import',battles:bs,lines:ls,reactions:j.reactions||{},replace:rep});msg.textContent=` Done: ${r.battles} battles and ${r.lines} line records copied.`;await loadRemote(true)}
+  catch(err){msg.textContent=' '+(err?.code==='not_empty'?'This database already has battles. Tick "Replace" to overwrite them.':'Could not copy: '+(err?.message||err))}
+});
 async function pushLines(list){if(API&&list.length)await apiPost({action:'lines',lines:list})}
 async function admSaveAll(){
   const msg=$('admMsg');
@@ -3154,9 +3201,17 @@ function docHtml(){
   const json=JSON.stringify({matches:state.matches.concat(state.pending),corpsIcons:CORPS_ICONS,nations:NATX,regs:ALL}).replace(/</g,'\\u003c');
   return SRC.replace(/(<script id="data" type="application\/json">)[\s\S]*?(<\/script>)/,(m,a,b)=>a+json+b);
 }
+/* Cloudflare: after admins change things, send a summary of every line's SR for link previews */
+function buildSnap(){const lines={},nations={};
+  state.regs.forEach(r=>{const x=C.R[r.id];if(!x)return;const nat=natOf(r.nat),rk=rankOf(x.sr),g=lineRg(r),ps=picSrc(r);
+    lines[r.id]={n:r.n,nat:r.nat||'',c:r.c||'',par:r.par||'',rg:g,sr:x.sr,placed:!!x.placed,pos:x.pos||0,tier:rk[1],color:rk[2],top:!!isTop({...x,rg:g}),topN:TOPN[g]??TOP,g:x.g,w:x.w,l:x.l,d:x.d,mvp:x.mvp||0,fus:!!r.fus,place:PLACE,img:/^img\//.test(ps)?ps:'',flag:nat?fsrc(nat):''}});
+  NATIONS.forEach(n=>{const st=natStats(n);if(!st.rs.length)return;const rec=natRecord(st.rs,true);
+    nations[n.f]={n:n.n,full:n.full||'',flag:fsrc(n),avg:st.avg,ranked:st.rk.length,lines:st.rs.length,best:st.rk[0]?{n:st.rk[0].n,sr:C.R[st.rk[0].id].sr}:null,battles:rec.ms.length}});
+  return{at:new Date().toISOString(),lines,nations}}
+let snapT=0;const pushSnap=()=>{if(!CF||!ADMIN)return;clearTimeout(snapT);snapT=setTimeout(()=>{try{apiPost({action:'snap',snap:buildSnap()}).catch(()=>{})}catch(e){}},1500)};
 async function save(msg){
   render();
-  if(API){note(msg+'.');return}
+  if(API){note(msg+'.');pushSnap();return}
   if(!art){note(msg+'. Kept in this view only; it will not be saved.');return}
   if(busy)return;busy=true;note('Saving…');
   try{await art.publish(docHtml())}catch(e){const c=String(e&&(e.code||e.message||e));note(/not_writer|not_granted/.test(c)?'View only: you cannot save changes to this page.':/conflict/.test(c)?'Someone else saved at the same time. Reloading their version.':'Could not save: '+c)}
@@ -3278,8 +3333,8 @@ async function loadRemote(asAdmin){
     relist();
     const clean=b=>({...b,sides:b.sides.map(({lineNames,...sd})=>sd)});
     state.matches=bs.filter(b=>b.status!=='pending').map(clean);state.pending=bs.filter(b=>b.status==='pending').map(clean);
-    note('');if(asAdmin)applyAdmin();else render();route();
-  }catch(e){note('Could not load battles from the Google Sheet.')}
+    note('');if(asAdmin){applyAdmin();pushSnap()}else render();route();
+  }catch(e){note(CF?'Could not load battles. Try reloading the page.':'Could not load battles from the Google Sheet.')}
 }
 const boot=d=>{if(API)loadRemote(false);checkAdmin();
   lists();if(d){if(d.draft)draft=d.draft;$('q').value=d.q||'';if(d.nat)$('natF').value=d.nat;}route();render();renderDraft()};
