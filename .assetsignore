@@ -1,0 +1,12 @@
+# files that are code or notes, not part of the public site
+worker.js
+wrangler.jsonc
+.assetsignore
+functions
+server
+apps-script
+node_modules
+.git
+.github
+*.md
+*.csv
