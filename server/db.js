@@ -58,8 +58,9 @@ const parse = s => { try { return JSON.parse(s); } catch (e) { return null; } };
 /* ---------- battles ---------- */
 
 export async function listBattles(db, withPending) {
-  const { results } = await db.prepare(`SELECT data FROM battles ${withPending ? '' : "WHERE status <> 'pending'"} ORDER BY rowid`).all();
-  return results.map(r => parse(r.data)).filter(Boolean).map(b => { if (!withPending) delete b.srv; return b; });  /* the server name is for admins */
+  const { results } = await db.prepare(`SELECT data, saved_at FROM battles ${withPending ? '' : "WHERE status <> 'pending'"} ORDER BY rowid`).all();
+  return results.map(r => { const b = parse(r.data); if (b && withPending && !b.sent && r.saved_at) b.sent = r.saved_at; return b; }).filter(Boolean)
+    .map(b => { if (!withPending) { delete b.srv; delete b.sent; } return b; });  /* the server name and send time are for admins */
 }
 
 export async function getBattle(db, id) {
@@ -82,6 +83,7 @@ const putBattle = (db, b) => db.prepare(
 export async function submitBattle(db, b) {
   checkBattle(b);
   b.status = 'pending';
+  b.sent = new Date().toISOString(); /* when it was sent in, by the server's clock */
   b.id = 'p' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
   (b.newRegs || []).forEach(r => { if (!/^n/.test(String(r.id))) throw new ApiError('Bad line id'); });
   await putBattle(db, b).run();
@@ -94,6 +96,7 @@ export async function writeBattle(db, b, status) {
   if (status) b.status = status;
   if (b.status !== 'pending') delete b.status;
   const had = await db.prepare(`SELECT 1 AS x FROM battles WHERE id = ?`).bind(String(b.id)).first();
+  if (!had && !b.sent) b.sent = new Date().toISOString();
   await putBattle(db, b).run();
   return had ? { ok: true, updated: true } : { ok: true };
 }

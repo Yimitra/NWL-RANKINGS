@@ -135,13 +135,16 @@ export async function sitePreview({ request, env }) {
   }
   const page = await env.ASSETS.fetch(new Request(url.origin + '/', request));
   if (page.status !== 200) return page;
+  const sect = !pg && (url.pathname.match(/^\/([a-z]+)\/?$/) || [])[1];
+  const ST = { leaderboard: ['Leaderboard', 'Every ranked line by SR, for EU/NA and AS/OC.'], battles: ['Battles', 'Every battle with scores, lines, SR changes and MVPs.'], lineup: ['Lineup manager', 'Build two armies and see who is favoured.'], nations: ['Nations', 'Every nation, its corps, regiments and best lines.'], league: ['League', 'The league schedule and battles.'], upload: ['Upload a battle', 'Send in an end-of-battle scoreboard.'], how: ['How SR works', 'How SR is won and lost.'], admin: ['Admin', 'Staff tools for NWL Stats.'] };
   const m = pg ? await metaFor(env, pg.kind, pg.value)
+    : sect && ST[sect] ? { title: ST[sect][0], desc: ST[sect][1] }
     : { title: 'NWL Stats', desc: 'Battles and regiment statistics for Napoleonic Wars: SR rankings, battle results, nations and lineups.' };
-  const clean = url.origin + (pg ? await canonPath(env, pg.kind, pg.value) : '/');
+  const clean = url.origin + (pg ? await canonPath(env, pg.kind, pg.value) : sect && ST[sect] ? '/' + sect : '/');
   let html = await page.text();
   /* pages live at /profile/… etc., so the site's own files are always looked up from the top */
   html = html.replace(/<head>/i, '<head>\n<base href="/">');
-  html = html.replace(/<title>[^<]*<\/title>/, `<title>${pg ? esc(m.title) + ' · NWL Stats' : 'NWL Stats'}</title>\n${tags(url.origin, clean, m)}\n<link rel="canonical" href="${esc(clean)}">`);
+  html = html.replace(/<title>[^<]*<\/title>/, `<title>${pg || (sect && ST[sect]) ? esc(m.title) + ' · NWL Stats' : 'NWL Stats'}</title>\n${tags(url.origin, clean, m)}\n<link rel="canonical" href="${esc(clean)}">`);
   const headers = new Headers(page.headers);
   headers.set('content-type', 'text/html; charset=utf-8');
   headers.set('cache-control', 'public, max-age=60');

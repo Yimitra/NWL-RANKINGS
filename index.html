@@ -336,8 +336,14 @@ h2.sub{font-size:clamp(22px,2.8vw,30px);margin:36px 0 10px}
 .career div{background:var(--bg2);border-radius:6px;padding:14px 16px;border-left:4px solid var(--gold)}
 .career small{display:block;font-size:12px;color:var(--mute);text-transform:uppercase;font-weight:700;letter-spacing:.04em}
 .career b{font-weight:900;font-stretch:125%;font-size:26px}
-.back{display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:var(--mute);text-decoration:none;margin-bottom:8px}
-.back:hover{color:var(--ink)}
+.back{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:0 16px 0 11px;margin:4px 0 14px;border:1px solid var(--line);border-radius:999px;background:rgb(255 255 255/.025);font:700 11.5px Archivo,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);text-decoration:none;transition:color .15s,border-color .15s,background .15s}
+.back svg{width:15px;height:15px;transition:transform .15s}
+/* capitals sit high in their line box: nudge the word down so it looks centred */
+.back span{line-height:1;position:relative;top:2px}
+/* browsers that can trim the text box to the capital letters centre it exactly, whatever the font */
+@supports (text-box:trim-both cap alphabetic){.back span{top:0;text-box:trim-both cap alphabetic}}
+.back:hover{color:var(--gold);border-color:rgb(246 180 14/.55);background:rgb(246 180 14/.06)}
+.back:hover svg{transform:translateX(-3px)}
 .cols{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:18px;margin-top:18px}
 @media(max-width:860px){.cols{grid-template-columns:minmax(0,1fr)}}
 .box{background:var(--bg2);border-radius:8px;padding:18px}
@@ -1578,6 +1584,37 @@ body.ledlock{overflow:hidden}
 .hero .sub::after{background:linear-gradient(90deg,var(--gold),transparent)}
 .hero .sub b{color:var(--gold);font-weight:700}
 .hero .sub::before,.hero .sub::after{display:none!important}
+/* pending battles: Discord posts and site submissions */
+.pendcat{display:flex;align-items:center;gap:8px;font:700 13px Archivo,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--mute,#9b968a);margin:16px 0 6px}
+.disctag,.sitetag{display:inline-block;font:800 10.5px Archivo,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:3px 7px;border-radius:5px;vertical-align:1px}
+.disctag{background:#5865f2;color:#fff}
+.sitetag{background:rgba(246,180,14,.18);color:#f6c445}
+.pmap small.psent{display:block;color:var(--mute,#9b968a);margin-top:2px}
+.discempty{margin:2px 0 6px}
+/* "regiment it belongs to" picker */
+#review .parw{position:relative;flex:1;min-width:200px;display:block}
+#review .parw input{width:100%}
+#review .parsug{max-height:320px;overflow:auto}
+#review .parsug .parhd.parnone{text-transform:none;letter-spacing:0;font:500 13px Archivo,sans-serif;padding:8px}
+#review .parsug .parhd{padding:6px 8px 4px;font:700 11px Archivo,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+/* matchup lines between the two armies */
+#review .upcols{position:relative}
+#review .vslinks{position:absolute;left:0;top:0;pointer-events:none;overflow:visible;z-index:3}
+#review .vslinks.off path:not(.dragp),#review .vslinks.off circle:not(.dragdot){display:none}
+#review .vslinks path{fill:none;stroke-width:2.5;opacity:.85;stroke-linecap:round}
+#review .vslinks .dragp{stroke:var(--mute,#9b968a);stroke-dasharray:6 5;opacity:1}
+#review .vslinks .dragp.ok{stroke:#f6b40e;stroke-dasharray:none}
+#review .vslinks .dragdot{fill:var(--mute,#9b968a)}#review .vslinks .dragdot.ok{fill:#f6b40e}
+#review .lr .lnum{cursor:grab;user-select:none;-webkit-user-select:none;touch-action:none;border-radius:50%;width:26px;height:26px;display:inline-flex;align-items:center;justify-content:center;line-height:1;margin-left:-3px;margin-top:7px;transition:background .15s,color .15s}
+#review .lr .lnum:hover{background:rgba(246,180,14,.15)}
+#review .lr .lnum.paired{background:var(--pc);color:#141413}
+#review .lr[style*="--pc"]{border-left:3px solid var(--pc)}
+#review .lr.droptgt{outline:2px solid #f6b40e;outline-offset:2px;background:rgba(246,180,14,.08)}
+body.vsdragging,body.vsdragging *{cursor:grabbing!important;user-select:none}
+#review .vshint{margin:-8px 0 16px;font-size:13px}
+/* How SR works: the details fold away */
+.howmore{margin:18px 0;border:1px solid var(--line);border-radius:10px;padding:4px 16px}
+.howmore>summary{cursor:pointer;padding:10px 0;font:700 14px Archivo,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--gold)}
 /* readable battle preview */
 .mdpv{font-size:14px;line-height:1.45}
 .mdh{font-size:16px;margin:0 0 8px}
@@ -1601,7 +1638,7 @@ body.ledlock{overflow:hidden}
 @media (max-width:860px){.dupcols{grid-template-columns:1fr}}
 .btn.danger{border-color:rgba(224,104,91,.6);color:#f0b2aa}.btn.danger:hover{background:rgba(224,104,91,.15)}
 .dupcol{min-width:0;padding:10px;border-radius:8px;background:rgba(0,0,0,.2)}
-#secDisc .disctools{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+#discWrap .disctools{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
 .discit{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding:12px 14px;margin:8px 0;border:1px solid var(--line,#3a3934);border-radius:10px;background:rgba(255,255,255,.03)}
 .discit.new{border-color:rgba(246,180,14,.55);background:rgba(246,180,14,.06)}
 .discit.done,.discit.dismissed{opacity:.6}
@@ -1768,7 +1805,7 @@ body.ledlock{overflow:hidden}
 
 
 <section class="view" id="v-grp">
-  <a class="back" href="#leaderboard">← Leaderboard</a>
+  <a class="back" href="#leaderboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg><span>Leaderboard</span></a>
   <div class="prof" id="gprof"></div>
   <div class="career" id="gcareer"></div>
   <div class="box" style="margin-top:18px"><h3>Lines</h3><div class="scroll"><table class="stack" id="gtab"><thead><tr><th>Line</th><th>Rank</th><th class="num">SR</th><th class="num">W–L month</th><th class="num">All-time</th><th class="num">Last 2</th></tr></thead><tbody></tbody></table></div></div>
@@ -1780,7 +1817,7 @@ body.ledlock{overflow:hidden}
   <div id="luRes"></div>
 </section>
 <section class="view" id="v-reg">
-  <a class="back" href="#leaderboard">← Leaderboard</a>
+  <a class="back" href="#leaderboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg><span>Leaderboard</span></a>
   <div class="prof" id="prof"></div>
   <div class="career" id="career"></div>
   <div class="pgrid">
@@ -1798,7 +1835,7 @@ body.ledlock{overflow:hidden}
 
 
 <section class="view" id="v-nation">
-  <a class="back" href="#nations">← Nations</a>
+  <a class="back" href="#nations"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg><span>Nations</span></a>
   <div class="nhead" id="nhead"></div>
   <div class="career" id="ncareer"></div>
   <div class="nsquad" id="nsquad"></div>
@@ -1851,6 +1888,12 @@ body.ledlock{overflow:hidden}
   <div id="admBody" hidden>
     <h2 class="sub">Pending battles <span class="pendn" id="pendN"></span></h2>
     <p class="demo">Battles sent in by visitors wait here. They don't change anyone's SR until you approve them.</p>
+    <div id="discWrap" hidden>
+      <h3 class="pendcat"><span class="disctag">Discord</span> From Discord <span id="discN"></span></h3>
+      <p class="disctools"><span class="demo" id="discStat">Battle posts from your Discord channel show up here about a minute after they are posted.</span><button class="btn" id="discCheck" type="button">Check now</button><label class="ck"><input type="checkbox" id="discAll"> Show reviewed and dismissed</label><span class="demo" id="discMsg" role="status"></span></p>
+      <div id="discList"></div>
+      <h3 class="pendcat"><span class="sitetag">Site</span> Sent in on the site</h3>
+    </div>
     <div id="pendList"></div>
     <details class="admsec" id="secDup" hidden><summary><h2 class="sub">Possible duplicates <span id="dupN"></span></h2><span class="admchev" aria-hidden="true"></span></summary>
       <div class="mvbox"><p class="demo">Battles that look like the same battle saved twice. <b>Certain</b>: both armies' tickets match exactly, within a day. <b>Likely</b>: mostly the same lines with nearly the same scores, within a day. Deleting one works out every SR again.</p><div id="dupList"></div></div>
@@ -1868,13 +1911,6 @@ body.ledlock{overflow:hidden}
     <p class="demo">Rename a regiment, split it up (its lines stay, standalone), or delete it together with all its lines.</p>
     <div class="asec"><div class="admbar"><label class="admsearch"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="gq" type="search" placeholder="Find a regiment or nation" aria-label="Find a regiment"></label><select id="gNat" aria-label="Filter regiments by nation"><option value="">All nations</option></select><span class="admcount" id="gMore"></span></div>
     <div class="ggrid" id="gadm"></div></div>
-    </details>
-    <details class="admsec" id="secDisc" hidden><summary><h2 class="sub">Discord inbox <span id="discN"></span></h2><span class="admchev" aria-hidden="true"></span></summary>
-      <div class="mvbox">
-        <p class="demo" id="discStat">Battle posts from your Discord channel show up here about a minute after they are posted.</p>
-        <p class="disctools"><button class="btn" id="discCheck" type="button">Check now</button><label class="ck"><input type="checkbox" id="discAll"> Show reviewed and dismissed</label><span class="demo" id="discMsg" role="status"></span></p>
-        <div id="discList"></div>
-      </div>
     </details>
     <details class="admsec" id="secMove" hidden><summary><h2 class="sub">Data &amp; backups</h2><span class="admchev" aria-hidden="true"></span></summary>
       <div class="mvbox">
@@ -1912,29 +1948,30 @@ body.ledlock{overflow:hidden}
   <div class="pagehead"><h2>How SR works</h2></div>
   <p>SR (Skill Rating) is calculated from 1 to 5000. Skill rating can rise or drop depending on wins and losses, as well as performance.</p>
   <div class="ladder" id="ladder"></div>
+  <h3 class="howh">Where SR comes from</h3>
+  <p>SR comes from a custom algorithm that is still in development and keeps being fine-tuned. It is based on:</p>
+  <ul class="howl">
+    <li>Whether the other army had a higher or lower SR changes how much you gain or lose.</li>
+    <li>A blowout moves SR more than a close battle.</li>
+    <li>Other data is collected as well, such as how each line played. This part is a work in progress.</li>
+  </ul>
+  <p>The higher your SR, the harder it is to climb: lower lines win more than they lose, while at the top a loss costs about as much as a win. About 4,600 is the practical peak: past it, wins shrink fast (about +7 at 4,700 and +5 at 4,800) while a loss still costs about 20, so only lines that almost never lose can stay up there. Tiers (T1–T5) are only labels: the amounts slide smoothly with SR.</p>
   <h3 class="howh">How much SR a battle is worth</h3>
+  <div id="srTyp"></div>
+  <div class="ex ex5" id="srEx"></div>
+  <details class="howmore"><summary>The details</summary>
   <p>After every battle, each ranked line on the winning army gains SR and each ranked line on the losing army loses SR. The winner is the army with the most tickets, shown next to the laurel above each army name on the scoreboard. How much a line gains or loses depends on:</p>
   <ul class="howl">
-    <li>The higher a line is ranked, the less each battle moves it. Every rank has its own range, shown below: a win always earns at least the low end and never more than the high end, and losses work the same way.</li>
-    <li>An army's strength is the average SR of its ranked lines. Beating a stronger army earns more, beating a weaker one earns less, and losing to a weaker army costs more.</li>
-    <li>A blowout moves SR more than a close finish: winning by 20% of the tickets adds 30%, and winning by 40% adds 60%.</li>
-    <li>Each line's score per ranker is compared with its own army's average. A line that carried its army gains up to 40% more on a win and loses up to 40% less on a loss; a line that fell behind gains less and loses more.</li>
+    <li>Its own SR. The higher it is, the less a win earns: climbing gets harder the higher you go. Tiers (T1–T5) are only labels; the amounts slide smoothly with SR, so two lines a few points apart are treated almost the same.</li>
+    <li>An army's strength is the average SR of its ranked lines. Beating a stronger army earns more, beating a weaker one earns less; losing to a weaker army (an upset) costs more, and losing to a stronger one costs less. Near the top this swing, and the blowout bonus below, are about half as big.</li>
+    <li>A blowout moves SR more than a close finish: winning by 20% of the tickets adds 20%, and winning by 40% adds 40%.</li>
+    <li>Each line's score per ranker is compared with its own army's average. Half of the difference counts, up to 20% either way: a line 40% above its army gains 20% more on a win and loses 20% less on a loss; a line that fell behind gains less and loses more.</li>
     <li>Whether it beat the line it was matched against (see line matchups below).</li>
   </ul>
-  <table class="gtab"><thead><tr><th>Rank</th><th>SR range</th><th>Per win</th></tr></thead><tbody><tr><td>T1</td><td>4500+</td><td>6–18 (up to 25 for a win that beats its matchup by 30%+ per ranker)</td></tr><tr><td>T2</td><td>4300–4499</td><td>10–32</td></tr><tr><td>T3</td><td>4000–4299</td><td>12–65</td></tr><tr><td>T4</td><td>3500–3999</td><td>15–100</td></tr><tr><td>T5</td><td>under 3500</td><td>20–150</td></tr></tbody></table>
-  <p>Losses have no fixed cap. Higher ranks lose a little less (T1 lines lose 32% less than the formula gives, T2 27% less, T3 14% less, T4 6% less), and a loss bigger than the rank's win cap is softened: only about a third of the extra counts.</p>
-  <p>Lines are usually matched row by row on the scoreboard (row 1 against row 1, and so on), and staff can change who fought whom when they check a battle. A line wins its matchup if it scored more per ranker than the line it faced. Winning and beating your matchup earns more; winning but losing it earns less. Losing but beating your matchup costs less; losing and losing it costs more. The swing is 15% to 45%, bigger when the opposing line has the higher SR.</p>
-  <div class="ex ex5"><b>Examples by rank</b>
-    <div class="exh"><span></span><i>T5</i><i>T4</i><i>T3</i><i>T2</i><i>T1</i></div>
-    <div><span>Even armies, close win, average line</span><i class="up">+52</i><i class="up">+39</i><i class="up">+27</i><i class="up">+20</i><i class="up">+16</i></div>
-    <div><span>Even armies, close win, line 40% above its army</span><i class="up">+72</i><i class="up">+54</i><i class="up">+38</i><i class="up">+28</i><i class="up">+18</i></div>
-    <div><span>Even armies, 40% blowout, best line</span><i class="up">+108</i><i class="up">+81</i><i class="up">+57</i><i class="up">+32</i><i class="up">+18</i></div>
-    <div><span>Big upset (10% chance), blowout, best line</span><i class="up">+150</i><i class="up">+100</i><i class="up">+65</i><i class="up">+32</i><i class="up">+18</i></div>
-    <div><span>Heavy favourite (90%) scrapes a win</span><i class="up">+20</i><i class="up">+15</i><i class="up">+12</i><i class="up">+10</i><i class="up">+6</i></div>
-    <div><span>Even armies, close loss, average line</span><i class="down">−52</i><i class="down">−37</i><i class="down">−24</i><i class="down">−16</i><i class="down">−12</i></div>
-    <div><span>Heavy favourite loses badly, worst line</span><i class="down">−165</i><i class="down">−113</i><i class="down">−75</i><i class="down">−42</i><i class="down">−27</i></div>
-    <p class="demo" style="margin:8px 0 0">Example SR: T5 3000, T4 3750, T3 4150, T2 4400, T1 4580.</p>
-  </div>
+  <p>Low-rated lines win more than they lose, so they climb quickly. At the top a loss costs about as much as a win, so staying there takes a steady record. Every win earns at least about a third of the usual amount and at most 1.8 times it (about 1.4 times near the top); very large losses are softened (only half of anything past about twice the usual loss counts).</p>
+  <p>A line that loses to a stronger opponent loses less: the line it was matched against (or, without a matchup, the enemy army's average) is compared with its own SR, and the bigger the gap, the smaller the loss, down to about half. A T4 line beaten by a T3 line it was expected to lose to drops far less than its army's result alone would say.</p>
+  <p>Lines are usually matched row by row on the scoreboard (row 1 against row 1, and so on), and staff can change who fought whom when they check a battle. A line wins its matchup if it scored more per ranker than the line it faced. Winning and beating your matchup earns more; winning but losing it earns less. Losing but beating your matchup costs less; losing and losing it costs more. This is a small effect, 5% to 12%, bigger when the opposing line has the higher SR, so a mistake in who fought whom barely matters.</p>
+  </details>
   <p>Artillery, cavalry, fusilier and corps lines are not considered for rankings and are greyed out. Fusilier lines are still included in their regiment's info, however.</p>
   <p>The 13 highest-rated lines show their ladder position, like #4, instead of a rank title.</p>
   <p>The leaderboard's W–L counts only this month's battles and starts fresh each month; all-time totals are on each regiment's profile. “Last 2” is the SR change over the last two battles, which is usually the latest Saturday and Sunday.</p>
@@ -1966,12 +2003,25 @@ const BANDS={I:[4555,4598],II:[3950,4350],III:[3450,3850],IV:[2700,3300],V:[2200
 const RANKS=[[1,'T5','#b9c1ca'],[3500,'T4','#3cc58c'],[4000,'T3','#86d3d4'],[4300,'T2','#6fb6ff'],[4500,'T1','#a06aea']];
 const rankOf=sr=>{let r=RANKS[0];for(const x of RANKS)if(sr>=x[0])r=x;return r};
 const PLACE=8,DIV=1000,PLMULT=1.25;
-/* SR per win by rank: an even, average, close win earns about kAt(sr); every result is kept inside its rank's range */
-const KPTS=[[2000,60],[3500,42],[4000,30],[4300,21],[4500,16],[4800,12]];
-const kAt=sr=>{if(sr<=KPTS[0][0])return KPTS[0][1];for(let i=1;i<KPTS.length;i++){const[a,ka]=KPTS[i-1],[b,kb]=KPTS[i];if(sr<=b)return ka+(kb-ka)*(sr-a)/(b-a)}return KPTS[KPTS.length-1][1]};
-const GAIN={T5:[20,150],T4:[15,100],T3:[12,65],T2:[10,32],T1:[6,18]};
-const LOSSF={T5:1,T4:.94,T3:.86,T2:.73,T1:.68};
-const gainRange=sr=>{const[lo,hi]=GAIN[rankOf(sr)[1]];return[lo,sr>4600?Math.max(Math.min(15,hi),hi-15*(sr-4600)/200):hi]};
+/* everything below depends on SR alone (tiers are only labels): straight lines between these points */
+const curve=pts=>sr=>{if(sr<=pts[0][0])return pts[0][1];for(let i=1;i<pts.length;i++){const[a,ka]=pts[i-1],[b,kb]=pts[i];if(sr<=b)return ka+(kb-ka)*(sr-a)/(b-a)}return pts[pts.length-1][1]};
+/* an even, close win by an average line */
+/* about 4,600 is the practical peak: past it wins shrink fast (about +7 at 4,700, +5 at 4,800) while losses stay near 20 */
+const WINAT=curve([[2000,60],[3000,46],[3500,40],[3900,33],[4200,28],[4500,21],[4600,12],[4700,7],[4800,5],[5000,3]]);
+/* an even, close loss by an average line: low SR loses less than it wins (easy to climb); at the top a loss costs about as much as a win */
+const LOSSAT=curve([[2000,36],[3000,28],[3500,26],[3900,25],[4200,24],[4500,22],[4800,20],[5000,20]]);
+/* how much beating a stronger army (or losing to a weaker one) changes that: fully up to 4300, half as much at the very top */
+const UPSETAT=curve([[2000,1],[4300,1],[4700,.5],[5000,.5]]);
+const clampSR=(x,a,b)=>Math.max(a,Math.min(b,x));
+/* one line's SR change. S: 1 win, 0 loss, .5 draw. E: the chance its army had to win. mg: winning margin (share of tickets).
+   p: own score per ranker against its army (.8–1.2). mf: matchup (±5–12%). cu: underdog cushion on losses (.5–1). */
+function srDelta(cur,S,E,mg,p=1,mf=1,cu=1){
+  /* near the top, upsets and blowouts count about half as much, and a single win can earn at most about 1.4 times the usual */
+  const W=WINAT(cur),L=LOSSAT(cur),u=UPSETAT(cur),bl=1+mg*u;
+  if(S===1){const f=clampSR(1+(1-2*E)*u,.4,1.8);return clampSR(W*f*p*bl*mf,.35*W,(1+.8*u)*W)}
+  if(S===0){const f=clampSR(1+(2*E-1)*u,.5,1.9);let a=L*f*(2-p)*bl*mf*cu;const cap=2.2*L;if(a>cap)a=cap+(a-cap)*.5;return -Math.max(.35*L,a)}
+  return (W+L)/2*2*(S-E)*u;
+}
 const TYPES=['Spec','Mixed','Fus-spec','Fusilier'];
 const TYPE_DESC={Spec:'Grenadiers, senior guard lines','Mixed':'A regiment rallying only itself','Fus-spec':'Between mixed and spec',Fusilier:'Auxiliaries, D1-style lines'};
 const ltOf=r=>r.lt||'';
@@ -2059,24 +2109,39 @@ function demo(){
 if(!state.matches)state.matches=demo();
 
 /* rating engine */
+/* a line's own score per ranker against its army's: half the difference counts, at most 20% either way */
+const PERFK=.5,PERFMIN=.8,PERFMAX=1.2;
+/* beating or losing the line it was matched against moves the result by 5% to 12% (more for an upset) */
+const MUMIN=.05,MUMAX=.12;
+/* the smallest share of a loss an outmatched line keeps (losing to a much stronger opponent costs about half) */
+const CUSHMIN=.5;
 function evalMatch(m,R){
   const allR=m.sides.flatMap(s=>s.lines.filter(l=>l.reg&&R[l.reg]&&!isGhost(l)));const BA=allR.length?allR.reduce((q,l)=>q+R[l.reg].sr,0)/allR.length:2500;const srOf=l=>isGhost(l)?BA:R[l.reg].sr;
   const sv=m.sides.map(s=>{const ls=s.lines.filter(l=>l.reg&&R[l.reg]);const rl=ls.filter(l=>!isGhost(l));const gl=s.lines.filter(isGhost);const tl=rl.concat(gl);const avg=tl.length?tl.reduce((q,l)=>q+srOf(l),0)/tl.length:2500;const pl=tl.reduce((q,l)=>q+num(l.players),0),sc=tl.reduce((q,l)=>q+num(l.score),0);return{ls,rl,gl,avg,tpp:pl?sc/pl:0,score:tix(s),ba:BA}});
   const E0=1/(1+10**((sv[1].avg-sv[0].avg)/DIV)),S0=m.win===0?1:m.win===1?0:.5;
-  const cx=cancelled(m),tk=sv.map((v,i)=>Math.max(0,v.score-m.sides[i].lines.filter(l=>cx.has(l)).reduce((q,l)=>q+num(l.score),0))),mg=Math.max(...tk)?Math.abs(tk[0]-tk[1])/Math.max(...tk):0,mult=m.win===2?1:1+1.5*mg;
+  const cx=cancelled(m),tk=sv.map((v,i)=>Math.max(0,v.score-m.sides[i].lines.filter(l=>cx.has(l)).reduce((q,l)=>q+num(l.score),0))),mg=Math.max(...tk)?Math.abs(tk[0]-tk[1])/Math.max(...tk):0,mult=m.win===2?0:mg;
   sv.forEach((v,i)=>{
     const S=i?1-S0:S0,E=i?1-E0:E0;v.E=E;v.S=S;v.base=2*(S-E);
-    const by={};v.rl.forEach(l=>{const pp=num(l.players)?num(l.score)/num(l.players):0;(by[l.reg]??=[]).push(v.tpp?Math.max(.6,Math.min(1.4,pp/v.tpp)):1)});
-    const o=sv[1-i],mu={};v.rl.forEach(l=>{const j=m.sides[i].lines.indexOf(l);const vi=l.vs===undefined?j:l.vs;const ol=vi>=0?m.sides[1-i].lines[vi]:null;if(!ol||!ol.reg||!(isGhost(ol)||R[ol.reg]))return;const a=num(l.players)?num(l.score)/num(l.players):0,b=num(ol.players)?num(ol.score)/num(ol.players):0;if(a===b)return;const le=1/(1+10**((srOf(ol)-R[l.reg].sr)/DIV)),won=a>b,x=won?.15+.3*(1-le):.15+.3*le;(mu[l.reg]??=[]).push({won,x,opp:ol.reg,r:b?a/b:9})});
-    v.reg={};for(const id in by){const p=by[id].reduce((q,b)=>q+b,0)/by[id].length;const cur=R[id].sr;let mf=1,mres=null;if(mu[id]){const u=mu[id];mf=u.reduce((q,z)=>q+(z.won===(v.base>=0)?1+z.x:1-z.x),0)/u.length;mres=u.map(z=>({won:z.won,opp:z.opp}))}const raw=kAt(cur)*v.base*(v.base>=0?p:2-p)*mult*mf;let dd=raw;if(S!==.5){let[lo,hi]=gainRange(cur);const tier=rankOf(cur)[1];
-      if(raw>=0){/* wins are capped by rank; a T1 line that wins and beats its matchup by a clear margin can earn up to 25 */
-        if(tier==='T1'&&mu[id]){const r=Math.max(...mu[id].map(z=>z.r));if(r>1)hi=Math.max(hi,Math.min(25,18+7*(r-1)/.3))}
-        dd=Math.min(hi,Math.max(lo,raw))}
-      else{/* losses have no hard cap: higher ranks lose a little less, and anything past the win cap is softened rather than cut off */
-        let a=Math.abs(raw)*LOSSF[tier];if(a>hi)a=hi+(a-hi)*.35;dd=-Math.max(lo,a)}}let d=Math.round(dd);if(!R[id].placed)d=Math.round(d*PLMULT);v.reg[id]={d,perf:p,mu:mres}}
+    const by={},rr={};v.rl.forEach(l=>{const pp=num(l.players)?num(l.score)/num(l.players):0,q=v.tpp?pp/v.tpp:1;(rr[l.reg]??=[]).push(q);(by[l.reg]??=[]).push(Math.max(PERFMIN,Math.min(PERFMAX,1+(q-1)*PERFK)))});
+    const o=sv[1-i],mu={},ue={};
+    /* underdog cushion: a line that loses to a stronger opponent loses less (down to half) */
+    v.rl.forEach(l=>{const j=m.sides[i].lines.indexOf(l);const vi=l.vs===undefined?j:l.vs;const ol=vi>=0&&vi!==''?m.sides[1-i].lines[+vi]:null;const osr=ol&&ol.reg&&(isGhost(ol)||R[ol.reg])?srOf(ol):o.avg;const ei=1/(1+10**((osr-R[l.reg].sr)/DIV));(ue[l.reg]??=[]).push(Math.max(CUSHMIN,Math.min(1,2*ei)))});v.rl.forEach(l=>{const j=m.sides[i].lines.indexOf(l);const vi=l.vs===undefined?j:l.vs;const ol=vi>=0?m.sides[1-i].lines[vi]:null;if(!ol||!ol.reg||!(isGhost(ol)||R[ol.reg]))return;const a=num(l.players)?num(l.score)/num(l.players):0,b=num(ol.players)?num(ol.score)/num(ol.players):0;if(a===b)return;const le=1/(1+10**((srOf(ol)-R[l.reg].sr)/DIV)),won=a>b,x=MUMIN+(MUMAX-MUMIN)*(won?1-le:le);(mu[l.reg]??=[]).push({won,x,opp:ol.reg,r:b?a/b:9})});
+    v.reg={};for(const id in by){const p=by[id].reduce((q,b)=>q+b,0)/by[id].length;const cur=R[id].sr;let mf=1,mres=null;if(mu[id]){const u=mu[id];mf=u.reduce((q,z)=>q+(z.won===(S>=E)?1+z.x:1-z.x),0)/u.length;mres=u.map(z=>({won:z.won,opp:z.opp}))}
+      const cu=S===0&&ue[id]?ue[id].reduce((q,x)=>q+x,0)/ue[id].length:1;
+      let d=Math.round(srDelta(cur,S,E,mult,p,mf,cu));if(!R[id].placed)d=Math.round(d*PLMULT);v.reg[id]={d,perf:p,mu:mres}}
     v.ls.forEach(l=>{if(isFusLine(l)&&!v.reg[l.reg])v.reg[l.reg]={d:0,perf:1,mu:null,fus:true}});
   });
   return sv;
+}
+/* the tables on "How SR works" are worked out with the same formula the site uses */
+function renderSrHow(){
+  const cols=[[3000,'T5'],[3750,'T4'],[4150,'T3'],[4400,'T2'],[4650,'T1']];
+  const sg=n=>{const r=Math.round(n);return r>0?`<i class="up">+${r}</i>`:`<i class="down">−${-r}</i>`};
+  const rows=[['Even armies, close win, average line',1,.5,.05,1],['Beat a stronger army (they were 65% favourites)',1,.35,.05,1],['Even armies, 40% blowout, line 40% above its army',1,.5,.4,1.2],['Heavy favourite (85%) scrapes a win',1,.85,.02,1],
+    ['Even armies, close loss, average line',0,.5,.05,1],['Lose to a stronger army (they were 65% favourites), close',0,.35,.05,1],['Upset: your army was 70% favourite and lost, close',0,.7,.05,1],['Upset: 82% favourite loses a blowout, line played poorly',0,.82,.4,.8]];
+  const ex=$('srEx');if(ex)ex.innerHTML=`<b>Examples by SR</b><div class="exh"><span></span>${cols.map(([sr,t])=>`<i>${t}<small> ${sr.toLocaleString()}</small></i>`).join('')}</div>`+rows.map(([n,S,E,mg,p])=>`<div><span>${n}</span>${cols.map(([sr])=>sg(srDelta(sr,S,E,mg,p))).join('')}</div>`).join('');
+  const pts=[2500,3000,3500,3900,4200,4500,4600,4700,4800];
+  const ty=$('srTyp');if(ty)ty.innerHTML=`<table class="gtab"><thead><tr><th>SR</th><th>Even win</th><th>Beat a stronger army</th><th>Even loss</th><th>Upset loss</th></tr></thead><tbody>${pts.map(sr=>`<tr><td>${sr.toLocaleString()} <small class="demo">${rankOf(sr)[1]}</small></td><td>+${Math.round(srDelta(sr,1,.5,0))}</td><td>+${Math.round(srDelta(sr,1,.35,0))}</td><td>−${-Math.round(srDelta(sr,0,.5,0))}</td><td>−${-Math.round(srDelta(sr,0,.7,0))}</td></tr>`).join('')}</tbody></table><p class="demo">Average line, close battle. "Beat a stronger army": it had a 35% chance to win. "Upset loss": the line's army had a 70% chance to win.</p>`;
 }
 function compute(){
   const R={};state.regs.forEach(r=>R[r.id]={sr:seed[r.id]??hid[r.id]??2500,start:seed[r.id]??hid[r.id]??2500,placed:r.id in seed,g:0,w:0,l:0,d:0,hist:[],last:null,mg:0,mw:0,ml:0,md:0,lines:0,score:0,players:0,best:0,mvp:0,types:{}});
@@ -2104,6 +2169,7 @@ function compute(){
   return{R,D,M,T,ranked};
 }
 let C=compute();
+try{renderSrHow()}catch(e){console.error(e)}
 
 /* league */
 const LEAGUE={name:'Summer League 2026',time:'3:00 PM EST',teams:['Andour','British Army','Naples','Prussia','Spain'],
@@ -2798,24 +2864,51 @@ function renderDraft(){
   if(!draft){$('review').innerHTML='<div class="exshot"><h3>What a good screenshot looks like</h3><img src="img/example-scoreboard.webp" alt="Example end-of-battle scoreboard showing both armies, their ticket totals and every line" width="1247" height="528" loading="lazy"><ul><li>Take it at the <b>end of the battle</b> with the scoreboard open.</li><li>Both <b>army ticket totals</b> must be visible.</li><li>Every line&#39;s <b>name, rankers</b> (e.g. 26/27) and <b>score</b> must show, with no rows cut off.</li><li>Use the <b>whole scoreboard</b>: don&#39;t crop it or cover it with other windows.</li></ul></div>';return}
   const d=draft;
   const side=(s,i)=>`<div class="sidebox lubox"><h3>${i?'Right army':'Left army'}</h3><div class="row3"><div><label for="a${i}">Army name</label><input id="a${i}" data-k="sides.${i}.army" value="${esc(s.army)}"></div><div><label for="an${i}">Nation</label><select id="an${i}" data-k="sides.${i}.nat"><option value="">Any nation</option>${[...new Set(TEAMS)].map(n=>`<option ${s.nat===n?'selected':''}>${esc(n)}</option>`).join('')}</select></div><div><label for="k${i}">Tickets</label><input id="k${i}" data-k="sides.${i}.tickets" inputmode="numeric" value="${esc(s.tickets)}"><span class="stat" id="t${i}"></span></div></div>
-    ${s.lines.map((l,j)=>`<div class="lr"><span class="lnum" aria-hidden="true">${j+1}</span><div class="nmw"><label class="srl" for="l${i}_${j}">Line ${j+1} regiment</label><input id="l${i}_${j}" data-k="sides.${i}.lines.${j}.name" data-sug="${i}:${j}" value="${esc(l.name)}" placeholder="Line name" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sg${i}_${j}"><ul class="sugg" id="sg${i}_${j}" role="listbox"></ul><span class="stat" id="st${i}_${j}"></span><input class="newnat" id="nn${i}_${j}" data-k="sides.${i}.lines.${j}.nat" list="natList" placeholder="${esc(s.nat?'Nation: '+s.nat:'Nation of new regiment')}" aria-label="Nation of new regiment, line ${j+1}" value="${esc(l.nat||'')}" hidden><span class="newx" id="nx${i}_${j}" hidden><input data-k="sides.${i}.lines.${j}.par" list="parList" placeholder="Regiment it belongs to (optional)" aria-label="Regiment of new line ${j+1}" value="${esc(l.par||'')}"><select class="kindsel" data-k="sides.${i}.lines.${j}.kind" aria-label="Type of new line ${j+1}">${[['','Line infantry (ranked)'],['fus','Fusilier line (not ranked)'],['cav','Cavalry (not counted)'],['art','Artillery (not counted)'],['corps','Corps line (not counted)']].map(([v,t])=>`<option value="${v}" ${(l.kind||(l.fus?'fus':''))===v?'selected':''}>${t}</option>`).join('')}</select></span>${ADMIN?(()=>{const r0=findReg(String(l.name||'').trim());const cur=l.setKind??(r0?kindOf(r0):'');return`<label class="kindk" id="kw${i}_${j}" ${r0?'':'hidden'}><span>Type</span><select class="kindsel" id="kk${i}_${j}" data-k="sides.${i}.lines.${j}.setKind" aria-label="Type of line ${j+1}">${KINDS.map(([v,t])=>`<option value="${v}" ${cur===v?'selected':''}>${t}${v===''?' (ranked)':v==='fus'?' (not ranked)':' (not counted)'}</option>`).join('')}</select></label>`})():''}</div><div><label for="p${i}_${j}">Rankers</label><input id="p${i}_${j}" data-k="sides.${i}.lines.${j}.players" inputmode="numeric" value="${esc(l.players)}"></div><div><label for="s${i}_${j}">Score</label><input id="s${i}_${j}" data-k="sides.${i}.lines.${j}.score" inputmode="numeric" value="${esc(l.score)}"></div><div><label for="r${i}_${j}">Stars</label><select id="r${i}_${j}" data-k="sides.${i}.lines.${j}.stars">${[0,1,2,3,4,5,6].map(n=>`<option ${num(l.stars)===n?'selected':''}>${n}</option>`).join('')}</select></div><div class="vs"><label for="v${i}_${j}">Fought</label><select id="v${i}_${j}" data-vs="${i}:${j}">${vsOpts(i,j)}</select></div><button class="x" type="button" aria-label="Remove line ${j+1}" data-rmline="${i}:${j}">×</button></div>`).join('')}
+    ${s.lines.map((l,j)=>`<div class="lr" data-lr="${i}:${j}"${vsColor(i,j)?` style="--pc:${vsColor(i,j)}"`:''}><span class="lnum${vsColor(i,j)?' paired':''}" data-drag="${i}:${j}" title="Drag onto a line on the other side to match them">${j+1}</span><div class="nmw"><label class="srl" for="l${i}_${j}">Line ${j+1} regiment</label><input id="l${i}_${j}" data-k="sides.${i}.lines.${j}.name" data-sug="${i}:${j}" value="${esc(l.name)}" placeholder="Line name" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sg${i}_${j}"><ul class="sugg" id="sg${i}_${j}" role="listbox"></ul><span class="stat" id="st${i}_${j}"></span><input class="newnat" id="nn${i}_${j}" data-k="sides.${i}.lines.${j}.nat" list="natList" placeholder="${esc(s.nat?'Nation: '+s.nat:'Nation of new regiment')}" aria-label="Nation of new regiment, line ${j+1}" value="${esc(l.nat||'')}" hidden><span class="newx" id="nx${i}_${j}" hidden><span class="parw"><input data-k="sides.${i}.lines.${j}.par" data-par="${i}:${j}" placeholder="Regiment it belongs to (optional)" aria-label="Regiment of new line ${j+1}" value="${esc(l.par||'')}" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="ps${i}_${j}"><ul class="sugg parsug" id="ps${i}_${j}" role="listbox"></ul></span><select class="kindsel" data-k="sides.${i}.lines.${j}.kind" aria-label="Type of new line ${j+1}">${[['','Line infantry (ranked)'],['fus','Fusilier line (not ranked)'],['cav','Cavalry (not counted)'],['art','Artillery (not counted)'],['corps','Corps line (not counted)']].map(([v,t])=>`<option value="${v}" ${(l.kind||(l.fus?'fus':''))===v?'selected':''}>${t}</option>`).join('')}</select></span>${ADMIN?(()=>{const r0=findReg(String(l.name||'').trim());const cur=l.setKind??(r0?kindOf(r0):'');return`<label class="kindk" id="kw${i}_${j}" ${r0?'':'hidden'}><span>Type</span><select class="kindsel" id="kk${i}_${j}" data-k="sides.${i}.lines.${j}.setKind" aria-label="Type of line ${j+1}">${KINDS.map(([v,t])=>`<option value="${v}" ${cur===v?'selected':''}>${t}${v===''?' (ranked)':v==='fus'?' (not ranked)':' (not counted)'}</option>`).join('')}</select></label>`})():''}</div><div><label for="p${i}_${j}">Rankers</label><input id="p${i}_${j}" data-k="sides.${i}.lines.${j}.players" inputmode="numeric" value="${esc(l.players)}"></div><div><label for="s${i}_${j}">Score</label><input id="s${i}_${j}" data-k="sides.${i}.lines.${j}.score" inputmode="numeric" value="${esc(l.score)}"></div><div><label for="r${i}_${j}">Stars</label><select id="r${i}_${j}" data-k="sides.${i}.lines.${j}.stars">${[0,1,2,3,4,5,6].map(n=>`<option ${num(l.stars)===n?'selected':''}>${n}</option>`).join('')}</select></div><div class="vs"><label for="v${i}_${j}">Fought</label><select id="v${i}_${j}" data-vs="${i}:${j}">${vsOpts(i,j)}</select></div><button class="x" type="button" aria-label="Remove line ${j+1}" data-rmline="${i}:${j}">×</button></div>`).join('')}
     <button class="luaddrow" type="button" data-addline="${i}">+ Add line</button></div>`;
   const shot=shotFile?`<details class="rvshot" open><summary>Screenshot</summary><img src="${URL.createObjectURL(shotFile)}" alt="The uploaded scoreboard"></details>`:draft.manual?`<div class="addshot"><label class="btn" for="file2"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg>Add scoreboard screenshot</label><span class="optb">Optional</span><input id="file2" type="file" accept="image/*" hidden></div>`:'';
   $('review').innerHTML=`<div class="rvhead"><h3>${d.editId?"Edit the battle":"Check the battle"}</h3>${d.editId?'<p class="demo">You are changing a saved battle. Saving replaces it, and every SR is worked out again.</p>':'<p class="demo">Every battle waits on the Admin page until an admin approves it. Only then does it change anyone\'s SR.</p>'}<p class="demo">${draft.manual?'Type in both armies, their tickets and every line. Add or remove rows as needed,':'Everything below was filled in from the screenshot. Fix anything that\'s wrong,'} check who each line was matched against, then save.</p></div><div class="upbox"><div class="uph"><span class="ustep">1</span>Battle details</div>${shot}<div class="row3"><div><label for="dDate">Date</label><input id="dDate" type="date" data-k="date" value="${esc(d.date)}"></div><div><label for="dBattle">Battle</label><input id="dBattle" data-k="battle" value="${esc(d.battle)}"></div><div><label for="dMap">Map</label><input id="dMap" data-k="map" value="${esc(d.map)}" placeholder="La Haye Sainte"></div><div><label for="dSrv">Server <small>(admins only)</small></label><input id="dSrv" data-k="srv" value="${esc(d.srv||'')}" placeholder="Waterloo #2"></div></div>
     <div class="rgpick" role="radiogroup" aria-label="Region"><span class="rgl">Region</span>${REGIONS.map(r=>`<button type="button" class="rgb ${r==='AS/OC'?'as':'eu'}" role="radio" aria-checked="${d.region===r}" data-region="${r}"><b>${r}</b></button>`).join('')}</div></div>
-    <div class="uph uph2"><span class="ustep">2</span>Armies and lines</div><div class="upcols">${side(d.sides[0],0)}<div class="luvs">vs</div>${side(d.sides[1],1)}</div>
+    <div class="uph uph2"><span class="ustep">2</span>Armies and lines</div><div class="upcols">${side(d.sides[0],0)}<div class="luvs">vs</div>${side(d.sides[1],1)}<svg class="vslinks" aria-hidden="true"></svg></div><p class="demo vshint">Drag a line's number onto a line in the other army to set who it fought. Lines that fought each other share a colour.</p>
     <div class="upbox"><div class="uph"><span class="ustep">3</span>Result</div><div class="row3"><div><label for="dWin">Winner</label><select id="dWin" data-k="win"><option value="auto" ${d.win==='auto'?'selected':''}>Most tickets</option><option value="0" ${d.win==='0'?'selected':''}>Left army</option><option value="1" ${d.win==='1'?'selected':''}>Right army</option><option value="2" ${d.win==='2'?'selected':''}>Draw</option></select></div><div><label for="dBy">Added by</label><input id="dBy" data-k="by" value="${esc(d.by)}" autocomplete="off"></div><div><label for="dLink">Discord message link (optional)</label><input id="dLink" data-k="link" inputmode="url" placeholder="https://discord.com/channels/…" value="${esc(d.link||'')}" autocomplete="off"><div class="lkhint" id="lkHint">In Discord, right-click the message with the screenshot → Copy Message Link.</div></div></div>
     <div id="upPrev"></div>
-    <p class="upact"><button class="btn pri" id="saveMatch" type="button">${d.editId?"Save changes":"Send for approval"}</button><button class="btn" id="discard" type="button">Discard</button><span id="upMsg" role="status"></span></p></div>`;
+    <p class="upact"><button class="btn pri" id="saveMatch" type="button">${d.editId?"Save changes":d.discId&&ADMIN&&API?"Approve battle":"Send for approval"}</button><button class="btn" id="discard" type="button">Discard</button><span id="upMsg" role="status"></span></p></div>`;
   derived();
+  requestAnimationFrame(drawVsLinks);
+  /* keep the matchup lines in place when rows grow or shrink */
+  if(window.ResizeObserver){VSRO?.disconnect();VSRO=new ResizeObserver(()=>drawVsLinks());document.querySelectorAll('#review .upcols>.sidebox, #review .upcols .lr').forEach(x=>VSRO.observe(x))}
 }
+let VSRO=null;
 let sugAct=-1;
 function sugShow(inp){const ul=inp.nextElementSibling;const q=inp.value.trim();const si=+String(inp.dataset.sug).split(':')[0],pool=draft?natPool(draft.sides[si]?.nat):null;const list=q?fuzzyRegs(q,6,pool).map(x=>x[1]):[];sugAct=-1;
   if(!list.length||(list.length===1&&norm(list[0].n)===norm(q))){ul.innerHTML='';inp.setAttribute('aria-expanded','false');return}
   ul.innerHTML=list.map((r,k)=>{const x=C.R[r.id];return`<li role="option" id="${ul.id}_${k}"><button type="button" tabindex="-1" data-pick="${inp.dataset.sug}:${r.id}">${regPic(r,28)}<span class="nm">${esc(r.n)}<small>${esc(r.nat)}${r.c?' · '+esc(r.c):''}</small></span><span class="s">${x.placed?x.sr+' SR':'Unranked'}</span></button></li>`}).join('');inp.setAttribute('aria-expanded','true')}
 function sugPick(key){const[i,j,id]=key.split(':');const r=byId[id];if(!r||!draft)return;const l=draft.sides[+i].lines[+j];l.name=r.n;l.read='';const inp=$('l'+i+'_'+j);if(inp){inp.value=r.n;inp.nextElementSibling.innerHTML='';inp.setAttribute('aria-expanded','false')}const vs=document.querySelectorAll('[data-vs]');derived();renderDraftOpts()}
-function renderDraftOpts(){document.querySelectorAll('#review [data-vs]').forEach(sel=>{const[i,j]=sel.dataset.vs.split(':').map(Number);sel.innerHTML=vsOpts(i,j)})}
-$('review').addEventListener('input',e=>{if(e.target.dataset.sug)sugShow(e.target)});
+function renderDraftOpts(){requestAnimationFrame(drawVsLinks);document.querySelectorAll('#review [data-vs]').forEach(sel=>{const[i,j]=sel.dataset.vs.split(':').map(Number);sel.innerHTML=vsOpts(i,j)})}
+$('review').addEventListener('input',e=>{if(e.target.dataset.sug)sugShow(e.target);if(e.target.dataset.par)parShow(e.target)});
+/* regiments a new line can belong to, limited to its nation when one is set */
+function parNation(i,j){const l=draft?.sides[i]?.lines[j];return canonNat(l?.nat||'')||canonNat(draft?.sides[i]?.nat||'')||''}
+function parOptions(nat){const m=new Map();ALL.filter(r=>!r.del&&r.par).forEach(r=>{if(nat&&canonNat(r.nat)!==nat)return;const k=norm(r.par);if(!m.has(k))m.set(k,{n:r.par,nat:r.nat,c:r.c,first:r,lines:0});m.get(k).lines++});return[...m.values()].sort((a,b)=>a.n.localeCompare(b.n))}
+let parAct=-1;
+function parShow(inp){
+  const[i,j]=inp.dataset.par.split(':').map(Number),ul=inp.nextElementSibling,nat=parNation(i,j),q=norm(inp.value.trim());parAct=-1;
+  let list=parOptions(nat);
+  if(q){const sc=o=>{const n=norm(o.n);return n===q?0:n.startsWith(q)?1:n.includes(q)?2:q.split(' ').every(w=>n.includes(w))?3:9};list=list.map(o=>[sc(o),o]).filter(x=>x[0]<9).sort((a,b)=>a[0]-b[0]||a[1].n.localeCompare(b[1].n)).map(x=>x[1])}
+  if(q&&list.length===1&&norm(list[0].n)===q){ul.innerHTML='';inp.setAttribute('aria-expanded','false');return}
+  const head=nat?`<li class="parhd">Regiments of ${esc(nat)}</li>`:'';
+  ul.innerHTML=head+(list.length?list.slice(0,40).map((o,k)=>`<li role="option" id="${ul.id}_${k}"><button type="button" tabindex="-1" data-parpick="${i}:${j}" data-v="${esc(o.n)}">${regPic(o.first,28)}<span class="nm">${esc(o.n)}<small>${esc(o.nat||'')}${o.c?' · '+esc(o.c):''}</small></span><span class="s">${o.lines} line${o.lines>1?'s':''}</span></button></li>`).join('')
+    :`<li class="parhd parnone">${q?`No ${nat?esc(nat)+' ':''}regiment matches. It will be saved as a new regiment.`:`No regiments${nat?' of '+esc(nat):''} yet.`}</li>`);
+  inp.setAttribute('aria-expanded','true');
+}
+function parPick(i,j,v){const l=draft?.sides[i]?.lines[j];if(!l)return;l.par=v;const inp=document.querySelector(`#review [data-par="${i}:${j}"]`);if(inp){inp.value=v;inp.nextElementSibling.innerHTML='';inp.setAttribute('aria-expanded','false')}derived()}
+$('review').addEventListener('focusin',e=>{if(e.target.dataset.par)parShow(e.target)});
+$('review').addEventListener('focusout',e=>{if(e.target.dataset.par){const inp=e.target,ul=inp.nextElementSibling;setTimeout(()=>{if(!ul.contains(document.activeElement)&&document.activeElement!==inp){ul.innerHTML='';inp.setAttribute('aria-expanded','false')}},150)}});
+$('review').addEventListener('mousedown',e=>{const b=e.target.closest('[data-parpick]');if(!b)return;e.preventDefault();const[i,j]=b.dataset.parpick.split(':').map(Number);parPick(i,j,b.dataset.v)});
+$('review').addEventListener('keydown',e=>{const inp=e.target;if(!inp.dataset.par)return;const ul=inp.nextElementSibling,bs=[...ul.querySelectorAll('button')];
+  if(e.key==='Escape'){ul.innerHTML='';inp.setAttribute('aria-expanded','false');return}
+  if(!bs.length)return;
+  if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();parAct=(parAct+(e.key==='ArrowDown'?1:-1)+bs.length)%bs.length;bs.forEach((b,k)=>b.classList.toggle('act',k===parAct));bs[parAct].scrollIntoView({block:'nearest'});inp.setAttribute('aria-activedescendant',ul.id+'_'+parAct)}
+  else if(e.key==='Enter'&&parAct>=0){e.preventDefault();const[i,j]=bs[parAct].dataset.parpick.split(':').map(Number);parPick(i,j,bs[parAct].dataset.v)}});
 $('review').addEventListener('focusin',e=>{if(e.target.dataset.sug&&e.target.value.trim()&&!findReg(e.target.value))sugShow(e.target)});
 $('review').addEventListener('focusout',e=>{if(e.target.dataset.sug){const ul=e.target.nextElementSibling;setTimeout(()=>{if(!ul.contains(document.activeElement)){ul.innerHTML='';e.target.setAttribute('aria-expanded','false')}},150)}});
 $('review').addEventListener('keydown',e=>{const inp=e.target;if(!inp.dataset.sug)return;const ul=inp.nextElementSibling,bs=[...ul.querySelectorAll('button')];if(!bs.length)return;
@@ -2825,7 +2918,42 @@ $('review').addEventListener('keydown',e=>{const inp=e.target;if(!inp.dataset.su
 $('review').addEventListener('mousedown',e=>{const b=e.target.closest('[data-pick]');if(b){e.preventDefault();sugPick(b.dataset.pick)}});
 function setPath(o,k,v){const p=k.split('.');let t=o;for(let i=0;i<p.length-1;i++)t=t[p[i]];t[p[p.length-1]]=v}
 $('review').addEventListener('input',e=>{const k=e.target.dataset.k;if(!k||!draft)return;setPath(draft,k,e.target.value);derived()});
-$('review').addEventListener('change',e=>{if(e.target.dataset.vs&&draft){const[i,j]=e.target.dataset.vs.split(':').map(Number);const v=e.target.value;draft.sides[i].lines.forEach((l,k)=>{l.vs=vsOf(i,k)});draft.sides[1-i].lines.forEach((l,k)=>{l.vs=vsOf(1-i,k)});const old=draft.sides[i].lines[j].vs;if(old!==''&&draft.sides[1-i].lines[+old]?.vs===String(j))draft.sides[1-i].lines[+old].vs='';draft.sides[i].lines[j].vs=v;if(v!==''){draft.sides[1-i].lines.forEach((l,k)=>{if(l.vs===String(j)&&k!==+v)l.vs=''});draft.sides[1-i].lines[+v].vs=String(j);draft.sides[i].lines.forEach((l,k)=>{if(k!==j&&l.vs===v)l.vs=''})}renderDraft();return}
+/* who fought whom: one place that sets a matchup, keeping both sides in step */
+function setVs(i,j,v){draft.sides[i].lines.forEach((l,k)=>{l.vs=vsOf(i,k)});draft.sides[1-i].lines.forEach((l,k)=>{l.vs=vsOf(1-i,k)});const old=draft.sides[i].lines[j].vs;if(old!==''&&draft.sides[1-i].lines[+old]?.vs===String(j))draft.sides[1-i].lines[+old].vs='';draft.sides[i].lines[j].vs=v;if(v!==''){draft.sides[1-i].lines.forEach((l,k)=>{if(l.vs===String(j)&&k!==+v)l.vs=''});draft.sides[1-i].lines[+v].vs=String(j);draft.sides[i].lines.forEach((l,k)=>{if(k!==j&&l.vs===v)l.vs=''})}}
+const VSPAL=['#f6b40e','#4fb8e6','#3fb37a','#e0685b','#b58cff','#ff9f43','#2ec4b6','#ff6fa9','#a3c94f','#8c9eff','#e6c27a','#5fd0ff'];
+/* the colour a row shares with the row it fought (counted from the left army's order) */
+function vsColor(i,j){if(!draft)return'';const L=i?(()=>{const v=vsOf(1,j);return v===''?-1:+v})():j,R=i?j:(()=>{const v=vsOf(0,j);return v===''?-1:+v})();
+  if(L<0||R<0||!draft.sides[0].lines[L]||!draft.sides[1].lines[R]||vsOf(0,L)!==String(R)||vsOf(1,R)!==String(L))return'';return VSPAL[L%VSPAL.length]}
+/* draw the matchup lines between the two armies */
+function drawVsLinks(){
+  const wrap=document.querySelector('#review .upcols'),svg=wrap?.querySelector('.vslinks');if(!svg||!draft)return;
+  const boxes=wrap.querySelectorAll(':scope>.sidebox');if(boxes.length<2){svg.innerHTML='';return}
+  const W=wrap.getBoundingClientRect(),b0=boxes[0].getBoundingClientRect(),b1=boxes[1].getBoundingClientRect();
+  const side=b1.left>b0.right-4;svg.classList.toggle('off',!side);wrap.classList.toggle('stacked',!side);
+  svg.setAttribute('width',W.width);svg.setAttribute('height',W.height);svg.setAttribute('viewBox',`0 0 ${W.width} ${W.height}`);
+  if(!side){svg.innerHTML=DRAG.path||'';return}
+  const anchor=(i,j)=>{const n=wrap.querySelector(`[data-lr="${i}:${j}"] .lnum`);if(!n)return null;const r=n.getBoundingClientRect();return{x:(i?b1.left:b0.right)-W.left,y:r.top+r.height/2-W.top}};
+  /* only the line that follows the pointer while dragging is drawn */
+  svg.innerHTML=DRAG.path||'';
+}
+/* drag a row's number onto a row of the other army */
+const DRAG={from:null,path:''};
+document.addEventListener('pointerdown',e=>{const h=e.target.closest('#review [data-drag]');if(!h||!draft||e.button)return;e.preventDefault();
+  const[i,j]=h.dataset.drag.split(':').map(Number);DRAG.from={i,j,x:e.clientX,y:e.clientY,moved:false};h.setPointerCapture?.(e.pointerId);document.body.classList.add('vsdragging')});
+document.addEventListener('pointermove',e=>{const f=DRAG.from;if(!f)return;if(Math.abs(e.clientX-f.x)+Math.abs(e.clientY-f.y)>4)f.moved=true;if(!f.moved)return;
+  /* near the top or bottom of the screen, scroll (the armies sit one under the other on phones) */
+  {const ed=70,dy=e.clientY<ed?-(ed-e.clientY)/3:e.clientY>innerHeight-ed?(e.clientY-innerHeight+ed)/3:0;if(dy)scrollBy(0,dy)}
+  const wrap=document.querySelector('#review .upcols');if(!wrap)return;const W=wrap.getBoundingClientRect();
+  const n=wrap.querySelector(`[data-lr="${f.i}:${f.j}"] .lnum`).getBoundingClientRect(),ax=n.left+n.width/2-W.left,ay=n.top+n.height/2-W.top,bx=e.clientX-W.left,by=e.clientY-W.top;
+  const el=document.elementFromPoint(e.clientX,e.clientY)?.closest('#review [data-lr]');document.querySelectorAll('#review .lr.droptgt').forEach(x=>x!==el&&x.classList.remove('droptgt'));
+  const ok=el&&+el.dataset.lr.split(':')[0]!==f.i;if(ok)el.classList.add('droptgt');
+  DRAG.path=`<path class="dragp${ok?' ok':''}" d="M${ax} ${ay}L${bx} ${by}"/><circle cx="${bx}" cy="${by}" r="5" class="dragdot${ok?' ok':''}"/>`;drawVsLinks()});
+const dragEnd=e=>{const f=DRAG.from;if(!f)return;DRAG.from=null;DRAG.path='';document.body.classList.remove('vsdragging');
+  const el=f.moved&&e&&document.elementFromPoint(e.clientX,e.clientY)?.closest('#review [data-lr]');document.querySelectorAll('#review .lr.droptgt').forEach(x=>x.classList.remove('droptgt'));
+  if(el){const[ti,tj]=el.dataset.lr.split(':').map(Number);if(ti!==f.i){setVs(f.i,f.j,String(tj));renderDraft();return}}drawVsLinks()};
+document.addEventListener('pointerup',dragEnd);document.addEventListener('pointercancel',()=>dragEnd(null));
+addEventListener('resize',()=>drawVsLinks());
+$('review').addEventListener('change',e=>{if(e.target.dataset.vs&&draft){const[i,j]=e.target.dataset.vs.split(':').map(Number);setVs(i,j,e.target.value);renderDraft();return}
   if(e.target.dataset.ck&&draft){setPath(draft,e.target.dataset.ck,e.target.checked);derived();return}
   const k=e.target.dataset.k;if(!k||!draft)return;setPath(draft,k,e.target.value);derived()});
 function draftMatch(){
@@ -2860,22 +2988,25 @@ $('review').addEventListener('click',async e=>{
     if(m.sides.some(s=>s.lines.some(l=>!l.players))){$('upMsg').textContent='Every line needs its number of rankers.';return}
     if(ADMIN&&draft.editId){const ko=kindOverrides();const items=[`<b>${esc(bTitle(m))}</b>: ${esc(m.sides[0].army||'Left army')} vs ${esc(m.sides[1].army||'Right army')}`,'The saved battle is replaced with what is in this form, and every SR is worked out again.',...ko.map(([r,k])=>chg(r.n,kName(kindOf(r)),kName(k))+' (everywhere on the site)')];if(!await askConfirm('Save changes to this battle?',items))return}
     else if(ADMIN&&kindOverrides().length){if(!await askConfirm('Change these line types?',kindOverrides().map(([r,k])=>chg(r.n,kName(kindOf(r)),kName(k))+' (everywhere on the site)')))return}
+    if(ADMIN&&API&&draft.discId&&!draft.editId){const tm=draftMatch().m,dd=state.matches.concat(state.pending).filter(x=>dupLevel(tm,x));if(dd.length&&!await askConfirm('This battle may already be on the site',dd.slice(0,3).map(x=>`<b>${esc(bTitle(x))}</b>: ${esc(x.sides[0].army||'Left army')} vs ${esc(x.sides[1].army||'Right army')} · ${esc(fmtDate(x.date))}`).concat(['Approving it anyway counts the battle twice.']),'Approve anyway'))return}
     let nid=allRegs().reduce((q,r)=>Math.max(q,+String(r.id).slice(1)||0),0);const added=[];
     m.sides.forEach((s,i)=>s.lines.forEach((l,j)=>{if(String(l.reg).startsWith('new:')){const nm=draft.sides[i].lines.filter(z=>String(z.name).trim())[j].name.trim();let r=findReg(nm);if(!r){const zl=draft.sides[i].lines.filter(z=>String(z.name).trim())[j];r={id:API?'n'+Date.now().toString(36)+Math.random().toString(36).slice(2,6):'r'+(++nid),n:nm,nat:canonNat(zl.nat)||(zl.par&&gLines(zl.par.trim())[0]?.nat)||canonNat(draft.sides[i].nat)||'Unknown',t:'U'};if(zl.par?.trim()){r.par=zl.par.trim();const sb=gLines(r.par)[0];if(sb){if(sb.c)r.c=sb.c;if(sb.im){r.im=1;r.imFrom=sb.id}}}if(zl.kind==='cav'||zl.kind==='art'||zl.kind==='corps'){r.sup=zl.kind;delete r.par;delete r.c;delete r.im;delete r.imFrom}else if(zl.fus||zl.kind==='fus')r.fus=1;delete l.fus;addReg(r);added.push(r)}l.reg=r.id}}));
     const ed=draft.editId?state.pending.concat(state.matches).find(x=>x.id===draft.editId):null,discId=draft.discId;
     m.id=ed?ed.id:'m'+Date.now().toString(36);m.by=draft.by.trim().slice(0,40);m.shot=null;
-    if(ed){const k=draft.keep||{};if(k.img)m.img=k.img;if(k.shot)m.shot=k.shot;if(k.sk)m.sk=k.sk;if(k.newRegs)m.newRegs=k.newRegs;if(ed.status==='pending')m.status='pending'}
+    if(ed){if(ed.sent)m.sent=ed.sent;const k=draft.keep||{};if(k.img)m.img=k.img;if(k.shot)m.shot=k.shot;if(k.sk)m.sk=k.sk;if(k.newRegs)m.newRegs=k.newRegs;if(ed.status==='pending')m.status='pending'}
     if(shotFile){try{const as=await window.claude?.use?.('assets');if(as){$('upMsg').textContent='Uploading screenshot…';const a=await as.upload(shotFile);m.shot=a.id}}catch(err){}}
-    if(!ed){m.status='pending';if(added.length)m.newIds=added.map(r=>r.id)}
+    if(!ed){m.status='pending';m.sent=new Date().toISOString();if(added.length)m.newIds=added.map(r=>r.id)}
+    /* a Discord post an admin has checked is approved straight away */
+    const fromDisc=!!(discId&&ADMIN&&!ed&&API);if(fromDisc){delete m.status;m.from='discord'}
     const sendIt=!!API,asSubmit=API&&!ADMIN;
     if(sendIt){if(added.length)m.newRegs=(m.newRegs||[]).concat(added);const send={...m,sides:m.sides.map(sd=>({...sd,lineNames:sd.lines.map(l=>({name:byId[l.reg]?.n||l.reg,players:l.players,cap:l.cap,stars:l.stars,score:l.score}))}))};$('upMsg').textContent=asSubmit?'Sending for approval…':'Saving to the sheet…';try{await apiPost({action:asSubmit?'submit':'save',battle:send})}catch(err){ALL=ALL.filter(r=>!added.includes(r));relist();$('upMsg').textContent=err?.code==='auth'?'Your admin sign-in ran out. Sign in again on the Admin page.':'Could not save: '+(err?.message||'unknown error');return}}
     const done=()=>{draft=null;shotFile=null;$('dropInner').innerHTML='<p style="margin:0 0 8px"><b>Drop the end-of-battle scoreboard here</b></p><p class="demo" style="margin:0 0 12px">PNG or JPG</p>';$('readBtn').disabled=true};
     if(asSubmit){ALL=ALL.filter(r=>!added.includes(r));relist();done();$('readMsg').textContent='Sent! An admin will check the battle before it counts.';renderDraft();render();return}
     const kc=kindOverrides();if(kc.length){kc.forEach(([r,k])=>applyLine(r,{kind:k}));try{await pushLines(kc.map(([r])=>r))}catch(err){$('upMsg').textContent='The battle was saved, but the line type change could not be: '+(err?.message||'unknown error')}relist()}
-    if(ed){const L=ed.status==='pending'?state.pending:state.matches;L[L.indexOf(ed)]=m}else state.pending.push(m);
+    if(ed){const L=ed.status==='pending'?state.pending:state.matches;L[L.indexOf(ed)]=m}else if(fromDisc)state.matches.push(m);else state.pending.push(m);
     if(discId){apiPost({action:'inboxset',id:discId,status:'done'}).catch(()=>{});DISC.items.forEach(x=>{if(x.id===discId)x.status='done'})}
-    done();$('readMsg').textContent=ed?'Battle updated.':'Saved. Approve it on the Admin page to make it count.';
-    renderDraft();if(!ed)applyAdmin();save(ed?'Battle updated':'Battle saved for approval');location.hash=!ed||ed.status==='pending'?'admin':'battles';
+    done();$('readMsg').textContent=ed?'Battle updated.':fromDisc?'Approved. The battle now counts.':'Saved. Approve it on the Admin page to make it count.';
+    renderDraft();if(!ed)applyAdmin();save(ed?'Battle updated':fromDisc?'Battle approved':'Battle saved for approval');location.hash=fromDisc?'admin':!ed||ed.status==='pending'?'admin':'battles';
   }
 });
 
@@ -2950,7 +3081,7 @@ async function checkAdmin(){
 function applyAdmin(){
   document.body.classList.toggle('is-admin',ADMIN);mvShow();
   $('navAdmin').hidden=!ADMIN;$('fAdmin').hidden=!(ADMIN||API);
-  const n=state.pending.length;$('navAdmin').textContent=n?`Admin (${n})`:'Admin';
+  const n=state.pending.length+(CF?discNew():0);$('navAdmin').textContent=n?`Admin (${n})`:'Admin';
   try{render()}catch(err){console.error(err)}
 }
 const KINDS=[['','Line'],['fus','Fusilier line'],['corps','Corps line'],['cav','Cavalry'],['art','Artillery']];
@@ -2970,8 +3101,8 @@ function renderAdmin(){
     return}
   gate.innerHTML=API?'<p class="demo">Signed in as admin. <button class="btn" type="button" id="admOut">Sign out</button></p>':'<p class="demo">You can manage the site because you own or edit this page.</p>';
   body.hidden=false;
-  $('pendN').textContent=state.pending.length?`(${state.pending.length})`:'';dupLoad();dupRender();
-  $('pendList').innerHTML=state.pending.length?state.pending.slice().sort((a,b)=>a.date<b.date?-1:1).map(m=>{try{const t=m.sides.map(tix);return`<details class="pend"${PENDOPEN.has(m.id)?' open':''} data-pid="${esc(m.id)}"><summary class="pendsum"><span class="pdate">${esc(fmtDate(m.date))}</span><span class="pmap"><b>${esc(bTitle(m))}</b><small>${rgPill(rgOf(m))}${m.srv?'Server '+esc(m.srv):''}${m.by?' · sent by '+esc(m.by):''}</small></span><span class="parm">${esc(m.sides[0].army||'Left army')}</span><span class="pscore"><b class="${m.win===0?'w':''}">${fmt(t[0])}</b> vs <b class="${m.win===1?'w':''}">${fmt(t[1])}</b></span><span class="parm r">${esc(m.sides[1].army||'Right army')}</span><span class="pqa"><button class="btn pri" type="button" data-approve="${esc(m.id)}">Approve</button></span><span class="pchev" aria-hidden="true">▾</span></summary>${mCard(m)}<div class="pendpv">${(()=>{try{const R={};for(const id in C.R)R[id]={...C.R[id]};return battlePreview(m,evalMatch(m,R),l=>byId[l.reg]?.n||'')}catch(e){return''}})()}</div><div class="pendact"><button class="btn pri" type="button" data-approve="${esc(m.id)}">Approve</button><button class="btn" type="button" data-editm="${esc(m.id)}">Edit</button><button class="btn" type="button" data-reject="${esc(m.id)}">Reject</button></div></details>`}catch(err){return`<div class="pend"><p class="demo" style="padding:12px">A pending battle (${esc(m.id||'?')}) could not be shown. <button class="btn" type="button" data-reject="${esc(m.id)}">Reject it</button></p></div>`}}).join(''):'<p class="demo">Nothing waiting.</p>';
+  {const pn=state.pending.length+(CF?discNew():0);$('pendN').textContent=pn?`(${pn})`:''}dupLoad();dupRender();
+  $('pendList').innerHTML=state.pending.length?state.pending.slice().sort((a,b)=>a.date<b.date?-1:1).map(m=>{try{const t=m.sides.map(tix);return`<details class="pend"${PENDOPEN.has(m.id)?' open':''} data-pid="${esc(m.id)}"><summary class="pendsum"><span class="pdate">${esc(fmtDate(m.date))}</span><span class="pmap"><b>${esc(bTitle(m))}</b><small>${rgPill(rgOf(m))}${m.srv?'Server '+esc(m.srv):''}${m.by?' · sent by '+esc(m.by):''}</small>${m.sent?`<small class="psent" title="${esc(new Date(m.sent).toLocaleString())}">Sent ${esc(whenTxt(m.sent))} · ${esc(discWhen(m.sent))}</small>`:''}</span><span class="parm">${esc(m.sides[0].army||'Left army')}</span><span class="pscore"><b class="${m.win===0?'w':''}">${fmt(t[0])}</b> vs <b class="${m.win===1?'w':''}">${fmt(t[1])}</b></span><span class="parm r">${esc(m.sides[1].army||'Right army')}</span><span class="pqa"><button class="btn pri" type="button" data-approve="${esc(m.id)}">Approve</button></span><span class="pchev" aria-hidden="true">▾</span></summary>${mCard(m)}<div class="pendpv">${(()=>{try{const R={};for(const id in C.R)R[id]={...C.R[id]};return battlePreview(m,evalMatch(m,R),l=>byId[l.reg]?.n||'')}catch(e){return''}})()}</div><div class="pendact"><button class="btn pri" type="button" data-approve="${esc(m.id)}">Approve</button><button class="btn" type="button" data-editm="${esc(m.id)}">Edit</button><button class="btn" type="button" data-reject="${esc(m.id)}">Reject</button></div></details>`}catch(err){return`<div class="pend"><p class="demo" style="padding:12px">A pending battle (${esc(m.id||'?')}) could not be shown. <button class="btn" type="button" data-reject="${esc(m.id)}">Reject it</button></p></div>`}}).join(''):'<p class="demo">Nothing waiting.</p>';
   const q=norm($('aq').value),cnt=battleCounts(),fN=$('aNat').value,fK=$('aKind').value;
   {const nats=[...new Set(ALL.filter(r=>!r.del).map(r=>r.nat||'Unknown'))].sort();const opt=(sel,all,list,cur)=>{sel.innerHTML=`<option value="">${all}</option>`+list.map(n=>`<option ${n===cur?'selected':''}>${esc(n)}</option>`).join('')};opt($('aNat'),'All nations',nats,fN);opt($('gNat'),'All nations',nats,$('gNat').value);
    $('aKind').innerHTML=`<option value="*">All types</option>`+KINDS.map(([k,t])=>`<option value="${k}" ${fK===k?'selected':''}>${t}</option>`).join('')}
@@ -3246,6 +3377,7 @@ const DISC={items:[],setup:null,checked:'',error:'',raw:{},open:'',pv:''};
 /* a battle already saved with the same tickets (either order) within a day of the post */
 function discDupe(x,d){const t=(d.sides||[]).map(s=>+s.score||0);if(!(t[0]>0))return null;const day=(()=>{const q=new Date(x.at);return isNaN(q)?NaN:Date.UTC(q.getFullYear(),q.getMonth(),q.getDate())/864e5})();
   return state.matches.concat(state.pending).find(m=>{const T=m.sides.map(tix);return((T[0]===t[0]&&T[1]===t[1])||(T[0]===t[1]&&T[1]===t[0]))&&!(Math.abs(dayNo(m.date)-day)>1)})||null}
+const whenTxt=iso=>{const t=new Date(iso);if(isNaN(t))return'';const now=new Date(),same=t.toDateString()===now.toDateString(),y=new Date(now-864e5).toDateString()===t.toDateString();return(same?'today':y?'yesterday':t.toLocaleDateString(undefined,{month:'short',day:'numeric',...(t.getFullYear()!==now.getFullYear()?{year:'numeric'}:{})}))+' at '+t.toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'})};
 const discTitle=d=>[d?.map,d?.server].filter(Boolean).join(' · ')||'Battle';
 function discWhen(iso){const t=Date.parse(iso);if(!t)return'';const s=(Date.now()-t)/1000;if(s<90)return'just now';if(s<3600)return Math.round(s/60)+' min ago';if(s<86400)return Math.round(s/3600)+' h ago';return new Date(t).toLocaleDateString(undefined,{month:'short',day:'numeric'})}
 async function discLoad(check){
@@ -3257,7 +3389,7 @@ async function discLoad(check){
 function discRender(){
   const box=$('discList');if(!box)return;
   const st=DISC.setup,news=DISC.items.filter(x=>x.status==='new');
-  $('discN').textContent=news.length?`(${news.length})`:'';
+  $('discN').textContent=news.length?`(${news.length})`:'';{const pn=state.pending.length+news.length;$('pendN').textContent=pn?`(${pn})`:'';$('navAdmin').textContent=pn?`Admin (${pn})`:'Admin'}
   $('discStat').innerHTML=!st?'Loading…':!st.token||!st.channel?`Not set up yet: add <b>DISCORD_BOT_TOKEN</b> (as a Secret) and <b>DISCORD_CHANNEL_ID</b> in Cloudflare, then wait a minute. ${st.token?'':'The bot token is missing. '}${st.channel?'':'The channel ID is missing.'}`
     :DISC.error?`<span class="discerr">Problem: ${esc(DISC.error)}</span>`:`Watching your battle channel. Last checked ${esc(discWhen(DISC.checked)||'not yet')}.`;
   const all=$('discAll').checked,list=DISC.items.filter(x=>all||x.status==='new'||x.status==='unread');
@@ -3265,10 +3397,10 @@ function discRender(){
     const vs=sd.length?sd.map(s=>`<span class="discarmy">${esc(s.army||s.role||'Army')}</span> <b>${(s.score||0).toLocaleString()}</b>`).join(' <span class="demo">vs</span> '):'';
     const ln=sd.map(s=>s.lines.length).join(' v ');
     const dupe=d?discDupe(x,d):null;
-    return`<div class="discit ${esc(x.status)}"><div class="discmain"><b>${esc(discTitle(d))}</b> <span class="demo">${esc(discWhen(x.at))}${ln?` · ${ln} lines`:''}${x.status==='done'?' · saved':x.status==='dismissed'?' · dismissed':''}</span><div>${vs||`<span class="demo">${esc(x.note||'Not a battle post')}</span>`}</div>${dupe&&x.status!=='done'?`<div class="discdupe">Already on the site: ${esc(bTitle(dupe))} · ${esc(fmtDate(dupe.date))}${dupe.status==='pending'?' (pending)':''}</div>`:''}</div>
+    return`<div class="discit ${esc(x.status)}"><div class="discmain"><span class="disctag">Discord</span> <b>${esc(discTitle(d))}</b> <span class="demo" title="${esc(new Date(x.at).toLocaleString())}">posted ${esc(whenTxt(x.at))} (${esc(discWhen(x.at))})${ln?` · ${ln} lines`:''}${x.status==='done'?' · saved':x.status==='dismissed'?' · dismissed':''}</span><div>${vs||`<span class="demo">${esc(x.note||'Not a battle post')}</span>`}</div>${dupe&&x.status!=='done'?`<div class="discdupe">Already on the site: ${esc(bTitle(dupe))} · ${esc(fmtDate(dupe.date))}${dupe.status==='pending'?' (pending)':''}</div>`:''}</div>
       <div class="discacts">${d?`<button class="btn" type="button" data-discpv="${esc(x.id)}">${DISC.pv===x.id?'Hide preview':'Preview'}</button>`:''}${d&&x.status!=='done'?`<button class="btn${dupe?'':' pri'}" type="button" data-discrev="${esc(x.id)}">${dupe?'Review anyway':'Review'}</button>`:''}${x.status==='new'||x.status==='unread'?`<button class="btn" type="button" data-discdis="${esc(x.id)}">Dismiss</button>`:x.status==='dismissed'?`<button class="btn" type="button" data-discundo="${esc(x.id)}">Restore</button>`:''}<button class="discdev" type="button" data-discraw="${esc(x.id)}">${DISC.open===x.id?'Hide developer data':'Developer data'}</button></div>
       ${DISC.pv===x.id&&d?`<div class="discpv">${mdPreview(d,{sub:discWhen(x.at)})}</div>`:''}
-      ${DISC.open===x.id?`<pre class="discraw">${esc(JSON.stringify(DISC.raw[x.id]||'Loading…',null,1))}</pre>`:''}</div>`}).join(''):`<p class="demo">${st&&st.token&&st.channel?'No new battle posts.':''}</p>`;
+      ${DISC.open===x.id?`<pre class="discraw">${esc(JSON.stringify(DISC.raw[x.id]||'Loading…',null,1))}</pre>`:''}</div>`}).join(''):`<p class="demo discempty">${st&&st.token&&st.channel?'No new battle posts from Discord.':''}</p>`;
 }
 document.addEventListener('change',e=>{if(e.target.id==='discAll')discRender()});
 document.addEventListener('click',async e=>{
@@ -3276,12 +3408,13 @@ document.addEventListener('click',async e=>{
   if(t.dataset.discpv){DISC.pv=DISC.pv===t.dataset.discpv?'':t.dataset.discpv;discRender();return}
   if(t.id==='discCheck'){t.disabled=true;await discLoad(true);t.disabled=false;return}
   if(t.dataset.discrev){const x=DISC.items.find(i=>i.id===t.dataset.discrev);if(!x?.data)return;
-    const go=()=>{location.hash='upload';setTimeout(()=>{const off=readToDraft(x.data,{discId:x.id,date:(()=>{const t=new Date(x.at);return isNaN(t)?today():`${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,'0')}-${String(t.getDate()).padStart(2,'0')}`})(),by:'Discord'});$('readMsg').textContent=(off?'From Discord, but the line scores add up to quite a bit less or more than the army tickets. Check the line scores below.':'Filled in from the Discord post. Check the names, pick the region, then save.')+' Which army is left or right follows the order in the post.'},60)};
+    const go=()=>{location.hash='upload';setTimeout(()=>{const off=readToDraft(x.data,{discId:x.id,date:(()=>{const t=new Date(x.at);return isNaN(t)?today():`${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,'0')}-${String(t.getDate()).padStart(2,'0')}`})(),by:'Discord'});$('readMsg').textContent=(off?'From Discord, but the line scores add up to quite a bit less or more than the army tickets. Check the line scores below.':'Filled in from the Discord post. Check the names and pick the region, then press Approve battle: it counts straight away.')+' Which army is left or right follows the order in the post.'},60)};
     if(draft)askConfirm('Replace the battle in the upload form?',['What is in the upload form now is cleared.'],'Replace').then(ok=>ok&&go());else go();return}
   if(t.dataset.discdis||t.dataset.discundo){const id=t.dataset.discdis||t.dataset.discundo,st=t.dataset.discdis?'dismissed':'new';try{await apiPost({action:'inboxset',id,status:st});const x=DISC.items.find(i=>i.id===id);if(x)x.status=st}catch(err){$('discMsg').textContent=' '+(err?.message||'Could not save')}discRender();return}
   if(t.dataset.discraw){const id=t.dataset.discraw;if(DISC.open===id){DISC.open='';discRender();return}DISC.open=id;discRender();if(!DISC.raw[id]){try{DISC.raw[id]=(await apiPost({action:'inboxraw',id})).raw}catch(err){DISC.raw[id]=String(err?.message||err)}discRender()}}
 });
-function discShow(){const d=$('secDisc');if(!d)return;const on=CF&&ADMIN;d.hidden=!on;if(on&&!DISC.setup)discLoad(false)}
+function discShow(){const d=$('discWrap');if(!d)return;const on=CF&&ADMIN;d.hidden=!on;if(on&&!DISC.setup)discLoad(false)}
+const discNew=()=>DISC.items.filter(x=>x.status==='new').length;
 /* Cloudflare admin tools: backup and moving in from the Google Sheet */
 function mvShow(){discShow();const d=$('secMove');if(!d)return;d.hidden=!(CF&&ADMIN);const u=$('mvUrl');if(u&&!u.value&&typeof window.NWL_OLD_API==='string')u.value=window.NWL_OLD_API}
 document.addEventListener('click',async e=>{
@@ -3472,16 +3605,28 @@ const VIEWS=['leaderboard','matches','lineup','nations','league','upload','admin
 /* Cloudflare: battles, profiles, regiments and nations get clean addresses (?b= ?l= ?g= ?n=) that show a Discord preview */
 const QKEYS=[['b','battle-'],['n','nation-'],['g','g-'],['l','']];
 const PATHK={battle:'battle-',nation:'nation-',regiment:'g-',profile:''};
-function curHash(){if(location.hash.length>1)return location.hash.slice(1);if(!CF)return'';const pm=location.pathname.match(/^\/(profile|battle|regiment|nation)\/([^/]+)/);if(pm){let v=pm[2];try{v=decodeURIComponent(v)}catch(e){}return PATHK[pm[1]]+(pm[1]==='battle'?encodeURIComponent(v):v)}const q=new URLSearchParams(location.search);for(const[k,pre]of QKEYS){const v=q.get(k);if(v)return pre+(k==='b'?encodeURIComponent(v):v)}return''}
-function prettyOf(h){if(!h)return'/';if(h.startsWith('battle-'))return'/battle/'+h.slice(7);if(h.startsWith('nation-'))return'/nation/'+encodeURIComponent(h.slice(7));if(h.startsWith('g-'))return'/regiment/'+encodeURIComponent(h.slice(2));if(byId[h]&&!byId[h].sup&&!byId[h].del)return'/'+profPath(h);return'/#'+h}
-function setUrl(h){try{history.replaceState(null,'',CF?prettyOf(h):'#'+h)}catch(e){}}
+/* the main sections get clean addresses too: /leaderboard, /battles … (no # on Cloudflare) */
+const SECTS=['leaderboard','battles','lineup','nations','league','upload','admin','how'];
+function curHash(){if(location.hash.length>1)return location.hash.slice(1);if(!CF)return'';const pm=location.pathname.match(/^\/(profile|battle|regiment|nation)\/([^/]+)/);if(pm){let v=pm[2];try{v=decodeURIComponent(v)}catch(e){}return PATHK[pm[1]]+(pm[1]==='battle'?encodeURIComponent(v):v)}const sm=location.pathname.match(/^\/([a-z]+)\/?$/);if(sm&&SECTS.includes(sm[1]))return sm[1];const q=new URLSearchParams(location.search);for(const[k,pre]of QKEYS){const v=q.get(k);if(v)return pre+(k==='b'?encodeURIComponent(v):v)}return''}
+function prettyOf(h){if(!h)return'/';if(h.startsWith('battle-'))return'/battle/'+h.slice(7);if(h.startsWith('nation-'))return'/nation/'+encodeURIComponent(h.slice(7));if(h.startsWith('g-'))return'/regiment/'+encodeURIComponent(h.slice(2));if(byId[h]&&!byId[h].sup&&!byId[h].del)return'/'+profPath(h);const sc=h==='matches'?'battles':h==='league-schedule'?'league':h;if(sc==='home')return'/';if(SECTS.includes(sc))return'/'+sc;return'/#'+h}
+/* the browser tab says which page you are on */
+const SECT_T={leaderboard:'Leaderboard',matches:'Battles',battles:'Battles',lineup:'Lineup manager',nations:'Nations',league:'League','league-schedule':'League',upload:'Upload a battle',admin:'Admin',how:'How SR works'};
+function setTitle(h){let t='';try{
+  if(!h||h==='home')t='';
+  else if(h.startsWith('battle-')){const id=decodeURIComponent(h.slice(7)),m=state.matches.concat(state.pending||[]).find(x=>x.id===id);t=m?`${bTitle(m)} · ${m.sides[0].army||'Left army'} vs ${m.sides[1].army||'Right army'}`:'Battle'}
+  else if(h.startsWith('nation-')){const n=NATIONS.find(x=>x.f===h.slice(7));t=n?n.n:'Nation'}
+  else if(h.startsWith('g-')){const g=allPars().find(p=>gSlug(p)===h.slice(2));t=g||'Regiment'}
+  else if(byId[h]&&!byId[h].del)t=byId[h].n;
+  else t=SECT_T[h]||'';
+}catch(e){t=''}document.title=t?t+' · NWL Stats':'NWL Stats'}
+function setUrl(h){setTitle(h);try{history.replaceState(null,'',CF?prettyOf(h):'#'+h)}catch(e){}}
 let urlReady=false;/* wait until the battles have loaded, so a link to a new line isn't lost */
 function syncUrl(h){if(!CF||!urlReady)return;const want=prettyOf(h);if(location.pathname+location.search+location.hash!==want){try{history.replaceState(null,'',want)}catch(e){}}}
 if(CF)addEventListener('popstate',()=>{if(!location.hash)route()});
 if(CF&&document.querySelector('base'))addEventListener('click',e=>{if(e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;const a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a||a.target)return;e.preventDefault();const h=a.getAttribute('href').slice(1);if(h&&location.hash.slice(1)!==h)location.hash=h;else if(h&&location.pathname!=='/')route()});
 function route(){
   const h0=curHash(),h=h0==='battles'?'matches':h0==='league-schedule'?'league':h0;if(h0==='league-schedule')setTimeout(()=>$('lsched')?.scrollIntoView({block:'start'}),50);
-  if(h0==='matches'){try{history.replaceState(null,'','#battles')}catch(e){}}
+  if(h0==='matches'&&!CF){try{history.replaceState(null,'','#battles')}catch(e){}}
   const bm=h.startsWith('battle-')?decodeURIComponent(h.slice(7)):null;
   const nf=h.startsWith('nation-')?h.slice(7):null;
   const gp=h.startsWith('g-')?allPars().find(p=>gSlug(p)===h.slice(2)):null;
@@ -3497,6 +3642,7 @@ function route(){
   document.body.classList.toggle('is-home',v==='home');if(h)scrollTo(0,0);
   if(bm)openMatch(bm);
   syncUrl(v==='home'?'':h0==='matches'?'battles':h0);
+  setTitle(v==='home'?'':v==='matches'&&!bm?'matches':h);
 }
 addEventListener('hashchange',route);
 
