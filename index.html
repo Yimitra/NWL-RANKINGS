@@ -645,7 +645,7 @@ tr.gsub td:first-child{padding-left:28px}.fusl{color:var(--mute);font-style:ital
     <p class="demo">Battles sent in by visitors wait here. They don't change anyone's SR until you approve them.</p>
     <div id="pendList"></div>
     <h2 class="sub">Army structure</h2>
-    <p class="demo">Corps → Regiments → Lines. Drag a line onto a regiment, a regiment onto a corps, or a line onto “New regiment”. On a phone, tap a line or regiment, then tap where it should go. Nothing changes until you save.</p>
+    <p class="demo">Corps → Regiments → Lines. Drag a line onto a regiment, a regiment onto a corps, or a line onto “New regiment”. Click ✎ on a line to rename it, or click its EU/NA / AS/OC tag to switch region. Drag a corps by its header (◀ ▶) or a regiment onto another in the same corps (▲ ▼) to set the order they appear on the nation page. On a phone, tap a line or regiment, then tap where it should go. Nothing changes until you save.</p>
     <div class="tools"><select id="orgNat" aria-label="Nation"></select><button class="btn pri" id="orgSave" type="button" disabled>Save structure</button><button class="btn" id="orgUndo" type="button" disabled>Undo all</button><span id="orgMsg" class="demo" role="status"></span></div>
     <div class="orgwrap"><div class="orgcols" id="org"></div></div>
     <h2 class="sub">Lines</h2>
@@ -1284,6 +1284,36 @@ select:not([multiple]){appearance:none;-webkit-appearance:none;padding-right:36p
 .nbr .small .rgp,.hc .small .rgp,.mrb small .rgp{margin:0!important;vertical-align:0;line-height:1;padding:4px 7px 3px}
 .rgp{display:inline-flex!important;align-items:center;justify-content:center;height:20px;line-height:1!important;padding:0 7px!important;padding-top:2px!important;box-sizing:border-box}
 .tags .rgtags .rgp{height:28px;padding:0 10px!important}
+.oln .olren{margin-left:auto;background:none;border:0;color:var(--mute);cursor:pointer;font-size:13px;padding:0 2px;opacity:0;flex:none}
+.oln:hover .olren,.oln:focus-within .olren{opacity:1}.oln .olren:hover{color:var(--gold)}
+.oln .oas{margin-left:4px}.oln .olren+.oas,.oln .oas+.olren{margin-left:4px}
+.olrf{width:100%}.olrf input{font-size:13px;padding:5px 7px}
+@media(hover:none){.oln .olren{opacity:.7}}
+details.pend{background:#1d1d1c}
+.pendsum{list-style:none;cursor:pointer;display:grid;grid-template-columns:5.5em minmax(0,1.5fr) minmax(0,1.2fr) auto minmax(0,1.2fr) auto 20px;gap:14px;align-items:center;padding:12px 16px}
+.pendsum::-webkit-details-marker{display:none}
+.pendsum:hover{background:#242422}
+details.pend[open]>.pendsum{background:#2a2925;border-bottom:1px solid rgb(246 180 14/.3)}
+.pdate{color:var(--mute);font-size:13px}
+.pmap b{display:block;font:700 15px Cinzel,Georgia,serif}.pmap small{display:flex;align-items:center;gap:6px;color:var(--mute);font-size:12px;margin-top:3px}
+.parm{font:600 14px "Cormorant Garamond",Georgia,serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.parm.r{text-align:right}
+.pscore{font-size:13px;color:var(--mute);white-space:nowrap}.pscore b{font:700 16px Cinzel,Georgia,serif;color:var(--ink)}.pscore b.w{color:var(--gold)}
+.pqa .btn{padding:6px 14px;min-height:0}
+.pchev{color:var(--gold);transition:transform .15s}details.pend[open] .pchev{transform:rotate(180deg)}
+@media(max-width:760px){.pendsum{grid-template-columns:minmax(0,1fr) auto 20px}.pdate,.parm,.pscore{display:none}}
+.och[draggable="true"]{cursor:grab}
+.omv{display:inline-flex;gap:2px}.omv button{background:none;border:1px solid var(--line);border-radius:4px;color:var(--mute);font-size:9px;width:20px;height:20px;cursor:pointer;padding:0}
+.omv button:hover:not(:disabled){color:var(--gold);border-color:var(--gold)}.omv button:disabled{opacity:.3;cursor:default}
+.ocol.picked{outline:2px solid var(--gold)}
+.orgb{flex:none;margin-left:4px;font:800 9px/1 Archivo,sans-serif;letter-spacing:.04em;border-radius:3px;padding:3px 4px;cursor:pointer;border:1px solid}
+.orgb.eu{color:#8cc4ff;border-color:rgb(140 196 255/.4);background:rgb(140 196 255/.08)}
+.orgb.as{color:#c9a8ff;border-color:rgb(201 168 255/.5);background:rgb(170 120 255/.12)}
+.orgb:hover{filter:brightness(1.3)}
+.orh .orn{flex:1;min-width:0}.orh .omv button{width:18px;height:18px}
+.ocol{position:relative}
+.ocol.oinsL::before,.ocol.oinsR::after{content:"";position:absolute;top:4px;bottom:4px;width:3px;border-radius:2px;background:var(--gold);box-shadow:0 0 6px rgb(230 190 90/.6);pointer-events:none;z-index:3}
+.ocol.oinsL::before{left:-7px}.ocol.oinsR::after{right:-7px}
+.ocol.oinsL,.ocol.oinsR{outline:none!important}
 </style>
 <section class="view" id="v-league">
   <div class="lhero">
@@ -1563,7 +1593,7 @@ function lists(){
 }
 
 /* nations */
-function natRows(list){const out=[],seen=new Set();list.forEach(r=>{if(seen.has(r.id))return;const sib=r.par?list.filter(z=>z.par===r.par):[r];if(r.par){out.push({h:r.par,n:sib.length,r0:sib.find(z=>picSrc(z))||sib[0]});sib.forEach(z=>{seen.add(z.id);out.push({r:z,sub:true})})}else{seen.add(r.id);out.push({r})}});return out}
+function natRows(list){const out=[],seen=new Set();{const ro=r=>Number.isFinite(r.ro)?r.ro:999,u=new Map();list.forEach((r,i)=>{const k=r.par||'#'+r.id;if(!u.has(k))u.set(k,{i,ro:999});const e=u.get(k);e.ro=Math.min(e.ro,ro(r))});list=list.slice().sort((a,b)=>{const A=u.get(a.par||'#'+a.id),B=u.get(b.par||'#'+b.id);return A.ro-B.ro||A.i-B.i})}list.forEach(r=>{if(seen.has(r.id))return;const sib=r.par?list.filter(z=>z.par===r.par):[r];if(r.par){out.push({h:r.par,n:sib.length,r0:sib.find(z=>picSrc(z))||sib[0]});sib.forEach(z=>{seen.add(z.id);out.push({r:z,sub:true})})}else{seen.add(r.id);out.push({r})}});return out}
 function natStats(n){const rs=state.regs.filter(r=>r.nat===n.n),rk=rs.filter(r=>C.R[r.id].placed).sort((a,b)=>C.R[b.id].sr-C.R[a.id].sr);return{rs,rk,corps:[...new Set(rs.map(r=>r.c).filter(c=>c&&c!=='Unassigned'))],avg:rk.length?Math.round(rk.reduce((q,r)=>q+C.R[r.id].sr,0)/rk.length):0}}
 function renderNations(){
   $('natstrip').innerHTML=NATIONS.map(n=>`<a href="#nation-${n.f}"><img src="${fsrc(n)}" alt="" width="64" height="64">${esc(n.n)}</a>`).join('');
@@ -1602,7 +1632,7 @@ function renderNation(){
   $('nhead').innerHTML=`<img class="big" src="${fsrc(n)}" alt="${esc(n.n)} flag" width="120" height="120"><div>${editBtn('nat',n.f)}<h2>${esc(n.n)}</h2><div class="full">${esc(n.full)}</div><div class="acts"><a class="rbx" href="https://www.roblox.com/communities/${n.g}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M5.2 2 2 18.8 18.8 22 22 5.2 5.2 2Zm8.3 12.6-4.1-.8.8-4.1 4.1.8-.8 4.1Z"/></svg><span>Join the Roblox group</span><i>→</i></a></div></div><div class="srbig"><b style="color:var(--gold)">${avg||'—'}${avg?'<small class="srunit">SR</small>':''}</b></div>`;
   const best=rk[0]?C.R[rk[0].id]:null;
   const groups={};rs.forEach(r=>(groups[r.c&&r.c!=='Unassigned'?r.c:'']??=[]).push(r));
-  const keys=Object.keys(groups).filter(k=>k).sort((a,b)=>corpsRank(a)-corpsRank(b)||groups[b].length-groups[a].length||a.localeCompare(b));if(groups[''])keys.push('');
+  const coOf=k=>Math.min(...groups[k].map(r=>Number.isFinite(r.co)?r.co:999));const keys=Object.keys(groups).filter(k=>k).sort((a,b)=>coOf(a)-coOf(b)||corpsRank(a)-corpsRank(b)||groups[b].length-groups[a].length||a.localeCompare(b));if(groups[''])keys.push('');
   $('ncareer').innerHTML=[['Regiments',new Set(rs.map(r=>r.par||r.id)).size],['Lines',rs.length],['Corps & divisions',keys.filter(k=>k).length],['Ranked lines',rk.length],['Best ladder spot',best?'#'+best.pos:'—'],['Battles fought',rec.ms.length],[monthName+' line record',`${rec.mw}–${rec.ml}${rec.md?'–'+rec.md:''}`]].map(([a,b])=>`<div><small>${a}</small><b>${b}</b></div>`).join('');
   const cid=k=>'corps-'+n.f+'-'+(keys.indexOf(k)+1);
   $('ncorps').innerHTML=keys.map(k=>{const list=groups[k].slice().sort((a,b)=>{const A=C.R[a.id],B=C.R[b.id];return(!!a.fus-!!b.fus)||(B.placed-A.placed)||(B.sr-A.sr)||(B.g-A.g)});const rkd=list.filter(r=>C.R[r.id].placed);const av=rkd.length?Math.round(rkd.reduce((q,r)=>q+C.R[r.id].sr,0)/rkd.length):0;
@@ -2278,7 +2308,7 @@ function applyAdmin(){
   document.body.classList.toggle('is-admin',ADMIN);
   $('navAdmin').hidden=!ADMIN;$('fAdmin').hidden=!(ADMIN||API);
   const n=state.pending.length;$('navAdmin').textContent=n?`Admin (${n})`:'Admin';
-  render();
+  try{render()}catch(err){console.error(err)}
 }
 const KINDS=[['','Line'],['fus','Fusilier line'],['corps','Corps line'],['cav','Cavalry'],['art','Artillery']];
 const kindOf=r=>r.sup||(r.fus?'fus':'');
@@ -2286,6 +2316,9 @@ const kindOf=r=>r.sup||(r.fus?'fus':'');
 const kindOverrides=()=>!ADMIN||!draft?[]:draft.sides.flatMap(sd=>sd.lines).map(l=>{if(l.setKind==null)return null;const r=findReg(String(l.name||'').trim());return r&&kindOf(r)!==l.setKind?[r,l.setKind]:null}).filter(Boolean);
 const admEdits={};let admMerge={};
 function battleCounts(){const c={};state.matches.concat(state.pending).forEach(m=>m.sides.forEach(s=>s.lines.forEach(l=>c[l.reg]=(c[l.reg]||0)+1)));return c}
+const PENDOPEN=new Set();
+document.addEventListener('click',e=>{if(e.target.closest('.pendsum [data-approve]'))e.preventDefault()},true);
+document.addEventListener('toggle',e=>{const d=e.target;if(d.classList&&d.classList.contains('pend')&&d.dataset.pid){d.open?PENDOPEN.add(d.dataset.pid):PENDOPEN.delete(d.dataset.pid)}},true);
 function renderAdmin(){
   if(!$('v-admin').classList.contains('on'))return;
   const gate=$('admGate'),body=$('admBody');
@@ -2295,7 +2328,7 @@ function renderAdmin(){
   gate.innerHTML=API?'<p class="demo">Signed in as admin. <button class="btn" type="button" id="admOut">Sign out</button></p>':'<p class="demo">You can manage the site because you own or edit this page.</p>';
   body.hidden=false;
   $('pendN').textContent=state.pending.length?`(${state.pending.length})`:'';
-  $('pendList').innerHTML=state.pending.length?state.pending.slice().sort((a,b)=>a.date<b.date?-1:1).map(m=>`<div class="pend">${mCard(m)}<div class="pendpv">${(()=>{try{const R={};for(const id in C.R)R[id]={...C.R[id]};return battlePreview(m,evalMatch(m,R),l=>byId[l.reg]?.n||'')}catch(e){return''}})()}</div><div class="pendact"><button class="btn pri" type="button" data-approve="${esc(m.id)}">Approve</button><button class="btn" type="button" data-editm="${esc(m.id)}">Edit</button><button class="btn" type="button" data-reject="${esc(m.id)}">Reject</button></div></div>`).join(''):'<p class="demo">Nothing waiting.</p>';
+  $('pendList').innerHTML=state.pending.length?state.pending.slice().sort((a,b)=>a.date<b.date?-1:1).map(m=>{try{const t=m.sides.map(tix);return`<details class="pend"${PENDOPEN.has(m.id)?' open':''} data-pid="${esc(m.id)}"><summary class="pendsum"><span class="pdate">${esc(fmtDate(m.date))}</span><span class="pmap"><b>${esc(bTitle(m))}</b><small>${rgPill(rgOf(m))}${m.srv?'Server '+esc(m.srv):''}${m.by?' · sent by '+esc(m.by):''}</small></span><span class="parm">${esc(m.sides[0].army||'Left army')}</span><span class="pscore"><b class="${m.win===0?'w':''}">${fmt(t[0])}</b> vs <b class="${m.win===1?'w':''}">${fmt(t[1])}</b></span><span class="parm r">${esc(m.sides[1].army||'Right army')}</span><span class="pqa"><button class="btn pri" type="button" data-approve="${esc(m.id)}">Approve</button></span><span class="pchev" aria-hidden="true">▾</span></summary>${mCard(m)}<div class="pendpv">${(()=>{try{const R={};for(const id in C.R)R[id]={...C.R[id]};return battlePreview(m,evalMatch(m,R),l=>byId[l.reg]?.n||'')}catch(e){return''}})()}</div><div class="pendact"><button class="btn pri" type="button" data-approve="${esc(m.id)}">Approve</button><button class="btn" type="button" data-editm="${esc(m.id)}">Edit</button><button class="btn" type="button" data-reject="${esc(m.id)}">Reject</button></div></details>`}catch(err){return`<div class="pend"><p class="demo" style="padding:12px">A pending battle (${esc(m.id||'?')}) could not be shown. <button class="btn" type="button" data-reject="${esc(m.id)}">Reject it</button></p></div>`}}).join(''):'<p class="demo">Nothing waiting.</p>';
   const q=norm($('aq').value),cnt=battleCounts();
   const list=ALL.filter(r=>!r.del&&(!q||[r.n,r.nat,r.par,r.c].some(x=>x&&norm(x).includes(q)))).sort((a,b)=>(a.nat||'').localeCompare(b.nat||'')||(a.par||a.n).localeCompare(b.par||b.n)||a.n.localeCompare(b.n));
   const shown=list.slice(0,60);
@@ -2315,22 +2348,32 @@ function applyLine(r,e){
   if(e.del)r.del=1;
 }
 /* ---- admin: drag-and-drop army structure (corps → regiments → lines) ---- */
-let ORG={nat:'',W:{},newCorps:[],sel:null};
+let ORG={nat:'',W:{},newCorps:[],sel:null,order:{},rorder:{}};
 const orgLines=()=>ALL.filter(r=>!r.del&&canonNat(r.nat)===ORG.nat);
-const orgGet=r=>ORG.W[r.id]||{par:r.par||'',c:r.c||''};
-const orgDirty=()=>Object.keys(ORG.W).filter(id=>{const r=byId[id]||ALL.find(z=>z.id===id);const w=ORG.W[id];return r&&(w.par!==(r.par||'')||w.c!==(r.c||''))});
+const orgGet=r=>ORG.W[r.id]||{par:r.par||'',c:r.c||'',n:r.n,co:r.co,ro:r.ro,rg:lineRg(r)};
+const orgDirty=()=>Object.keys(ORG.W).filter(id=>{const r=byId[id]||ALL.find(z=>z.id===id);const w=ORG.W[id];return r&&(w.par!==(r.par||'')||w.c!==(r.c||'')||(w.n&&w.n!==r.n)||(w.co!==undefined&&w.co!==r.co)||(w.rg&&w.rg!==lineRg(r))||(w.ro!==undefined&&w.ro!==r.ro))});
+const orgCorps=ls=>{const all=[...new Set(ls.map(r=>orgGet(r).c).filter(Boolean).concat(ORG.newCorps.filter(x=>x.nat===ORG.nat).map(x=>x.c)))];
+  const st=ORG.order[ORG.nat];if(st){const k=st.filter(c=>all.includes(c));return k.concat(all.filter(c=>!k.includes(c)).sort((a,b)=>a.localeCompare(b)))}
+  const co=c=>Math.min(...ls.filter(r=>orgGet(r).c===c).map(r=>Number.isFinite(r.co)?r.co:999));
+  return all.sort((a,b)=>co(a)-co(b)||corpsRank(a)-corpsRank(b)||a.localeCompare(b))};
+const orgApplyOrder=()=>{const st=ORG.order[ORG.nat];if(!st)return;orgLines().forEach(r=>{const g=orgGet(r),i=st.indexOf(g.c);ORG.W[r.id]={...g,co:g.c&&i>=0?i:undefined}})};
+const orgReorder=(c,to)=>{const ls=orgLines(),cur=orgCorps(ls).filter(x=>x!==c);let i=to==null?cur.length:cur.indexOf(to);if(i<0)i=cur.length;cur.splice(i,0,c);ORG.order[ORG.nat]=cur;orgApplyOrder();ORG.sel=null;renderOrg()};
+const orgRegOrder=(c,regs)=>{const ks=Object.keys(regs),st=(ORG.rorder[ORG.nat]||{})[c];if(st){const a=st.filter(p=>ks.includes(p));return a.concat(ks.filter(p=>!a.includes(p)).sort())}
+  const ro=p=>Math.min(...regs[p].map(r=>{const v=orgGet(r).ro;return Number.isFinite(v)?v:999}));return ks.sort((a,b)=>ro(a)-ro(b)||a.localeCompare(b))};
+const orgRegsOf=c=>{const regs={};orgLines().forEach(r=>{const g=orgGet(r);if(g.c===c&&g.par)(regs[g.par]??=[]).push(r)});return regs};
+const orgSetRegOrder=(c,list)=>{(ORG.rorder[ORG.nat]??={})[c]=list;orgLines().forEach(r=>{const g=orgGet(r);if(g.c===c&&g.par){const i=list.indexOf(g.par);ORG.W[r.id]={...g,ro:i>=0?i:undefined}}});ORG.sel=null;renderOrg()};
 function renderOrg(){
   const sel=$('orgNat');if(!sel)return;
   const nats=[...new Set(ALL.filter(r=>!r.del).map(r=>canonNat(r.nat)).filter(Boolean))].sort();
   if(!ORG.nat||!nats.includes(ORG.nat))ORG.nat=nats.includes('France')?'France':nats[0]||'';
   sel.innerHTML=nats.map(n=>`<option ${n===ORG.nat?'selected':''}>${esc(n)}</option>`).join('');
-  const ls=orgLines(),corps=[...new Set(ls.map(r=>orgGet(r).c).filter(Boolean).concat(ORG.newCorps.filter(x=>x.nat===ORG.nat).map(x=>x.c)))].sort((a,b)=>a.localeCompare(b));
+  const ls=orgLines(),corps=orgCorps(ls);
   const dirty=new Set(orgDirty());
-  const chip=r=>`<span class="oln${dirty.has(r.id)?' moved':''}${ORG.sel?.id===r.id?' picked':''}" draggable="true" data-odrag="line" data-id="${esc(r.id)}" title="${esc(r.n)}">${regPic(r,18)}<span>${esc(r.n)}</span>${lineRg(r)==='AS/OC'?'<em class="oas">AS</em>':''}</span>`;
+  const chip=r=>`<span class="oln${dirty.has(r.id)?' moved':''}${ORG.sel?.id===r.id?' picked':''}" draggable="true" data-odrag="line" data-id="${esc(r.id)}" title="${esc(orgGet(r).n||r.n)}">${regPic(r,18)}<span>${esc(orgGet(r).n||r.n)}</span><button type="button" class="olren" data-olren="${esc(r.id)}" title="Rename line" aria-label="Rename ${esc(r.n)}">✎</button>${(()=>{const g=orgGet(r).rg||lineRg(r);return`<button type="button" class="orgb ${g==='AS/OC'?'as':'eu'}" data-orgb="${esc(r.id)}" title="Region: ${g} (click to switch)" aria-label="Region ${g}, click to switch">${g==='AS/OC'?'AS/OC':'EU/NA'}</button>`})()}</span>`;
   const col=c=>{const mine=ls.filter(r=>orgGet(r).c===c),regs={},solo=[];mine.forEach(r=>{const p=orgGet(r).par;if(p)(regs[p]??=[]).push(r);else solo.push(r)});
     const ic=c&&CORPS_ICONS[c]?`<img src="${CORPS_ICONS[c]}" alt="" width="22" height="22">`:'';
-    return`<div class="ocol" data-odrop="corps" data-c="${esc(c)}"><div class="och">${ic}<b>${c?esc(c):'No corps'}</b><i>${mine.length}</i>${c?`<button type="button" class="oren" data-oren="${esc(c)}" title="Rename corps" aria-label="Rename ${esc(c)}">✎</button>`:''}</div>
-      ${Object.keys(regs).sort().map(p=>`<div class="oreg${ORG.sel?.par===p&&ORG.sel.kind==='reg'?' picked':''}" draggable="true" data-odrag="reg" data-par="${esc(p)}" data-odrop="reg" data-c="${esc(c)}"><div class="orh"><span class="grip">⠿</span>${esc(p)}<i>${regs[p].length}</i></div><div class="olns">${regs[p].map(chip).join('')}</div></div>`).join('')}
+    const ci=corps.indexOf(c);return`<div class="ocol${ORG.sel?.kind==='corps'&&ORG.sel.c===c?' picked':''}" data-odrop="corps" data-c="${esc(c)}"><div class="och"${c?` draggable="true" data-odrag="corps" data-c="${esc(c)}"`:''}>${c?'<span class="grip" title="Drag to reorder">⠿</span>':''}${ic}<b>${c?esc(c):'No corps'}</b><i>${mine.length}</i>${c?`<span class="omv"><button type="button" data-omv="-1" data-c="${esc(c)}" ${ci<=0?'disabled':''} aria-label="Move ${esc(c)} left">◀</button><button type="button" data-omv="1" data-c="${esc(c)}" ${ci>=corps.length-1?'disabled':''} aria-label="Move ${esc(c)} right">▶</button></span><button type="button" class="oren" data-oren="${esc(c)}" title="Rename corps" aria-label="Rename ${esc(c)}">✎</button>`:''}</div>
+      ${(()=>{const RO=orgRegOrder(c,regs);return RO.map((p,ri)=>`<div class="oreg${ORG.sel?.par===p&&ORG.sel.kind==='reg'?' picked':''}" draggable="true" data-odrag="reg" data-par="${esc(p)}" data-odrop="reg" data-c="${esc(c)}"><div class="orh"><span class="grip">⠿</span><span class="orn">${esc(p)}</span><i>${regs[p].length}</i><span class="omv"><button type="button" data-ormv="-1" data-c="${esc(c)}" data-par="${esc(p)}" ${ri<=0?'disabled':''} aria-label="Move ${esc(p)} up">▲</button><button type="button" data-ormv="1" data-c="${esc(c)}" data-par="${esc(p)}" ${ri>=RO.length-1?'disabled':''} aria-label="Move ${esc(p)} down">▼</button></span></div><div class="olns">${regs[p].map(chip).join('')}</div></div>`).join('')})()}
       ${solo.length?`<div class="osolo"><div class="orh sub">No regiment</div><div class="olns">${solo.map(chip).join('')}</div></div>`:''}
       <div class="onew" data-odrop="newreg" data-c="${esc(c)}">+ Drop a line here for a new regiment</div></div>`};
   $('org').innerHTML=['',...corps].map(col).join('')+`<div class="ocol oadd"><div class="och"><b>New corps</b></div><form class="onc" id="orgNewC"><input name="c" placeholder="Corps name" aria-label="New corps name" autocomplete="off"><button class="btn" type="submit">Add</button></form><p class="demo">An empty corps stays until you save; drag regiments or lines into it.</p></div>`;
@@ -2338,7 +2381,7 @@ function renderOrg(){
 }
 function orgMove(src,dst){
   if(!src||!dst)return;const ls=orgLines();
-  const setL=(r,par,c)=>{ORG.W[r.id]={par,c}};
+  const setL=(r,par,c)=>{const st=ORG.order[ORG.nat],i=st?st.indexOf(c):-1;ORG.W[r.id]={...orgGet(r),par,c,...(st?{co:c&&i>=0?i:undefined}:{})}};
   if(src.kind==='line'){const r=ls.find(z=>z.id===src.id);if(!r)return;
     if(dst.kind==='reg')setL(r,dst.par,dst.c);
     else if(dst.kind==='corps')setL(r,orgGet(r).par&&ls.some(z=>z!==r&&orgGet(z).par===orgGet(r).par&&orgGet(z).c===dst.c)?orgGet(r).par:'',dst.c);
@@ -2349,14 +2392,22 @@ function orgMove(src,dst){
 const orgDst=el=>{const d=el.closest('[data-odrop]');if(!d)return null;return{kind:d.dataset.odrop,par:d.dataset.par,c:d.dataset.c||'',el:d}};
 const orgAskName=(dst,src)=>{const z=dst.el;z.innerHTML=`<form class="onc"><input placeholder="New regiment name" aria-label="New regiment name" autocomplete="off"><button class="btn" type="submit">OK</button></form>`;const f=z.querySelector('form'),i=f.querySelector('input');i.focus();
   f.onsubmit=e=>{e.preventDefault();orgMove(src,{...dst,name:i.value})};i.onkeydown=e=>{if(e.key==='Escape')renderOrg()}};
-document.addEventListener('dragstart',e=>{const t=e.target.closest?.('[data-odrag]');if(!t)return;e.stopPropagation();const src=t.dataset.odrag==='line'?{kind:'line',id:t.dataset.id}:{kind:'reg',par:t.dataset.par};e.dataTransfer.setData('text/plain',JSON.stringify(src));e.dataTransfer.effectAllowed='move';t.classList.add('dragging')});
-document.addEventListener('dragend',e=>{e.target.classList?.remove('dragging');document.querySelectorAll('.odrop-on').forEach(x=>x.classList.remove('odrop-on'))});
-document.addEventListener('dragover',e=>{const d=e.target.closest?.('#org [data-odrop]');if(!d)return;e.preventDefault();document.querySelectorAll('.odrop-on').forEach(x=>x!==d&&x.classList.remove('odrop-on'));d.classList.add('odrop-on')});
+document.addEventListener('dragstart',e=>{const t=e.target.closest?.('[data-odrag]');if(!t)return;e.stopPropagation();const src=t.dataset.odrag==='line'?{kind:'line',id:t.dataset.id}:t.dataset.odrag==='corps'?{kind:'corps',c:t.dataset.c}:{kind:'reg',par:t.dataset.par};e.dataTransfer.setData('text/plain',JSON.stringify(src));e.dataTransfer.effectAllowed='move';ORG.drag=src;t.classList.add('dragging')});
+const orgClrIns=()=>document.querySelectorAll('.oinsL,.oinsR').forEach(x=>x.classList.remove('oinsL','oinsR'));
+document.addEventListener('dragend',e=>{ORG.drag=null;orgClrIns();e.target.classList?.remove('dragging');document.querySelectorAll('.odrop-on').forEach(x=>x.classList.remove('odrop-on'))});
+document.addEventListener('dragover',e=>{if(ORG.drag?.kind==='corps'){const col=e.target.closest?.('#org .ocol');if(!col)return;e.preventDefault();const r=col.getBoundingClientRect(),R=e.clientX>r.left+r.width/2;if(col.dataset.c===ORG.drag.c){orgClrIns();return}const cl=R?'oinsR':'oinsL';if(!col.classList.contains(cl)){orgClrIns();col.classList.add(cl)}return}const d=e.target.closest?.('#org [data-odrop]');if(!d)return;e.preventDefault();document.querySelectorAll('.odrop-on').forEach(x=>x!==d&&x.classList.remove('odrop-on'));d.classList.add('odrop-on')});
 document.addEventListener('drop',e=>{const d=e.target.closest?.('#org [data-odrop]');if(!d)return;e.preventDefault();let src;try{src=JSON.parse(e.dataTransfer.getData('text/plain'))}catch(_){return}
+  if(src.kind==='reg'){const dr=d.closest('.oreg');const sc=orgLines().find(z=>orgGet(z).par===src.par);const scc=sc?orgGet(sc).c:null;if(dr&&scc!==null&&dr.dataset.c===scc){if(dr.dataset.par!==src.par){const regs=orgRegsOf(scc),cur=orgRegOrder(scc,regs).filter(x=>x!==src.par);cur.splice(cur.indexOf(dr.dataset.par),0,src.par);orgSetRegOrder(scc,cur)}return}}
+  if(src.kind==='corps'){const col=d.closest('.ocol');const R=col?.classList.contains('oinsR');orgClrIns();ORG.drag=null;const to=col?.dataset.c;if(to===undefined||to===src.c)return;const cs=orgCorps(orgLines()).filter(x=>x!==src.c);let i=to?cs.indexOf(to):0;if(i<0)i=0;if(R&&to)i++;cs.splice(i,0,src.c);ORG.order[ORG.nat]=cs;orgApplyOrder();ORG.sel=null;renderOrg();return}
   const dst=orgDst(d);if(dst.kind==='newreg'){if(src.kind!=='line')return;orgAskName(dst,src);return}orgMove(src,dst)});
 document.addEventListener('click',e=>{if(!e.target.closest('#org'))return;
+  const rb=e.target.closest('[data-orgb]');if(rb){e.preventDefault();const r=byId[rb.dataset.orgb]||ALL.find(z=>z.id===rb.dataset.orgb),g=orgGet(r);ORG.W[r.id]={...g,rg:(g.rg||lineRg(r))==='AS/OC'?'EU/NA':'AS/OC'};renderOrg();return}
+  const rm=e.target.closest('[data-ormv]');if(rm){e.preventDefault();e.stopPropagation();const c=rm.dataset.c,regs=orgRegsOf(c),cur=orgRegOrder(c,regs),i=cur.indexOf(rm.dataset.par),j=i+Number(rm.dataset.ormv);if(i<0||j<0||j>=cur.length)return;cur.splice(i,1);cur.splice(j,0,rm.dataset.par);orgSetRegOrder(c,cur);return}
+  const mv=e.target.closest('[data-omv]');if(mv){const cs=orgCorps(orgLines()),i=cs.indexOf(mv.dataset.c),j=i+Number(mv.dataset.omv);if(j<0||j>=cs.length)return;cs.splice(i,1);cs.splice(j,0,mv.dataset.c);ORG.order[ORG.nat]=cs;orgApplyOrder();renderOrg();return}
+  const lr=e.target.closest('[data-olren]');if(lr){e.preventDefault();e.stopPropagation();const r=byId[lr.dataset.olren]||ALL.find(z=>z.id===lr.dataset.olren),chipEl=lr.closest('.oln'),cur=orgGet(r).n||r.n;chipEl.setAttribute('draggable','false');chipEl.innerHTML=`<form class="onc olrf"><input value="${esc(cur)}" aria-label="Line name"><button class="btn" type="submit">OK</button></form>`;const f=chipEl.querySelector('form'),i=f.querySelector('input');i.focus();i.select();
+    f.onsubmit=ev=>{ev.preventDefault();const nm=i.value.trim();if(nm&&nm!==cur)ORG.W[r.id]={...orgGet(r),n:nm};renderOrg()};i.onkeydown=ev=>{if(ev.key==='Escape')renderOrg()};return}
   const ren=e.target.closest('[data-oren]');if(ren){const old=ren.dataset.oren,h=ren.closest('.och');h.innerHTML=`<form class="onc"><input value="${esc(old)}" aria-label="Corps name"><button class="btn" type="submit">OK</button></form>`;const f=h.querySelector('form');f.querySelector('input').select();
-    f.onsubmit=ev=>{ev.preventDefault();const nm=f.querySelector('input').value.trim();if(!nm||nm===old){renderOrg();return}orgLines().filter(r=>orgGet(r).c===old).forEach(r=>ORG.W[r.id]={par:orgGet(r).par,c:nm});ORG.newCorps.forEach(x=>{if(x.c===old)x.c=nm});renderOrg()};return}
+    f.onsubmit=ev=>{ev.preventDefault();const nm=f.querySelector('input').value.trim();if(!nm||nm===old){renderOrg();return}orgLines().filter(r=>orgGet(r).c===old).forEach(r=>ORG.W[r.id]={...orgGet(r),c:nm});ORG.newCorps.forEach(x=>{if(x.c===old)x.c=nm});const st=ORG.order[ORG.nat];if(st){const i=st.indexOf(old);if(i>=0)st[i]=nm}renderOrg()};return}
   if(e.target.closest('form'))return;
   const ch=e.target.closest('[data-odrag="line"]'),rg=!ch&&e.target.closest('.orh')?.closest('[data-odrag="reg"]');
   if(ORG.sel&&!ch&&!rg){const dst=orgDst(e.target);if(dst){if(dst.kind==='newreg'){if(ORG.sel.kind==='line')orgAskName(dst,ORG.sel);return}orgMove(ORG.sel,dst)}return}
@@ -2366,16 +2417,16 @@ document.addEventListener('click',e=>{if(!e.target.closest('#org'))return;
 document.addEventListener('submit',e=>{if(e.target.id!=='orgNewC')return;e.preventDefault();const c=e.target.elements.c.value.trim();if(!c)return;if(!ORG.newCorps.some(x=>x.nat===ORG.nat&&x.c===c))ORG.newCorps.push({nat:ORG.nat,c});renderOrg()});
 document.addEventListener('change',e=>{if(e.target.id==='orgNat'){ORG.nat=e.target.value;ORG.sel=null;renderOrg()}});
 document.addEventListener('click',async e=>{
-  if(e.target.id==='orgUndo'){ORG.W={};ORG.newCorps=[];ORG.sel=null;$('orgMsg').textContent='';renderOrg();return}
+  if(e.target.id==='orgUndo'){ORG.W={};ORG.newCorps=[];ORG.order={};ORG.rorder={};ORG.sel=null;$('orgMsg').textContent='';renderOrg();return}
   if(e.target.id!=='orgSave')return;
   const ids=orgDirty();if(!ids.length)return;
-  const items=ids.slice(0,14).map(id=>{const r=byId[id]||ALL.find(z=>z.id===id),w=ORG.W[id];return`<b>${esc(r.n)}</b>: ${esc(r.c||'No corps')} / ${esc(r.par||'No regiment')} → ${esc(w.c||'No corps')} / ${esc(w.par||'No regiment')}`});
+  const items=ids.slice(0,14).map(id=>{const r=byId[id]||ALL.find(z=>z.id===id),w=ORG.W[id];const mv=w.par!==(r.par||'')||w.c!==(r.c||''),nm=w.n&&w.n!==r.n,rgc=w.rg&&w.rg!==lineRg(r),oo=!mv&&!nm&&!rgc&&(w.co!==r.co||w.ro!==r.ro);if(oo)return`<b>${esc(r.n)}</b>: order updated`;if(rgc&&!mv&&!nm)return`<b>${esc(r.n)}</b>: region ${lineRg(r)} → <b>${w.rg}</b>`;return`<b>${esc(r.n)}</b>: ${nm?'renamed to <b>'+esc(w.n)+'</b>':''}${nm&&mv?'; ':''}${mv?`${esc(r.c||'No corps')} / ${esc(r.par||'No regiment')} → ${esc(w.c||'No corps')} / ${esc(w.par||'No regiment')}`:''}`});
   if(ids.length>14)items.push(`…and ${ids.length-14} more`);
-  if(!await askConfirm(`Move ${ids.length} line${ids.length>1?'s':''}?`,items))return;
-  const ch=ids.map(id=>{const r=byId[id]||ALL.find(z=>z.id===id),w=ORG.W[id];if(w.par)r.par=w.par;else delete r.par;if(w.c)r.c=w.c;else delete r.c;return r});
+  if(!await askConfirm(`Save changes to ${ids.length} line${ids.length>1?'s':''}?`,items))return;
+  const ch=ids.map(id=>{const r=byId[id]||ALL.find(z=>z.id===id),w=ORG.W[id];if(w.par)r.par=w.par;else delete r.par;if(w.c)r.c=w.c;else delete r.c;if(w.n&&w.n.trim())r.n=w.n.trim();if(w.co!==undefined)r.co=w.co;else if('co' in w)delete r.co;if(w.rg==='AS/OC')r.rg='AS/OC';else if(w.rg==='EU/NA')delete r.rg;if(w.ro!==undefined)r.ro=w.ro;return r});
   $('orgMsg').textContent='Saving…';
   try{await pushLines(ch)}catch(err){$('orgMsg').textContent='Could not save: '+(err?.message||err);return}
-  ORG.W={};ORG.newCorps=[];relist();await save('Structure saved');$('orgMsg').textContent='Saved.';});
+  ORG.W={};ORG.newCorps=[];ORG.order={};ORG.rorder={};relist();await save('Structure saved');$('orgMsg').textContent='Saved.';});
 async function pushLines(list){if(API&&list.length)await apiPost({action:'lines',lines:list})}
 async function admSaveAll(){
   const msg=$('admMsg');
