@@ -2391,17 +2391,18 @@ function renderMatches(){
     return`<details class="mon" data-mon="${k}" ${q||anyF||openMon.has(k)?'open':''}><summary><span>${MONTHS[mo-1]} ${y}</span><small>${list.length} battle${list.length>1?'s':''}</small></summary>${wk.map(w=>{const a=w*7+1,b=w===4?last:w*7+7;return`<div class="wk"><h3>${MONTHS[mo-1]} ${a}–${b}<small>${wins[w].length} battle${wins[w].length>1?'s':''}</small></h3>${wins[w].map(mRow).join('')}</div>`}).join('')}</details>`}).join('')||`<p class="demo">${q?'No battles found.':'No battles yet. Upload one to start.'}</p>`;
   $('clearDemo').hidden=!state.matches.some(m=>m.demo);
 }
-$('mlist').addEventListener('toggle',e=>{const d=e.target;if(d.classList?.contains('mon')){d.open?openMon.add(d.dataset.mon):openMon.delete(d.dataset.mon)}else if(d.classList?.contains('mrow')){const id=d.dataset.mid;if(d.open){openM.add(id);try{history.replaceState(null,'','#battle-'+encodeURIComponent(id))}catch(e){}const b=d.querySelector('.mbody');if(!b.innerHTML){const m=state.matches.find(x=>x.id===id);if(m)b.innerHTML=mCard(m)}}else{openM.delete(id);if(location.hash==='#battle-'+encodeURIComponent(id)){try{history.replaceState(null,'','#battles')}catch(e){}}}}},true);
+$('mlist').addEventListener('toggle',e=>{const d=e.target;if(d.classList?.contains('mon')){d.open?openMon.add(d.dataset.mon):openMon.delete(d.dataset.mon)}else if(d.classList?.contains('mrow')){const id=d.dataset.mid;if(d.open){openM.add(id);setUrl('battle-'+encodeURIComponent(id));const b=d.querySelector('.mbody');if(!b.innerHTML){const m=state.matches.find(x=>x.id===id);if(m)b.innerHTML=mCard(m)}}else{openM.delete(id);if(curHash()==='battle-'+encodeURIComponent(id))setUrl('battles')}}},true);
 /* shareable battle links: inside the Claude preview the page sits in a frame, so links point at the public site */
 const SITE_URL=typeof window.NWL_SITE==='string'&&/^https:\/\//.test(window.NWL_SITE)?window.NWL_SITE.replace(/\/?$/,'/'):'https://yimitra.github.io/NWL-RANKINGS/';
 const SITE_CF=/\.(workers|pages)\.dev\/$/.test(SITE_URL)||window.NWL_SITE_PREVIEWS===true;
 const siteBase=()=>{let base=location.origin+location.pathname;try{if(window.top!==window||!/^https?:/.test(location.protocol))base=SITE_URL}catch(e){base=SITE_URL}return base};
 /* on Cloudflare, links use short addresses that show a rich preview in Discord */
 const prevBase=()=>CF?location.origin+'/':(SITE_CF&&siteBase()===SITE_URL?SITE_URL:'');
-const battleLink=id=>prevBase()?prevBase()+'b/'+encodeURIComponent(id):siteBase()+'#battle-'+encodeURIComponent(id);
-const lineLink=id=>prevBase()?prevBase()+'l/'+encodeURIComponent(id):siteBase()+'#'+encodeURIComponent(id);
-const nationLink=f=>prevBase()?prevBase()+'n/'+encodeURIComponent(f):siteBase()+'#nation-'+encodeURIComponent(f);
-document.addEventListener('click',e=>{const b=e.target.closest('[data-share]');if(!b)return;const k=b.dataset.sharek,url=k==='l'?lineLink(b.dataset.share):k==='n'?nationLink(b.dataset.share):battleLink(b.dataset.share),lab=b.querySelector('span');
+const battleLink=id=>prevBase()?prevBase()+'?b='+encodeURIComponent(id):siteBase()+'#battle-'+encodeURIComponent(id);
+const lineLink=id=>prevBase()?prevBase()+'?l='+encodeURIComponent(id):siteBase()+'#'+encodeURIComponent(id);
+const regimentLink=g=>prevBase()?prevBase()+'?g='+encodeURIComponent(g):siteBase()+'#g-'+encodeURIComponent(g);
+const nationLink=f=>prevBase()?prevBase()+'?n='+encodeURIComponent(f):siteBase()+'#nation-'+encodeURIComponent(f);
+document.addEventListener('click',e=>{const b=e.target.closest('[data-share]');if(!b)return;const k=b.dataset.sharek,url=k==='l'?lineLink(b.dataset.share):k==='n'?nationLink(b.dataset.share):k==='g'?regimentLink(b.dataset.share):battleLink(b.dataset.share),lab=b.querySelector('span');
   const done=t=>{lab.textContent=t;setTimeout(()=>lab.textContent='Copy link',2200)};
   const fallback=()=>{let x=b.parentNode.querySelector('.blink');if(!x){x=document.createElement('input');x.className='blink';x.readOnly=true;b.after(x)}x.value=url;x.focus();x.select();try{document.execCommand('copy')?done('Link copied'):done('Copy the link')}catch(_){done('Copy the link')}};
   if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(url).then(()=>done('Link copied'),fallback);else fallback()});
@@ -2431,7 +2432,7 @@ function renderGrp(){
   const corps=[...new Set(ls.map(z=>z.c).filter(Boolean))],nat=r0.nat;
   const rsr=regSR(ls),rkd=rsr?rankOf(rsr):null,lad=regLadder(),rpos=lad.findIndex(o=>o.k===openG)+1;
   $('gprof').style.setProperty('--c',rkd?rkd[2]:'#77776f');
-  $('gprof').innerHTML=`<div class="shield">${picSrc(r0)?`<img class="rpic" src="${picSrc(r0)}" alt="${esc(openG)} colours" width="128" height="128">`:hollow}</div><div>${editBtn('grp',openG)}<div class="tags">${natOf(nat)?`<span><a href="#nation-${natOf(nat).f}">${flag(nat)}${esc(nat)}</a></span>`:''}${corps.map(c=>corpsTag(nat,c)).join('')}</div><h2>${esc(openG)}</h2></div><div class="srbig"><small class="small" style="display:inline-flex;align-items:center;gap:6px">${rkd?`<span style="width:24px;display:inline-block">${shield(rkd[2])}</span>Regiment #${rpos} of ${lad.length} · ${rkd[1]}`:'No ranked lines yet'}</small><b>${rsr??'—'}${rsr!=null?'<small class="srunit">SR</small>':''}</b></div>`;
+  $('gprof').innerHTML=`<div class="shield">${picSrc(r0)?`<img class="rpic" src="${picSrc(r0)}" alt="${esc(openG)} colours" width="128" height="128">`:hollow}</div><div><div class="pacts"><button class="btn shareb" type="button" data-share="${esc(gSlug(openG))}" data-sharek="g"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg><span>Copy link</span></button>${editBtn('grp',openG)}</div><div class="tags">${natOf(nat)?`<span><a href="#nation-${natOf(nat).f}">${flag(nat)}${esc(nat)}</a></span>`:''}${corps.map(c=>corpsTag(nat,c)).join('')}</div><h2>${esc(openG)}</h2></div><div class="srbig"><small class="small" style="display:inline-flex;align-items:center;gap:6px">${rkd?`<span style="width:24px;display:inline-block">${shield(rkd[2])}</span>Regiment #${rpos} of ${lad.length} · ${rkd[1]}`:'No ranked lines yet'}</small><b>${rsr??'—'}${rsr!=null?'<small class="srunit">SR</small>':''}</b></div>`;
   const tw=ls.reduce((q,z)=>q+C.R[z.id].w,0),tl=ls.reduce((q,z)=>q+C.R[z.id].l,0),td=ls.reduce((q,z)=>q+C.R[z.id].d,0);
   $('gcareer').innerHTML=[['Lines',ls.length],['Ranked lines',rk.length],['Regiment rank',rpos?'#'+rpos:'—'],['Best line',best?'#'+best.pos+' · '+best.sr:'—'],['Battles',rec.ms.length],['All-time line record',`${tw}–${tl}${td?'–'+td:''}`],[monthName+' line record',`${rec.mw}–${rec.ml}${rec.md?'–'+rec.md:''}`]].map(([a,b])=>`<div><small>${a}</small><b>${b}</b></div>`).join('');
   const order=ls.slice().sort((a,b)=>(!!a.fus-!!b.fus)||(C.R[b.id].placed-C.R[a.id].placed)||(C.R[b.id].sr-C.R[a.id].sr));
@@ -3207,7 +3208,11 @@ function buildSnap(){const lines={},nations={};
     lines[r.id]={n:r.n,nat:r.nat||'',c:r.c||'',par:r.par||'',rg:g,sr:x.sr,placed:!!x.placed,pos:x.pos||0,tier:rk[1],color:rk[2],top:!!isTop({...x,rg:g}),topN:TOPN[g]??TOP,g:x.g,w:x.w,l:x.l,d:x.d,mvp:x.mvp||0,fus:!!r.fus,place:PLACE,img:/^img\//.test(ps)?ps:'',flag:nat?fsrc(nat):''}});
   NATIONS.forEach(n=>{const st=natStats(n);if(!st.rs.length)return;const rec=natRecord(st.rs,true);
     nations[n.f]={n:n.n,full:n.full||'',flag:fsrc(n),avg:st.avg,ranked:st.rk.length,lines:st.rs.length,best:st.rk[0]?{n:st.rk[0].n,sr:C.R[st.rk[0].id].sr}:null,battles:rec.ms.length}});
-  return{at:new Date().toISOString(),lines,nations}}
+  const regs={},lad=regLadder();
+  [...new Set(state.regs.map(r=>r.par).filter(Boolean))].forEach(p=>{const ls=gLines(p);if(!ls.length)return;const r0=ls.find(z=>/^img\//.test(picSrc(z)))||ls[0],nat=natOf(r0.nat),rk=ls.filter(z=>C.R[z.id]?.placed).sort((a,b)=>C.R[b.id].sr-C.R[a.id].sr),sr=regSR(ls),pos=lad.findIndex(o=>o.k===p)+1;
+    let w=0,l=0;ls.forEach(z=>{const x=C.R[z.id];if(x){w+=x.w;l+=x.l}});
+    regs[gSlug(p)]={n:p,nat:r0.nat||'',c:[...new Set(ls.map(z=>z.c).filter(Boolean))].join(', '),lines:ls.length,ranked:rk.length,sr:sr||0,tier:sr?rankOf(sr)[1]:'',color:sr?rankOf(sr)[2]:'',pos,best:rk[0]?{n:rk[0].n,sr:C.R[rk[0].id].sr}:null,w,l,img:/^img\//.test(picSrc(r0))?picSrc(r0):'',flag:nat?fsrc(nat):''}});
+  return{at:new Date().toISOString(),lines,nations,regs}}
 let snapT=0;const pushSnap=()=>{if(!CF||!ADMIN)return;clearTimeout(snapT);snapT=setTimeout(()=>{try{apiPost({action:'snap',snap:buildSnap()}).catch(()=>{})}catch(e){}},1500)};
 async function save(msg){
   render();
@@ -3298,8 +3303,16 @@ setVids();matchMedia('(prefers-reduced-motion: reduce), (max-width: 760px), (hov
 {const v=$('heroVid');if(v&&'IntersectionObserver' in window){new IntersectionObserver(es=>{for(const e of es){if(e.isIntersecting&&$('v-home').classList.contains('on'))v.play().catch(()=>{});else v.pause()}}).observe(v)}addEventListener('hashchange',()=>{if(!$('v-home').classList.contains('on'))v?.pause();else v?.play().catch(()=>{})})}
 /* views */
 const VIEWS=['leaderboard','matches','lineup','nations','league','upload','admin','how'];
+/* Cloudflare: battles, profiles, regiments and nations get clean addresses (?b= ?l= ?g= ?n=) that show a Discord preview */
+const QKEYS=[['b','battle-'],['n','nation-'],['g','g-'],['l','']];
+function curHash(){if(location.hash.length>1)return location.hash.slice(1);if(!CF)return'';const q=new URLSearchParams(location.search);for(const[k,pre]of QKEYS){const v=q.get(k);if(v)return pre+(k==='b'?encodeURIComponent(v):v)}return''}
+function prettyOf(h){if(!h)return'/';if(h.startsWith('battle-'))return'/?b='+h.slice(7);if(h.startsWith('nation-'))return'/?n='+h.slice(7);if(h.startsWith('g-'))return'/?g='+h.slice(2);if(byId[h]&&!byId[h].sup&&!byId[h].del)return'/?l='+encodeURIComponent(h);return'/#'+h}
+function setUrl(h){try{history.replaceState(null,'',CF?prettyOf(h):'#'+h)}catch(e){}}
+let urlReady=false;/* wait until the battles have loaded, so a link to a new line isn't lost */
+function syncUrl(h){if(!CF||!urlReady)return;const want=prettyOf(h);if(location.pathname+location.search+location.hash!==want){try{history.replaceState(null,'',want)}catch(e){}}}
+if(CF)addEventListener('popstate',()=>{if(!location.hash)route()});
 function route(){
-  const h0=location.hash.slice(1),h=h0==='battles'?'matches':h0==='league-schedule'?'league':h0;if(h0==='league-schedule')setTimeout(()=>$('lsched')?.scrollIntoView({block:'start'}),50);
+  const h0=curHash(),h=h0==='battles'?'matches':h0==='league-schedule'?'league':h0;if(h0==='league-schedule')setTimeout(()=>$('lsched')?.scrollIntoView({block:'start'}),50);
   if(h0==='matches'){try{history.replaceState(null,'','#battles')}catch(e){}}
   const bm=h.startsWith('battle-')?decodeURIComponent(h.slice(7)):null;
   const nf=h.startsWith('nation-')?h.slice(7):null;
@@ -3315,6 +3328,7 @@ function route(){
   if(v==='reg')renderReg();if(v==='lineup')renderLineup();if(v==='admin')renderAdmin();if(v==='grp')renderGrp();if(v==='league')renderLeague();else $('leagueVid')?.pause();if(v==='matches')renderMatches();if(v==='nation')renderNation();
   document.body.classList.toggle('is-home',v==='home');if(h)scrollTo(0,0);
   if(bm)openMatch(bm);
+  syncUrl(v==='home'?'':h0==='matches'?'battles':h0);
 }
 addEventListener('hashchange',route);
 
@@ -3333,8 +3347,8 @@ async function loadRemote(asAdmin){
     relist();
     const clean=b=>({...b,sides:b.sides.map(({lineNames,...sd})=>sd)});
     state.matches=bs.filter(b=>b.status!=='pending').map(clean);state.pending=bs.filter(b=>b.status==='pending').map(clean);
-    note('');if(asAdmin){applyAdmin();pushSnap()}else render();route();
-  }catch(e){note(CF?'Could not load battles. Try reloading the page.':'Could not load battles from the Google Sheet.')}
+    urlReady=true;note('');if(asAdmin){applyAdmin();pushSnap()}else render();route();
+  }catch(e){urlReady=true;note(CF?'Could not load battles. Try reloading the page.':'Could not load battles from the Google Sheet.')}
 }
 const boot=d=>{if(API)loadRemote(false);checkAdmin();
   lists();if(d){if(d.draft)draft=d.draft;$('q').value=d.q||'';if(d.nat)$('natF').value=d.nat;}route();render();renderDraft()};

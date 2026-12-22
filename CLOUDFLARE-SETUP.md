@@ -94,15 +94,16 @@ After that, new battles go only to Cloudflare. Leave the Google Sheet alone for 
 
 ## Link previews
 
-Use **Copy link** on a battle, a line's profile or a nation page. Links look like:
+On the Cloudflare site, whenever a **battle, line profile, regiment or nation** is open, the address bar shows a clean link:
 
-- `…workers.dev/b/<battle>`
-- `…workers.dev/l/<line>`
-- `…workers.dev/n/<nation>`
+- `…workers.dev/?b=<battle>`
+- `…workers.dev/?l=<line>`
+- `…workers.dev/?g=<regiment>`
+- `…workers.dev/?n=<nation>`
 
-Pasted into Discord, they show the score, SR or nation summary with a picture. Clicking them opens that exact page on the site.
+Copy it straight from the address bar (or use **Copy link** on the page: it gives the same link). Pasted into Discord, it shows the score, SR or summary with a picture; clicking it opens that exact page. Older short links (`/b/…`, `/l/…`) keep working too.
 
-Line and nation previews use a summary of everyone's SR that the site saves whenever an **admin** opens the site or saves a change. Discord also remembers a preview for a while, so a just-changed SR can take a little time to show.
+Line, regiment and nation previews use a summary of everyone's SR that the site saves whenever an **admin** opens the site or saves a change. Discord also remembers a preview for a while, so a just-changed SR can take a little time to show.
 
 ## Keeping it healthy
 
