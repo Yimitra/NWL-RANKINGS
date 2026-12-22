@@ -135,8 +135,10 @@ export async function pollDiscord(env) {
     }
   }
   if (newest && newest !== last) await setMeta(db, 'discord_last:' + ch, newest);
-  await setMeta(db, 'discord_checked', new Date().toISOString());
-  await db.prepare(`DELETE FROM dinbox WHERE id NOT IN (SELECT id FROM dinbox ORDER BY at DESC LIMIT ${KEEP})`).run();
+  /* only write to the database when something changed, or every 15 minutes so Admin can still see the bot is alive */
+  const prev = Date.parse(await getMeta(db, 'discord_checked')) || 0;
+  if (msgs.length || Date.now() - prev > 15 * 60000) await setMeta(db, 'discord_checked', new Date().toISOString());
+  if (added) await db.prepare(`DELETE FROM dinbox WHERE id NOT IN (SELECT id FROM dinbox ORDER BY at DESC LIMIT ${KEEP})`).run();
   return { added, seen: msgs.length };
 }
 
@@ -164,11 +166,21 @@ export async function inboxSet(env, id, status) {
   return { ok: true };
 }
 
+/* the automatic check runs only over the weekend: Friday 12:00 UTC to Monday 06:00 UTC
+ * (Friday 7 AM to Monday 1 AM in Detroit, and the whole Saturday/Sunday in Asia and Oceania).
+ * Set DISCORD_SCHEDULE to "always" to check every minute, every day.
+ * Nothing is missed on weekdays: the first weekend check picks up every post since the last one. */
+export function inWindow(env, now = new Date()) {
+  if (String(env.DISCORD_SCHEDULE || '').toLowerCase() === 'always') return true;
+  const d = now.getUTCDay(), h = now.getUTCHours();
+  return (d === 5 && h >= 12) || d === 6 || d === 0 || (d === 1 && h < 6);
+}
+
 /* run by the cron trigger and by "Check now"; remembers the last problem so Admin can show it */
 export async function pollAndRecord(env) {
   try {
     const r = await pollDiscord(env);
-    if (env.DB && !r.skipped) await setMeta(env.DB, 'discord_error', '');
+    if (env.DB && !r.skipped && await getMeta(env.DB, 'discord_error')) await setMeta(env.DB, 'discord_error', '');
     return r;
   } catch (e) {
     try { await ensureInbox(env.DB); await setMeta(env.DB, 'discord_error', String(e.message || e).slice(0, 300)); } catch (x) {}

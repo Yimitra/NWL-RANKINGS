@@ -10,7 +10,7 @@
 
 export const EMOJIS = ['fire', 'skull', 'crown', 'clap'];
 /* how many screenshot reads, battle submissions and reactions anyone may make, per 10 minutes, across the whole site */
-export const LIMITS = { read: 40, submit: 20, react: 300, readq: 3000 };
+export const LIMITS = { read: 40, submit: 20, react: 300, readq: 3000, report: 30 };
 const DEFAULT_MODELS = ['gemini-flash-latest', 'gemini-2.5-flash'];
 
 let ready = false;
@@ -24,7 +24,12 @@ export async function ensure(db) {
     db.prepare(`CREATE TABLE IF NOT EXISTS meta (k TEXT PRIMARY KEY, v TEXT)`),
     /* the screenshot-reading queue: waiting tickets, and recent Gemini calls */
     db.prepare(`CREATE TABLE IF NOT EXISTS gq (id TEXT PRIMARY KEY, t INTEGER NOT NULL, seen INTEGER NOT NULL, slot INTEGER NOT NULL DEFAULT 0, tries INTEGER NOT NULL DEFAULT 0)`),
-    db.prepare(`CREATE TABLE IF NOT EXISTS gcalls (t INTEGER NOT NULL, tk TEXT)`)
+    db.prepare(`CREATE TABLE IF NOT EXISTS gcalls (t INTEGER NOT NULL, tk TEXT)`),
+    /* indexes: let the database jump straight to the rows it needs as the tables grow */
+    db.prepare(`CREATE INDEX IF NOT EXISTS battles_status_date ON battles (status, date)`),
+    db.prepare(`CREATE INDEX IF NOT EXISTS reactions_battle ON reactions (battle)`),
+    db.prepare(`CREATE INDEX IF NOT EXISTS rl_exp ON rl (exp)`),
+    db.prepare(`CREATE INDEX IF NOT EXISTS gcalls_t ON gcalls (t)`)
   ]);
   ready = true;
 }
@@ -60,7 +65,7 @@ const parse = s => { try { return JSON.parse(s); } catch (e) { return null; } };
 export async function listBattles(db, withPending) {
   const { results } = await db.prepare(`SELECT data, saved_at FROM battles ${withPending ? '' : "WHERE status <> 'pending'"} ORDER BY rowid`).all();
   return results.map(r => { const b = parse(r.data); if (b && withPending && !b.sent && r.saved_at) b.sent = r.saved_at; return b; }).filter(Boolean)
-    .map(b => { if (!withPending) { delete b.srv; delete b.sent; } return b; });  /* the server name and send time are for admins */
+    .map(b => { if (!withPending) { delete b.srv; delete b.sent; delete b.contact; } return b; });  /* the server name, send time and Discord contact are for admins */
 }
 
 export async function getBattle(db, id) {
@@ -175,7 +180,7 @@ export async function react(db, b) {
   return { ok: true, counts };
 }
 
-/* ---------- moving in from the Google Sheet, backups, link-preview stats ---------- */
+/* ---------- restoring and downloading backups, link-preview stats ---------- */
 
 export async function importAll(db, body) {
   const battles = Array.isArray(body.battles) ? body.battles : [], lines = Array.isArray(body.lines) ? body.lines : [];
@@ -186,7 +191,7 @@ export async function importAll(db, body) {
   for (const b of battles) { if (b && b.id && Array.isArray(b.sides)) st.push(putBattle(db, b)); }
   const now = new Date().toISOString();
   for (const l of lines) { if (l && l.id) st.push(db.prepare(`INSERT OR REPLACE INTO lines (id, data, saved_at) VALUES (?, ?, ?)`).bind(String(l.id), JSON.stringify(l), now)); }
-  /* the Sheet only reports reaction counts, so each counted reaction is kept under a placeholder voter */
+  /* a backup keeps reaction counts only, so each counted reaction is restored under a placeholder voter */
   const rx = body.reactions && typeof body.reactions === 'object' ? body.reactions : {};
   for (const k of Object.keys(rx)) {
     const [battle, line] = k.split('|');
@@ -359,4 +364,47 @@ export async function readScreenshot(env, body, db) {
   if (!fails.length) throw new ApiError('No AI reader is set up: add GEMINI_API_KEY in the Cloudflare settings');
   if (fails.every(f => f.code === 'rate_limited')) throw new ApiError('Gemini has used up its free reads for today. Try again tomorrow, or fill the battle in by hand.', 'rate_limited');
   throw new ApiError(fails.map(f => `${f.name}: ${f.msg}`).join(' · '));
+}
+
+/* ---------- wrong admin passwords: 8 tries per 10 minutes from one connection ---------- */
+export async function pwBlocked(db, ip) {
+  const win = Math.floor(Date.now() / 600000);
+  const row = await db.prepare(`SELECT n FROM rl WHERE k = ?`).bind('pw:' + ip + ':' + win).first();
+  return (row?.n || 0) >= 8;
+}
+export async function pwFailed(db, ip) {
+  const now = Date.now(), win = Math.floor(now / 600000);
+  await db.prepare(`INSERT INTO rl (k, n, exp) VALUES (?, 1, ?) ON CONFLICT(k) DO UPDATE SET n = n + 1`).bind('pw:' + ip + ':' + win, now + 700000).run();
+}
+
+/* ---------- reported problems (from "Report a problem" on a battle) ---------- */
+const REASONS = ['Wrong winner', 'Wrong scores or tickets', 'Wrong or missing line', 'Duplicate battle', 'Wrong date or map', 'Something else'];
+async function ensureReports(db) {
+  await db.prepare(`CREATE TABLE IF NOT EXISTS reports (id TEXT PRIMARY KEY, battle TEXT, at TEXT, status TEXT NOT NULL DEFAULT 'open', data TEXT NOT NULL)`).run();
+  await db.prepare(`CREATE INDEX IF NOT EXISTS reports_status_at ON reports (status, at)`).run();
+}
+export async function addReport(db, r) {
+  if (!r || typeof r !== 'object') throw new ApiError('Bad report');
+  const battle = String(r.battle || '').slice(0, 80), why = REASONS.includes(r.why) ? r.why : 'Something else';
+  const txt = String(r.txt || '').slice(0, 600), who = String(r.who || '').slice(0, 60);
+  if (!battle) throw new ApiError('Bad report');
+  if (why === 'Something else' && !txt.trim()) throw new ApiError('Say what is wrong in Details.');
+  const exists = await db.prepare(`SELECT 1 FROM battles WHERE id = ?`).bind(battle).first();
+  if (!exists) throw new ApiError('That battle is not on the site.');
+  await ensureReports(db);
+  const id = 'rp' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), at = new Date().toISOString();
+  await db.prepare(`INSERT INTO reports (id, battle, at, status, data) VALUES (?, ?, ?, 'open', ?)`).bind(id, battle, at, JSON.stringify({ why, txt, who })).run();
+  await db.prepare(`DELETE FROM reports WHERE id NOT IN (SELECT id FROM reports ORDER BY at DESC LIMIT 300)`).run();
+  return { ok: true };
+}
+export async function listReports(db) {
+  await ensureReports(db);
+  const { results } = await db.prepare(`SELECT id, battle, at, data FROM reports WHERE status = 'open' ORDER BY at DESC LIMIT 100`).all();
+  return { reports: results.map(x => ({ id: x.id, battle: x.battle, at: x.at, ...(parse(x.data) || {}) })) };
+}
+export async function setReport(db, id, status) {
+  if (!['open', 'done'].includes(status)) throw new ApiError('Bad status');
+  await ensureReports(db);
+  await db.prepare(`UPDATE reports SET status = ? WHERE id = ?`).bind(status, String(id)).run();
+  return { ok: true };
 }

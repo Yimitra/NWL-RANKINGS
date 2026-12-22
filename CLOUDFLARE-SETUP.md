@@ -1,12 +1,8 @@
-# Moving NWL Stats to Cloudflare
+# NWL Stats on Cloudflare
 
-This moves the site, its data and the scoreboard reader from GitHub Pages + Google Sheets to a free Cloudflare Worker. It takes about 20–30 minutes and costs nothing.
+The site, its database, the scoreboard reader and the Discord bot all run on a free Cloudflare Worker. Your GitHub repo stays the home of the site's files: you upload there, and Cloudflare publishes each change about a minute later.
 
-Your GitHub repo stays the home of the site's files: you keep uploading there, and Cloudflare publishes each change about a minute later.
-
-**Keep the Google Sheet running until step 7 is done.** Nothing here deletes it.
-
-Your site's address will be: **https://nwl-stats.travisnguyen8720.workers.dev**
+Your site's address: **https://nwlstats.com** (the workers.dev address keeps working too).
 
 ---
 
@@ -17,7 +13,7 @@ Upload everything in this folder to the **top level** of your `NWL-RANKINGS` rep
 | File / folder | What it is |
 |---|---|
 | `index.html` | The site (same as before, plus Cloudflare support and Copy link buttons on profiles and nations) |
-| `config.js` | Picks the data source: Cloudflare's database on Cloudflare, the Google Sheet anywhere else |
+| `config.js` | Your site's address and domains; forwards the old GitHub Pages address to nwlstats.com |
 | `worker.js` | The site's backend on Cloudflare: the data API and the link previews |
 | `wrangler.jsonc` | Cloudflare's settings for the site, including which database to use |
 | `.assetsignore` | Keeps the code files above out of the public website |
@@ -28,7 +24,9 @@ Upload everything in this folder to the **top level** of your `NWL-RANKINGS` rep
 
 Keep your existing `img/`, `flags/` and other files. Replace `index.html` and `config.js` when GitHub asks.
 
-Your GitHub Pages site keeps working exactly as before (it still uses the Google Sheet).
+The old GitHub Pages address now forwards visitors to nwlstats.com.
+
+**You can delete these from your repo if they are still there:** the `apps-script` folder and `img/regiments_old`. Neither is used any more.
 
 ## 2. Create a free Cloudflare account
 
@@ -58,7 +56,7 @@ In your new `nwl-stats` Worker, open **Settings → Variables and Secrets** → 
 
 | Name | Value |
 |---|---|
-| `ADMIN_PASSWORD` | The admin password. Using the **same password as your Google Sheet** makes step 7 easiest. |
+| `ADMIN_PASSWORD` | The admin password. After 8 wrong tries in 10 minutes, sign-in from that connection is paused for 10 minutes. |
 | `GEMINI_API_KEY` | Your Gemini key from Google AI Studio. Use a fresh key, never one that was ever pasted into a chat. |
 
 Never put these in `config.js`, in GitHub or in a chat. Saving a secret makes it take effect right away.
@@ -69,26 +67,17 @@ The database connection (`DB`) comes from `wrangler.jsonc`, so you don't need to
 
 Open **https://nwl-stats.travisnguyen8720.workers.dev**. It will show **no battles yet**: that's expected, the database is empty.
 
-## 7. Copy your data across
+## 7. Backups
 
-1. Go to `https://nwl-stats.travisnguyen8720.workers.dev/#admin` and sign in with the `ADMIN_PASSWORD` from step 5.
-2. Open **Data & backups** at the bottom of the Admin page.
-3. The Google Apps Script address is already filled in. If your Google Sheet uses a different admin password, type it in the box below.
-4. Select **Copy data from Google Sheet** and confirm.
+In **Admin → Data & backups**:
+- **Download backup** saves every battle (pending ones too), line and reaction as one file. Keep one now and then, for example every few weekends.
+- **Restore a backup** puts a backup file back into the database. It replaces everything that is there now, so download a fresh backup first.
 
-All battles (pending ones too), line and army structure changes and reactions are copied. Check a few pages, then select **Download backup** to keep a copy on your computer.
+Cloudflare's database also has **Time Travel**: in the Cloudflare dashboard, open **Storage & Databases → D1 → nwl-stats → Time Travel** to roll the database back to an earlier moment.
 
-## 8. Switch everyone over
+## 8. Logs
 
-When you're happy with the Cloudflare site, open `config.js`, change
-
-```
-var SEND_GITHUB_VISITORS_TO_CLOUDFLARE = false;
-```
-
-to `true`, and upload it. Anyone opening the old GitHub address is then sent to Cloudflare, including links to specific battles.
-
-After that, new battles go only to Cloudflare. Leave the Google Sheet alone for a while as a backup, then retire it whenever you like.
+When something goes wrong, open **Workers & Pages → nwl-stats → Logs** in Cloudflare. Errors and requests are recorded there (turned on in `wrangler.jsonc`).
 
 ---
 
@@ -119,6 +108,10 @@ The NWL Stats bot reads battle posts in one Discord channel (posted there by the
 1. In Cloudflare (**Workers & Pages → nwl-stats → Settings → Variables and Secrets**), add:
    - `DISCORD_BOT_TOKEN`, type **Secret**: the bot's token from discord.com/developers
    - `DISCORD_CHANNEL_ID`, type **Text**: right-click the channel in Discord → Copy Channel ID (turn on Developer Mode first)
+   - Optional: `DISCORD_SCHEDULE`, type **Text**, set to `always` to check every minute on every day. Leave it out to check only over the weekend.
+
+**When it checks:** every minute from **Friday 12:00 UTC to Monday 06:00 UTC** (Friday 7 AM to Monday 1 AM Detroit time, which also covers the whole weekend in Asia and Oceania). On weekdays it does nothing and costs nothing. Posts made during the week are not lost: the first weekend check picks them all up. You can also press **Check now** in Admin at any time.
+
 2. Open **Admin → Discord inbox**. New battles appear there. Press **Review**: the battle fills the upload form, names matched to your lines. Check it, pick the region, and save. It then waits in Pending like any other battle.
 3. **Raw data** shows exactly what Discord sent, useful if a post is read wrongly. **Check now** looks straight away instead of waiting for the minute.
 

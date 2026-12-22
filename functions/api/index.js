@@ -1,4 +1,4 @@
-/* NWL Stats – the site's data API on Cloudflare (replaces the Google Apps Script). Lives at /api. */
+/* NWL Stats – the site's data API on Cloudflare. Lives at /api. */
 import * as S from '../../server/db.js';
 import * as D from '../../server/discord.js';
 
@@ -36,9 +36,16 @@ export async function onRequestPost({ request, env }) {
     if (a === 'readq') { await S.limit(db, 'readq'); return S.json(await S.readScreenshot(env, { ticket: body.ticket }, db)); }
     if (a === 'react') { await S.limit(db, 'react'); return S.json(await S.react(db, body)); }
     if (a === 'submit') { await S.limit(db, 'submit'); return S.json(await S.submitBattle(db, body.battle)); }
+    if (a === 'report') { await S.limit(db, 'report'); return S.json(await S.addReport(db, body.report)); }
     /* admins only */
-    if (!S.isAdmin(env, body.admin)) return S.json({ error: 'Wrong admin password', code: 'auth' });
+    /* admins only; wrong passwords are limited to 8 tries per 10 minutes from one connection */
+    const ip = request.headers.get('cf-connecting-ip') || 'unknown';
+    if (await S.pwBlocked(db, ip)) return S.json({ error: 'Too many wrong passwords. Wait 10 minutes and try again.', code: 'auth' });
+    if (!S.isAdmin(env, body.admin)) { if (body.admin) await S.pwFailed(db, ip); return S.json({ error: 'Wrong admin password', code: 'auth' }); }
     if (a === 'whoami') return S.json({ admin: true });
+    /* reported problems */
+    if (a === 'reports') return S.json(await S.listReports(db));
+    if (a === 'reportset') return S.json(await S.setReport(db, body.id, body.status));
     /* pairs of battles an admin marked as "not a duplicate" */
     if (a === 'dupignore') {
       if (Array.isArray(body.pairs)) await S.setMeta(db, 'dupignore', JSON.stringify(body.pairs.map(String).slice(-2000)));
@@ -59,7 +66,7 @@ export async function onRequestPost({ request, env }) {
     if (a === 'reject' || a === 'delete') return S.json(await S.deleteBattle(db, body.id));
     if (a === 'lines') return S.json(await S.saveLines(db, body.lines));
     if (a === 'merge') return S.json(await S.mergeLine(db, body.from, body.to));
-    /* moving in from the Google Sheet, and a full backup */
+    /* restoring a backup file, and downloading one */
     if (a === 'import') return S.json(await S.importAll(db, body));
     if (a === 'export') {
       const [battles, lines, reactions] = await Promise.all([S.listBattles(db, true), S.listLines(db), S.listReactions(db)]);

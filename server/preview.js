@@ -136,11 +136,11 @@ export async function sitePreview({ request, env }) {
   const page = await env.ASSETS.fetch(new Request(url.origin + '/', request));
   if (page.status !== 200) return page;
   const sect = !pg && (url.pathname.match(/^\/([a-z]+)\/?$/) || [])[1];
-  const ST = { leaderboard: ['Leaderboard', 'Every ranked line by SR, for EU/NA and AS/OC.'], battles: ['Battles', 'Every battle with scores, lines, SR changes and MVPs.'], lineup: ['Lineup manager', 'Build two armies and see who is favoured.'], nations: ['Nations', 'Every nation, its corps, regiments and best lines.'], league: ['League', 'The league schedule and battles.'], upload: ['Upload a battle', 'Send in an end-of-battle scoreboard.'], how: ['How SR works', 'How SR is won and lost.'], admin: ['Admin', 'Staff tools for NWL Stats.'] };
+  const ST = { leaderboard: ['Leaderboard', 'Every ranked line by SR, for EU/NA and AS/OC.'], battles: ['Battles', 'Every battle with scores, lines, SR changes and MVPs.'], lineup: ['Lineup manager', 'Build two armies and see who is favoured.'], nations: ['Nations', 'Every nation, its corps, regiments and best lines.'], league: ['League', 'The league schedule and battles.'], upload: ['Upload a battle', 'Send in an end-of-battle scoreboard.'], how: ['About', 'What NWL Stats is and how SR is won and lost.'], settings: ['Settings', 'Language and other options for NWL Stats.'], about: ['About', 'What NWL Stats is and how SR is won and lost.'], admin: ['Admin', 'Staff tools for NWL Stats.'] };
   const m = pg ? await metaFor(env, pg.kind, pg.value)
     : sect && ST[sect] ? { title: ST[sect][0], desc: ST[sect][1] }
     : { title: 'NWL Stats', desc: 'Battles and regiment statistics for Napoleonic Wars: SR rankings, battle results, nations and lineups.' };
-  const clean = url.origin + (pg ? await canonPath(env, pg.kind, pg.value) : sect && ST[sect] ? '/' + sect : '/');
+  const clean = url.origin + (pg ? await canonPath(env, pg.kind, pg.value) : sect && ST[sect] ? '/' + (sect === 'how' ? 'about' : sect) : '/');
   let html = await page.text();
   /* pages live at /profile/… etc., so the site's own files are always looked up from the top */
   html = html.replace(/<head>/i, '<head>\n<base href="/">');

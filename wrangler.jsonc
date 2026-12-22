@@ -10,6 +10,8 @@
   "triggers": { "crons": ["* * * * *"] },
   // Cloudflare Workers AI: the free backup screenshot reader (no key needed)
   "ai": { "binding": "AI" },
+  // keeps a record of errors and requests in the Cloudflare dashboard (Workers → nwl-stats → Logs)
+  "observability": { "enabled": true },
   // the database you created, named nwl-stats
   "d1_databases": [
     { "binding": "DB", "database_name": "nwl-stats", "database_id": "85f24731-7828-4014-8e23-3c63464ca82b" }
