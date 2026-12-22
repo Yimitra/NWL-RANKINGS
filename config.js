@@ -8,7 +8,7 @@
   var SHEETS = "https://script.google.com/macros/s/AKfycbyUEK2CRBmrCITql4y6EbWm8LiEOnBKRIpH4TiYXWzpEL2iVQLHpalMKS3iofx9wElo/exec";
 
   /* your Cloudflare address. Change it if Cloudflare gave your project a different name. */
-  var CLOUDFLARE = "https://nwl-stats.travisnguyen8720.workers.dev/";
+  var CLOUDFLARE = "https://nwl-stats.nwlstats.workers.dev/";
 
   /* if you later buy your own domain, add it here, e.g. ["nwlstats.com", "www.nwlstats.com"] */
   var MY_DOMAINS = [];
