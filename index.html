@@ -10,6 +10,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Cinzel:wght@600;700;800&family=Cormorant+Garamond:wght@600;700&display=swap">
 <style>
+/* page width: 1240 px up to 1439 px screens; from 1440 px it stretches, leaving 48 px each side, up to 1680 px */
+:root{--wmax:1240px}
+@media(min-width:1440px){:root{--wmax:min(1680px,calc(100vw - 96px))}}
+
 :root{color-scheme:dark;--bg:#1c1c1b;--bg2:#252524;--panel:#2e2e2d;--line:#41413f;--ink:#ededeb;--mute:#a7a7a1;--gold:#f6b40e;--gold2:#e2a506;--up:#5bd08f;--down:#ff6b5e}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
@@ -18,7 +22,7 @@ a{color:inherit}
 button,input,select{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+.wrap{max-width:var(--wmax);margin:0 auto;padding:0 16px}
 .scroll{overflow-x:auto}
 .demo{font-size:13px;color:var(--mute)}
 .btn{min-height:44px;padding:8px 16px;border-radius:6px;border:1px solid var(--line);background:var(--panel);font-weight:700}
@@ -479,7 +483,9 @@ h2.sub{font-size:clamp(22px,2.8vw,30px);margin:36px 0 10px}
 .lkhint.bad{color:#ff8a7a}
 @media(max-width:600px){.mc .ln{grid-template-columns:2.4em minmax(0,1fr) auto 3.2em 2.4em;gap:5px;font-size:13px}
 .mc .ln .st{font-size:8px;letter-spacing:-1px;min-width:0}}
-@media(max-width:760px){.mc .sides{grid-template-columns:minmax(0,1fr)}
+@media(max-width:1180px){.mc .sides{grid-template-columns:minmax(0,1fr)}
+.mrow[open] .mc .sides{row-gap:14px}}
+@media(max-width:760px){
 .ln-empty{display:none}
 .mc .sd + .sd{border-left:0;border-top:1px solid var(--line)}}
 .mon{border:1px solid var(--line);border-radius:6px;margin-bottom:12px;background:var(--bg2)}
@@ -1255,6 +1261,7 @@ button.hcmu:hover,button.hcmu:focus-visible{background:#30302d;outline:1px solid
 .mc .ln .lnt .supl{display:block}
 .mc .ln .lnt{position:relative}
 .mc .ln .lnt .suptag,.mc .ln .lnt .mvp,.mc .ln .lnt>.small{position:absolute;left:0;top:100%;margin:3px 0 0!important;white-space:nowrap}
+@media(min-width:641px){.mc .ln>.lnn:has(.suptag,.mvp,.lnt>.small){padding-top:30px;padding-bottom:30px}}
 @media(max-width:640px){.mc .ln{min-height:96px}
 .mc .ln>.lnn{padding-bottom:20px;justify-content:center}}
 .mc .ln{min-height:96px}
@@ -1916,7 +1923,7 @@ body.vsdragging,body.vsdragging *{cursor:grabbing!important;user-select:none}
 .hero .sub{letter-spacing:.2em}
 .hero .herobtns{display:grid;grid-template-columns:1fr 1fr}
 .hero .herobtns a.hb1{grid-column:1/-1}}
-.top .wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+.top .wrap{max-width:var(--wmax);margin:0 auto;padding:0 16px}
 .top .navrow nav{flex:1 1 100%;justify-content:space-between;margin:0 -12px}
 .top .navrow #saveNote{flex:1 1 100%;margin:-6px 0 0;padding-bottom:6px}
 .top .navrow{border-top:0;background:linear-gradient(rgb(255 255 255/.06),rgb(255 255 255/.06)) center top/calc(100% - 32px) 1px no-repeat}
