@@ -65,7 +65,7 @@ const parse = s => { try { return JSON.parse(s); } catch (e) { return null; } };
 export async function listBattles(db, withPending) {
   const { results } = await db.prepare(`SELECT data, saved_at FROM battles ${withPending ? '' : "WHERE status <> 'pending'"} ORDER BY rowid`).all();
   return results.map(r => { const b = parse(r.data); if (b && withPending && !b.sent && r.saved_at) b.sent = r.saved_at; return b; }).filter(Boolean)
-    .map(b => { if (!withPending) { delete b.srv; delete b.sent; delete b.contact; } return b; });  /* the server name, send time and Discord contact are for admins */
+    .map(b => { if (!withPending) { delete b.srv; delete b.contact; } return b; });  /* the server name and Discord contact are for admins; the send time is shown to everyone */
 }
 
 export async function getBattle(db, id) {
