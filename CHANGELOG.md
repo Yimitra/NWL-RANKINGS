@@ -1,0 +1,44 @@
+# NWL Stats changelog
+
+## December 26, 2026
+
+### Battles
+- Battle rows: the two scores sit in the middle of the row with a gold triangle pointing at the winner (an "=" for a draw). The region tag sits under the date. Each army's average SR sits under its flags.
+- An opened battle is about half as tall, so a whole battle fits on screen. The two armies stay side by side down to 1,041 px wide windows and stack below that.
+- Tags like Artillery and MVP stay inside their row, and line names stay centred.
+- Each battle shows when it was uploaded, in the visitor's own time zone (needs the new `server/db.js`).
+- Battles uploaded in the last 24 hours get a gold **NEW** tag until the visitor has seen them; from their next visit it is gone.
+- The sender's Discord contact under a battle is only shown to admins. Visitors never see it, and the public data doesn't contain it.
+- The category buttons only list the game's own areas (Waterloo, Wagram). Typed battle names no longer make new buttons.
+
+### Tiers and home page
+- New bronze **T6** tier for lines under 3000 SR.
+- The rank spread shows only the tier names (T6 to T1).
+- The nation flags on the home page and the line cards on a nation page light up on hover instead of moving.
+- The quick-stats pop-up on line names appears instantly.
+- The Best in EU/NA podium shows all three cards straight away instead of revealing them one by one. Its rays, glow, tilt and hover effects stay.
+
+### Layout
+- Wider pages on screens 1,440 px and up (up to 1,680 px).
+- The header search bar is centred.
+- Very long names (even with no spaces) wrap or end with "…" instead of spilling out of their boxes.
+
+### Other pages
+- Lineup Manager: EU/NA lines only. Marked **[EXPERIMENT]**.
+- Nations: the cards count **Lines** instead of "Regiments".
+- Settings: **Colour blind mode** moved here from the footer.
+- Upload: drag a line by any empty part of its row (or its ⠿ grip) to change the order.
+- Mandarin: the new text is now translated.
+
+### Admin
+- A jump bar at the top (Inbox, Data, Tools) with counts. Every section is a card you can fold, and the page remembers which ones are open.
+- Army structure: the ✎ on a line opens the full line editor. The instructions are four short points.
+
+### Housekeeping
+- `index.html` and the backend files are formatted for reading, with section headings in the styles. The site looks and works exactly the same; it was checked page by page.
+- Removed code and styles that nothing used any more (the old home page search, podium motion code and leftover style rules).
+
+### Draws
+- A battle where the two armies finish **less than 400 tickets apart is a draw**. It shows "Draw" and an "=" in the battle list, and SR scores it as half a win.
+- Win rates count a draw as half a win. Records show wins–losses–draws.
+- This changed three existing battles into draws (La Haye Sainte, 92 apart; La Haye Sainte Overflow #1, 216; Overflow #2, 328) and moved six ranked lines' SR by 15 to 53 points.

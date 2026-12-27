@@ -12,21 +12,22 @@ Upload everything in this folder to the **top level** of your `NWL-RANKINGS` rep
 
 | File / folder | What it is |
 |---|---|
-| `index.html` | The site (same as before, plus Cloudflare support and Copy link buttons on profiles and nations) |
+| `index.html` | The whole site in one file: styles, page layout and code, formatted so it can be read and edited on GitHub |
 | `config.js` | Your site's address and domains; forwards the old GitHub Pages address to nwlstats.com |
 | `worker.js` | The site's backend on Cloudflare: the data API and the link previews |
 | `wrangler.jsonc` | Cloudflare's settings for the site, including which database to use |
 | `.assetsignore` | Keeps the code files above out of the public website |
 | `functions/`, `server/` | Backend code used by `worker.js` |
 | `CLOUDFLARE-SETUP.md` | This guide |
+| `CHANGELOG.md` | What changed in each update |
 
 **`.assetsignore` starts with a dot, so your Mac hides it.** In the Finder window, press **Cmd + Shift + .** (period) to show hidden files before dragging. Afterwards, check that `.assetsignore` appears in your repo's file list on GitHub.
 
-Keep your existing `img/`, `flags/` and other files. Replace `index.html` and `config.js` when GitHub asks.
+Keep your existing `img/`, `flags/` and other files. When GitHub asks, replace every file you upload, including the ones in `server/` and `functions/`: the site and its backend are updated together.
 
 The old GitHub Pages address now forwards visitors to nwlstats.com.
 
-**You can delete these from your repo if they are still there:** the `apps-script` folder and `img/regiments_old`. Neither is used any more.
+**You can delete these from your repo if they are still there:** the `apps-script` folder, `img/regiments_old`, and inside `functions/` everything except the `api` folder (`functions/index.js` and the `b`, `g`, `l` and `n` folders). They were for an older setup and nothing uses them any more.
 
 ## 2. Create a free Cloudflare account
 

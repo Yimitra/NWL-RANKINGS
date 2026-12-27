@@ -7,15 +7,30 @@
  */
 import { ensure, getBattle, getMeta } from './db.js';
 
-const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const esc = s =>
+  String(s ?? '').replace(
+    /[&<>"']/g,
+    c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]
+  );
 const fmt = n => Number(n || 0).toLocaleString('en-US');
-const fmtDate = d => { const t = new Date(String(d || '') + 'T12:00:00Z'); return isNaN(t) ? '' : t.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' }); };
-const okPath = p => typeof p === 'string' && /^(img|flags)\/[\w./-]+\.(png|jpe?g|webp|gif)$/i.test(p) ? p : '';
+const fmtDate = d => {
+  const t = new Date(String(d || '') + 'T12:00:00Z');
+  return isNaN(t)
+    ? ''
+    : t.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+};
+const okPath = p =>
+  typeof p === 'string' && /^(img|flags)\/[\w./-]+\.(png|jpe?g|webp|gif)$/i.test(p) ? p : '';
 /* every flag also exists as a PNG, which every chat app shows */
 const flagPng = p => okPath(p).replace(/^(flags\/[\w-]+)\.webp$/i, '$1.png');
 
 async function snapshot(env) {
-  try { const s = await getMeta(env.DB, 'snap'); return s ? JSON.parse(s) : {}; } catch (e) { return {}; }
+  try {
+    const s = await getMeta(env.DB, 'snap');
+    return s ? JSON.parse(s) : {};
+  } catch (e) {
+    return {};
+  }
 }
 
 /* ---------- what each kind of link says ---------- */
@@ -26,17 +41,27 @@ async function battleMeta(env, id) {
   if (!m || m.status === 'pending') return fallback;
   const L = (await snapshot(env)).lines || {};
   const tix = s => Number(s.tickets) || s.lines.reduce((q, l) => q + (Number(l.score) || 0), 0);
-  const t = m.sides.map(tix), win = Number.isInteger(m.win) ? m.win : (t[0] === t[1] ? 2 : t[0] > t[1] ? 0 : 1);
+  const t = m.sides.map(tix),
+    win = (t[0] || t[1]) && Math.abs(t[0] - t[1]) < 400 ? 2 : Number.isInteger(m.win) ? m.win : t[0] > t[1] ? 0 : 1; /* under 400 tickets apart is a draw */
   const army = i => String(m.sides[i].army || (i ? 'Right army' : 'Left army')).trim();
-  const name = [m.battle, m.map].map(x => String(x || '').trim()).filter(Boolean).join(' · ') || 'Battle';
+  const name =
+    [m.battle, m.map]
+      .map(x => String(x || '').trim())
+      .filter(Boolean)
+      .join(' · ') || 'Battle';
   const head = win === 2 ? 'Draw' : `${army(win)} win`;
   const region = m.region === 'AS/OC' ? 'AS/OC' : 'EU/NA';
   const desc = `${army(0)} ${fmt(t[0])} – ${fmt(t[1])} ${army(1)} · ${m.sides[0].lines.length} v ${m.sides[1].lines.length} lines · ${region}${m.date ? ' · ' + fmtDate(m.date) : ''}`;
   /* picture: the scoreboard if there is one, else the flag of the winning army's nation */
-  let image = okPath(m.img), big = !!image;
+  let image = okPath(m.img),
+    big = !!image;
   if (!image) {
-    const side = m.sides[win === 1 ? 1 : 0], c = {};
-    side.lines.forEach(l => { const x = L[l.reg]; if (x && x.flag) c[x.flag] = (c[x.flag] || 0) + 1; });
+    const side = m.sides[win === 1 ? 1 : 0],
+      c = {};
+    side.lines.forEach(l => {
+      const x = L[l.reg];
+      if (x && x.flag) c[x.flag] = (c[x.flag] || 0) + 1;
+    });
     image = flagPng(Object.keys(c).sort((a, b) => c[b] - c[a])[0] || '');
   }
   return { title: `${name} — ${head}`, desc, image, big };
@@ -45,9 +70,25 @@ async function battleMeta(env, id) {
 async function lineMeta(env, id) {
   const x = ((await snapshot(env)).lines || {})[id];
   if (!x) return { title: 'Line profile', desc: 'SR, record and battle history on NWL Stats.' };
-  const rank = x.placed ? `${x.top ? `Top ${x.topN} · ` : ''}#${x.pos} ${x.rg} · ${x.tier}` : x.fus ? 'Fusilier line · not ranked' : `Unranked · ${x.g}/${x.place || 8} placement battles`;
-  const bits = [rank, [x.nat, x.c].filter(Boolean).join(' · '), x.par ? `Line of ${x.par}` : '', x.g ? `Record ${x.w}–${x.l}${x.d ? '–' + x.d : ''} · ${x.g} battle${x.g === 1 ? '' : 's'}${x.mvp ? ` · ${x.mvp} MVP` : ''}` : 'No battles yet'].filter(Boolean);
-  return { title: x.placed ? `${x.n} — ${x.sr} SR` : x.n, desc: bits.join(' · '), image: okPath(x.img) || flagPng(x.flag), color: x.top ? '#f6b40e' : x.color };
+  const rank = x.placed
+    ? `${x.top ? `Top ${x.topN} · ` : ''}#${x.pos} ${x.rg} · ${x.tier}`
+    : x.fus
+      ? 'Fusilier line · not ranked'
+      : `Unranked · ${x.g}/${x.place || 8} placement battles`;
+  const bits = [
+    rank,
+    [x.nat, x.c].filter(Boolean).join(' · '),
+    x.par ? `Line of ${x.par}` : '',
+    x.g
+      ? `Record ${x.w}–${x.l}${x.d ? '–' + x.d : ''} · ${x.g} battle${x.g === 1 ? '' : 's'}${x.mvp ? ` · ${x.mvp} MVP` : ''}`
+      : 'No battles yet'
+  ].filter(Boolean);
+  return {
+    title: x.placed ? `${x.n} — ${x.sr} SR` : x.n,
+    desc: bits.join(' · '),
+    image: okPath(x.img) || flagPng(x.flag),
+    color: x.top ? '#f6b40e' : x.color
+  };
 }
 
 async function regimentMeta(env, slug) {
@@ -60,13 +101,24 @@ async function regimentMeta(env, slug) {
     g.best ? `Best: ${g.best.n} (${g.best.sr} SR)` : '',
     g.w + g.l ? `Record ${g.w}–${g.l}` : ''
   ].filter(Boolean);
-  return { title: g.sr ? `${g.n} — ${g.sr} SR` : g.n, desc: bits.join(' · '), image: okPath(g.img) || flagPng(g.flag), color: g.color };
+  return {
+    title: g.sr ? `${g.n} — ${g.sr} SR` : g.n,
+    desc: bits.join(' · '),
+    image: okPath(g.img) || flagPng(g.flag),
+    color: g.color
+  };
 }
 
 async function nationMeta(env, slug) {
   const n = ((await snapshot(env)).nations || {})[slug];
   if (!n) return { title: 'Nation', desc: 'Lines, corps and battles on NWL Stats.' };
-  const bits = [n.full, n.avg ? `Average SR ${n.avg}` : '', `${n.ranked} ranked of ${n.lines} lines`, n.best ? `Best: ${n.best.n} (${n.best.sr} SR)` : '', n.battles ? `${n.battles} battle${n.battles === 1 ? '' : 's'} fought` : ''].filter(Boolean);
+  const bits = [
+    n.full,
+    n.avg ? `Average SR ${n.avg}` : '',
+    `${n.ranked} ranked of ${n.lines} lines`,
+    n.best ? `Best: ${n.best.n} (${n.best.sr} SR)` : '',
+    n.battles ? `${n.battles} battle${n.battles === 1 ? '' : 's'} fought` : ''
+  ].filter(Boolean);
   return { title: n.n, desc: bits.join(' · '), image: flagPng(n.flag) };
 }
 
@@ -107,21 +159,38 @@ function tags(origin, url, m) {
 
 const PATHS = { profile: 'l', battle: 'b', regiment: 'g', nation: 'n' };
 const KPATH = { l: 'profile', b: 'battle', g: 'regiment', n: 'nation' };
-const urlSlug = t => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
-  .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60).replace(/-+$/, '');
+const urlSlug = t =>
+  String(t || '')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+    .slice(0, 60)
+    .replace(/-+$/, '');
 
 /* the address a page should have: a profile gets its current name after the code */
 async function canonPath(env, kind, value) {
   let p = `/${KPATH[kind]}/${encodeURIComponent(value)}`;
   if (kind === 'l') {
-    try { const x = ((await snapshot(env)).lines || {})[value]; const s = x && urlSlug(x.n); if (s) p += '/' + s; } catch (e) {}
+    try {
+      const x = ((await snapshot(env)).lines || {})[value];
+      const s = x && urlSlug(x.n);
+      if (s) p += '/' + s;
+    } catch (e) {}
   }
   return p;
 }
 
 function pageOf(url) {
   const m = url.pathname.match(/^\/(profile|battle|regiment|nation)\/([^/]+)/);
-  if (m) { let v = m[2]; try { v = decodeURIComponent(v); } catch (e) {} return { kind: PATHS[m[1]], value: v }; }
+  if (m) {
+    let v = m[2];
+    try {
+      v = decodeURIComponent(v);
+    } catch (e) {}
+    return { kind: PATHS[m[1]], value: v };
+  }
   const kind = Object.keys(KINDS).find(k => url.searchParams.get(k));
   return kind ? { kind, value: url.searchParams.get(kind), old: true } : null;
 }
@@ -130,25 +199,53 @@ export async function sitePreview({ request, env }) {
   const url = new URL(request.url);
   const pg = pageOf(url);
   if (pg && pg.old) {
-    try { if (env.DB) await ensure(env.DB); } catch (e) {}
-    return Response.redirect(url.origin + await canonPath(env, pg.kind, pg.value), 301);
+    try {
+      if (env.DB) await ensure(env.DB);
+    } catch (e) {}
+    return Response.redirect(url.origin + (await canonPath(env, pg.kind, pg.value)), 301);
   }
   const page = await env.ASSETS.fetch(new Request(url.origin + '/', request));
   if (page.status !== 200) return page;
   const sect = !pg && (url.pathname.match(/^\/([a-z]+)\/?$/) || [])[1];
-  const ST = { leaderboard: ['Leaderboard', 'Every ranked line by SR, for EU/NA and AS/OC.'], battles: ['Battles', 'Every battle with scores, lines, SR changes and MVPs.'], lineup: ['Lineup manager', 'Build two armies and see who is favoured.'], nations: ['Nations', 'Every nation, its corps, regiments and best lines.'], league: ['League', 'The league schedule and battles.'], upload: ['Upload a battle', 'Send in an end-of-battle scoreboard.'], how: ['About', 'What NWL Stats is and how SR is won and lost.'], settings: ['Settings', 'Language and other options for NWL Stats.'], about: ['About', 'What NWL Stats is and how SR is won and lost.'], admin: ['Admin', 'Staff tools for NWL Stats.'] };
-  const m = pg ? await metaFor(env, pg.kind, pg.value)
-    : sect && ST[sect] ? { title: ST[sect][0], desc: ST[sect][1] }
-    : { title: 'NWL Stats', desc: 'Battles and regiment statistics for Napoleonic Wars: SR rankings, battle results, nations and lineups.' };
-  const clean = url.origin + (pg ? await canonPath(env, pg.kind, pg.value) : sect && ST[sect] ? '/' + (sect === 'how' ? 'about' : sect) : '/');
+  const ST = {
+    leaderboard: ['Leaderboard', 'Every ranked line by SR, for EU/NA and AS/OC.'],
+    battles: ['Battles', 'Every battle with scores, lines, SR changes and MVPs.'],
+    lineup: ['Lineup manager', 'Build two armies and see who is favoured.'],
+    nations: ['Nations', 'Every nation, its corps, regiments and best lines.'],
+    league: ['League', 'The league schedule and battles.'],
+    upload: ['Upload a battle', 'Send in an end-of-battle scoreboard.'],
+    how: ['About', 'What NWL Stats is and how SR is won and lost.'],
+    settings: ['Settings', 'Language and other options for NWL Stats.'],
+    about: ['About', 'What NWL Stats is and how SR is won and lost.'],
+    admin: ['Admin', 'Staff tools for NWL Stats.']
+  };
+  const m = pg
+    ? await metaFor(env, pg.kind, pg.value)
+    : sect && ST[sect]
+      ? { title: ST[sect][0], desc: ST[sect][1] }
+      : {
+          title: 'NWL Stats',
+          desc: 'Battles and regiment statistics for Napoleonic Wars: SR rankings, battle results, nations and lineups.'
+        };
+  const clean =
+    url.origin +
+    (pg
+      ? await canonPath(env, pg.kind, pg.value)
+      : sect && ST[sect]
+        ? '/' + (sect === 'how' ? 'about' : sect)
+        : '/');
   let html = await page.text();
   /* pages live at /profile/… etc., so the site's own files are always looked up from the top */
   html = html.replace(/<head>/i, '<head>\n<base href="/">');
-  html = html.replace(/<title>[^<]*<\/title>/, `<title>${pg || (sect && ST[sect]) ? esc(m.title) + ' · NWL Stats' : 'NWL Stats'}</title>\n${tags(url.origin, clean, m)}\n<link rel="canonical" href="${esc(clean)}">`);
+  html = html.replace(
+    /<title>[^<]*<\/title>/,
+    `<title>${pg || (sect && ST[sect]) ? esc(m.title) + ' · NWL Stats' : 'NWL Stats'}</title>\n${tags(url.origin, clean, m)}\n<link rel="canonical" href="${esc(clean)}">`
+  );
   const headers = new Headers(page.headers);
   headers.set('content-type', 'text/html; charset=utf-8');
   headers.set('cache-control', 'public, max-age=60');
-  headers.delete('content-length'); headers.delete('etag');
+  headers.delete('content-length');
+  headers.delete('etag');
   return new Response(html, { status: 200, headers });
 }
 
@@ -156,11 +253,17 @@ export async function sitePreview({ request, env }) {
 
 async function shortLink(request, env, kind, value) {
   const origin = new URL(request.url).origin;
-  try { if (env.DB) await ensure(env.DB); } catch (e) {}
-  return Response.redirect(origin + await canonPath(env, kind, value), 301);
+  try {
+    if (env.DB) await ensure(env.DB);
+  } catch (e) {}
+  return Response.redirect(origin + (await canonPath(env, kind, value)), 301);
 }
 
-export const battlePreview = ({ request, env, params }) => shortLink(request, env, 'b', String(params.id || ''));
-export const linePreview = ({ request, env, params }) => shortLink(request, env, 'l', String(params.id || ''));
-export const regimentPreview = ({ request, env, params }) => shortLink(request, env, 'g', String(params.slug || ''));
-export const nationPreview = ({ request, env, params }) => shortLink(request, env, 'n', String(params.slug || ''));
+export const battlePreview = ({ request, env, params }) =>
+  shortLink(request, env, 'b', String(params.id || ''));
+export const linePreview = ({ request, env, params }) =>
+  shortLink(request, env, 'l', String(params.id || ''));
+export const regimentPreview = ({ request, env, params }) =>
+  shortLink(request, env, 'g', String(params.slug || ''));
+export const nationPreview = ({ request, env, params }) =>
+  shortLink(request, env, 'n', String(params.slug || ''));

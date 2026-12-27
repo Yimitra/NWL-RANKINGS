@@ -5,10 +5,10 @@
  */
 (function () {
   /* your site's main address: Copy link and Discord previews use this */
-  var CLOUDFLARE = "https://nwlstats.com/";
+  var CLOUDFLARE = 'https://nwlstats.com/';
 
   /* your own domain(s); the workers.dev address keeps working too */
-  var MY_DOMAINS = ["nwlstats.com", "www.nwlstats.com"];
+  var MY_DOMAINS = ['nwlstats.com', 'www.nwlstats.com'];
 
   var host = location.hostname;
   var onCloudflare = /\.(workers|pages)\.dev$/.test(host) || MY_DOMAINS.indexOf(host) >= 0;
@@ -19,7 +19,7 @@
     return;
   }
 
-  window.NWL_API = onCloudflare ? "/api" : "";
+  window.NWL_API = onCloudflare ? '/api' : '';
   window.NWL_SITE = CLOUDFLARE;
   window.NWL_SITE_PREVIEWS = true;
 })();
