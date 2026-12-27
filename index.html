@@ -11795,6 +11795,121 @@ body.vsdragging * {
   vertical-align: 2px;
   text-transform: uppercase;
 }
+
+/* ===== Admin: tidy layout ===== */
+#v-admin .admsec {
+  margin-top: 14px;
+  background: #1b1b1a;
+  border-color: #33322e;
+}
+#v-admin .admsec > summary {
+  padding: 14px 20px;
+  min-height: 56px;
+}
+#v-admin .admsec > summary h2.sub {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 19px !important;
+  letter-spacing: 0.07em;
+  line-height: 1.2;
+}
+#v-admin .admsec > :not(summary) {
+  margin-left: 0;
+  margin-right: 0;
+}
+#v-admin .mvbox {
+  padding: 16px 20px 20px;
+}
+#v-admin .mvbox > .demo:first-child,
+#v-admin .mvbox > .admhelp:first-child {
+  margin-top: 0;
+}
+#v-admin .mvbox > p.demo {
+  max-width: 900px;
+  margin: 0 0 14px;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--mute);
+}
+#pendN:not(:empty),
+#repN:not(:empty),
+#dupN:not(:empty),
+#hlN:not(:empty) {
+  display: inline-flex;
+  align-items: center;
+  height: 22px;
+  padding: 0 9px;
+  border-radius: 999px;
+  background: var(--gold);
+  color: #1a1a1a;
+  font: 800 12px Archivo, sans-serif;
+  letter-spacing: 0;
+}
+#v-admin .admgrp {
+  margin: 30px 0 -4px;
+}
+#v-admin .admnav {
+  margin-bottom: 4px;
+}
+/* duplicates: compact rows */
+#v-admin .dupit {
+  padding: 10px 12px;
+  margin: 8px 0;
+  background: #20201e;
+}
+#v-admin .duphd {
+  margin: 0;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+}
+#v-admin .duphd .dupnm {
+  flex: 1 1 320px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  min-width: 0;
+}
+#v-admin .duphd .dupnm > span {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+#v-admin .duphd .dupnm b {
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+#v-admin .duphd .dupnm small {
+  color: var(--mute);
+  font-size: 12px;
+}
+#v-admin .duphd .dupnm i {
+  font-style: normal;
+  color: var(--mute);
+  font-size: 12px;
+}
+#v-admin .dupcols {
+  margin-top: 10px;
+}
+#v-admin .duphd .btn {
+  padding: 7px 12px;
+  font-size: 13px;
+}
+/* long lists */
+.lim .limx {
+  display: none !important;
+}
+.admmorep {
+  margin: 12px 0 0;
+  text-align: center;
+}
+.admmorep .btn[hidden] {
+  display: none;
+}
+#v-admin .dupcols[hidden] {
+  display: none;
+}
 </style><script>
 new MutationObserver(() => {
   for (const c of document.querySelectorAll('.stack td:not([data-l])')) {
@@ -11970,7 +12085,7 @@ new MutationObserver(() => {
   <div class="pagehead"><h2>Admin</h2></div>
   <div id="admGate"></div>
   <div id="admBody" hidden>
-    <nav class="admnav" aria-label="Admin sections"><span class="admng">Inbox</span><a href="#" data-adm="secPend">Pending <b id="anPend"></b></a><a href="#" data-adm="secRep">Reports <b id="anRep"></b></a><a href="#" data-adm="secDup">Duplicates <b id="anDup"></b></a><span class="admng">Data</span><a href="#" data-adm="secOrg">Army structure</a><a href="#" data-adm="secLines">Lines</a><a href="#" data-adm="secRegs">Regiments</a><a href="#" data-adm="secHealth">Data health <b id="anHl"></b></a><span class="admng">Tools</span><a href="#" data-adm="secSrp">SR preview</a><a href="#" data-adm="secMove">Backups</a></nav>
+    <nav class="admnav" aria-label="Admin sections"><span class="admng">Inbox</span><a href="#" data-adm="secPend">Pending <b id="anPend"></b></a><a href="#" data-adm="secRep">Reports <b id="anRep"></b></a><a href="#" data-adm="secDup">Duplicates <b id="anDup"></b></a><span class="admng">Data</span><a href="#" data-adm="secOrg">Army structure</a><a href="#" data-adm="secLines">Lines</a><a href="#" data-adm="secRegs">Regiments</a><a href="#" data-adm="secHealth">Data health <b id="anHl"></b></a><span class="admng">Tools</span><a href="#" data-adm="secSrp">Confidence</a><a href="#" data-adm="secMove">Backups</a></nav>
     <h3 class="admgrp">Inbox</h3>
     <details class="admsec" id="secPend" open><summary><h2 class="sub">Pending battles <span class="pendn" id="pendN"></span></h2><span class="admchev" aria-hidden="true"></span></summary><div class="mvbox">
     <p class="demo">Battles sent in by visitors wait here. They don't change anyone's SR until you approve them.</p>
@@ -11994,22 +12109,22 @@ new MutationObserver(() => {
     <div class="tools"><select id="orgNat" aria-label="Nation"></select><button class="btn pri" id="orgSave" type="button" disabled>Save structure</button><button class="btn" id="orgUndo" type="button" disabled>Undo all</button><span id="orgMsg" class="demo" role="status"></span></div>
     <div class="orgwrap"><div class="orgcols" id="org"></div></div></div>
     </details>
-    <details class="admsec" id="secLines"><summary><h2 class="sub">Lines</h2><span class="admsn" id="linesN"></span><span class="admchev" aria-hidden="true"></span></summary>
+    <details class="admsec" id="secLines"><summary><h2 class="sub">Lines</h2><span class="admsn" id="linesN"></span><span class="admchev" aria-hidden="true"></span></summary><div class="mvbox">
     <p class="demo">Change a line's name, nation, regiment, corps or type, merge a duplicate into the right line, or delete it. Merging moves all its battles onto the other line. Deleting removes its page; its rows in old battles stay, greyed out. Changes are saved when you press Save changes.</p>
     <div class="asec"><div class="admbar"><label class="admsearch"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="aq" type="search" placeholder="Find a line, nation, regiment or corps" aria-label="Find a line"></label><select id="aNat" aria-label="Filter by nation"><option value="">All nations</option></select><select id="aKind" aria-label="Filter by type"><option value="*">All types</option></select><span class="admcount" id="atabMore"></span><span id="admMsg" class="demo" role="status"></span><button class="btn" id="admNewLine" type="button">＋ New line</button><button class="btn pri" id="admSave" type="button" disabled>Save changes</button></div>
-    <div class="alist" id="atab"></div></div>
-    </details>
-    <details class="admsec" id="secRegs"><summary><h2 class="sub">Regiments</h2><span class="admsn" id="regsN"></span><span class="admchev" aria-hidden="true"></span></summary>
+    <div class="alist" id="atab"></div><p class="admmorep"><button class="btn" type="button" id="atabMoreBtn" hidden>Show more</button></p></div>
+    </div></details>
+    <details class="admsec" id="secRegs"><summary><h2 class="sub">Regiments</h2><span class="admsn" id="regsN"></span><span class="admchev" aria-hidden="true"></span></summary><div class="mvbox">
     <p class="demo">Rename a regiment, split it up (its lines stay, standalone), or delete it together with all its lines.</p>
     <div class="asec"><div class="admbar"><label class="admsearch"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="gq" type="search" placeholder="Find a regiment or nation" aria-label="Find a regiment"></label><select id="gNat" aria-label="Filter regiments by nation"><option value="">All nations</option></select><span class="admcount" id="gMore"></span></div>
-    <div class="ggrid" id="gadm"></div></div>
-    </details>
+    <div class="ggrid lim" id="gadm"></div><p class="admmorep"><button class="btn" type="button" data-more="gadm" hidden>Show all regiments</button></p></div>
+    </div></details>
     <details class="admsec" id="secHealth" hidden><summary><h2 class="sub">Data health <span id="hlN"></span></h2><span class="admchev" aria-hidden="true"></span></summary>
       <div class="mvbox"><div id="hlList"></div></div>
     </details>
     <h3 class="admgrp">Tools</h3>
-    <details class="admsec" id="secSrp" hidden><summary><h2 class="sub">SR preview <span class="small">(not live)</span></h2><span class="admchev" aria-hidden="true"></span></summary>
-      <div class="mvbox"><p class="demo">What SR would look like with the <b>confidence system</b> (ETRB T1 lines start steady, new lines settle fast, upset losses always count in full) and <b>streaks</b> (2% more per battle from the 3rd in a row, up to 8%). Nobody's real SR changes. The check below replays every battle in order and asks each system who should have won, before the battle.</p><div id="srpOut"></div></div>
+    <details class="admsec" id="secSrp" hidden><summary><h2 class="sub">Confidence <span class="admsn">Preview · not live</span></h2><span class="admchev" aria-hidden="true"></span></summary>
+      <div class="mvbox"><p class="demo">How SR would look with <b>confidence</b> (ETRB T1 lines start steady, T2 lines flexible, new lines settle fast; upset losses always count in full) and <b>streaks</b> (2% more per battle from the 3rd in a row, up to 8%). Nobody's real SR changes. The check replays every battle in order and asks each system who should have won, before the battle.</p><div id="srpOut"></div></div>
     </details>
     <details class="admsec" id="secMove" hidden><summary><h2 class="sub">Data &amp; backups</h2><span class="admchev" aria-hidden="true"></span></summary>
       <div class="mvbox">
@@ -14483,7 +14598,7 @@ new MutationObserver(() => {
     sec.hidden = !ADMIN;
     if (!ADMIN) return;
     const it = REP.items.slice().sort((a, b) => (a.at < b.at ? 1 : -1));
-    $('repN').textContent = it.length ? `(${it.length})` : '';
+    $('repN').textContent = it.length ? `${it.length}` : '';
     $('repList').innerHTML = it.length
       ? it
           .map(r => {
@@ -18377,6 +18492,7 @@ The left army is sides[0] and the right army is sides[1].`;
     },
     true
   );
+  let aShow = 25;
   function renderAdmin() {
     if (!$('v-admin').classList.contains('on')) return;
     const gate = $('admGate'),
@@ -18394,7 +18510,7 @@ The left army is sides[0] and the right army is sides[1].`;
     body.hidden = false;
     {
       const pn = state.pending.length + (CF ? discNew() : 0);
-      $('pendN').textContent = pn ? `(${pn})` : '';
+      $('pendN').textContent = pn ? `${pn}` : '';
     }
     dupLoad();
     dupRender();
@@ -18453,7 +18569,7 @@ The left army is sides[0] and the right army is sides[1].`;
         (a.par || a.n).localeCompare(b.par || b.n) ||
         a.n.localeCompare(b.n)
     );
-    const shown = list.slice(0, 60);
+    const shown = list.slice(0, aShow);
     const head = `<div class="arow ahead" aria-hidden="true"><span></span><span>Line</span><span>Nation</span><span>Regiment</span><span>Corps</span><span>Type</span><span>Merge into</span><span></span></div>`;
     $('atab').innerHTML =
       head +
@@ -18476,8 +18592,13 @@ The left army is sides[0] and the right army is sides[1].`;
         .join('') || '<p class="aempty">No lines match.</p>');
     $('atabMore').textContent =
       list.length > shown.length
-        ? `${shown.length} of ${list.length} lines · search to narrow`
+        ? `${shown.length} of ${list.length} lines`
         : `${list.length} line${list.length === 1 ? '' : 's'}`;
+    const am = $('atabMoreBtn');
+    if (am) {
+      am.hidden = list.length <= shown.length;
+      am.textContent = `Show ${Math.min(50, list.length - shown.length)} more (${list.length - shown.length} left)`;
+    }
     const gs = {};
     ALL.forEach(r => {
       if (r.par && !r.del) (gs[r.par] ??= []).push(r);
@@ -19177,15 +19298,6 @@ The left army is sides[0] and the right army is sides[1].`;
      <div class="ledf" data-f="pic"><label>Logo</label><div class="ledlogo"><label class="btn" for="ledFile">Upload logo</label><input id="ledFile" type="file" accept="image/*" hidden><button type="button" class="btn" id="ledRm">Remove logo</button></div><small class="ledhint">Use a square image (1:1 ratio), ideally 500×500 px.</small></div>
      <div class="ledf" data-f="kind"><label>Type</label><div class="ledseg" id="ledKind">${KINDS.map(([v, t]) => `<button type="button" data-v="${v}" aria-pressed="${kindOf(r) === v}">${t}</button>`).join('')}</div><small class="ledhint">Only Line is ranked. Fusilier lines, corps lines, cavalry and artillery are recorded but not ranked.</small></div>
      <div class="ledf" data-f="rg"><label>Region</label><div class="ledseg" id="ledRg">${REGIONS.map(v => `<button type="button" class="${v === 'AS/OC' ? 'as' : 'eu'}" data-v="${v}" aria-pressed="${lineRg(r) === v}">${v}</button>`).join('')}</div></div>
-     <div class="ledf" data-f="etrb"><label>ETRB tier</label><div class="ledseg" id="ledEt">${[
-       ['T1', 'T1'],
-       ['T2', 'T2'],
-       ['none', 'Not listed']
-     ]
-       .map(([v, t]) => `<button type="button" data-v="${v}" aria-pressed="${etrbOf(r) === v}">${t}</button>`)
-       .join(
-         ''
-       )}</div><small class="ledhint">From the Europa Times Ranking Board. Used by the SR preview: T1 lines start steady, T2 flexible, others as new.</small></div>
     </section>
     <section><h3>Army</h3>
      <div class="ledf" data-f="nat"><label for="ledNat">Nation</label><select id="ledNat" name="nat">${nats.map(n => `<option ${n === (r.nat || 'Unknown') ? 'selected' : ''}>${esc(n)}</option>`).join('')}</select></div>
@@ -19212,8 +19324,7 @@ The left army is sides[0] and the right army is sides[1].`;
       c: LED.newC ? $('ledCn').value.trim() : LED.c,
       par: LED.par,
       kind: $('ledKind').querySelector('[aria-pressed="true"]')?.dataset.v ?? '',
-      rg: $('ledRg').querySelector('[aria-pressed="true"]')?.dataset.v || 'EU/NA',
-      etrb: $('ledEt')?.querySelector('[aria-pressed="true"]')?.dataset.v || 'none'
+      rg: $('ledRg').querySelector('[aria-pressed="true"]')?.dataset.v || 'EU/NA'
     };
   };
   const ledNatLines = () => {
@@ -19335,7 +19446,6 @@ The left army is sides[0] and the right army is sides[1].`;
     if (v.par !== (r.par || '')) out.push({ f: 'par', t: chg('Regiment', r.par, v.par) });
     if (v.kind !== kindOf(r)) out.push({ f: 'kind', t: chg('Type', kName(kindOf(r)), kName(v.kind)) });
     if (v.rg !== lineRg(r)) out.push({ f: 'rg', t: chg('Region', lineRg(r), v.rg) });
-    if (v.etrb !== etrbOf(r)) out.push({ f: 'etrb', t: chg('ETRB tier', etrbOf(r), v.etrb) });
     if (LED.file) out.push({ f: 'pic', t: `<b>Logo:</b> replaced with ${esc(LED.file.name)}` });
     else if (LED.rm) out.push({ f: 'pic', t: '<b>Logo:</b> removed' });
     return out;
@@ -19488,7 +19598,6 @@ The left army is sides[0] and the right army is sides[1].`;
       else delete r.c;
       if (v.rg === 'AS/OC') r.rg = 'AS/OC';
       else delete r.rg;
-      if (v.etrb !== etrbOf(r)) r.etrb = v.etrb;
       if (v.aka.length) r.aka = v.aka;
       else delete r.aka;
       if (pic) r.pic = pic;
@@ -19716,7 +19825,7 @@ The left army is sides[0] and the right army is sides[1].`;
     sec.hidden = !ADMIN;
     if (!ADMIN) return;
     const ds = findDups();
-    $('dupN').textContent = ds.length ? `(${ds.length})` : '';
+    $('dupN').textContent = ds.length ? `${ds.length}` : '';
     $('dupList').innerHTML = ds.length
       ? ds
           .map(
@@ -19724,12 +19833,21 @@ The left army is sides[0] and the right army is sides[1].`;
               a,
               b,
               lv
-            }) => `<div class="dupit ${lv}"><div class="duphd"><span class="duptag ${lv}">${lv === 'certain' ? 'Certain duplicate' : 'Likely duplicate'}</span><button class="btn" type="button" data-dupok="${esc(pairKey(a.id, b.id))}">Not a duplicate</button></div>
-    <div class="dupcols">${[a, b].map(m => `<div class="dupcol">${mdPreview(battleToRead(m), { sub: [fmtDate(m.date), m.status === 'pending' ? 'Pending' : 'Approved', m.by ? 'sent by ' + m.by : ''].filter(Boolean).join(' · ') })}<p><button class="btn danger" type="button" data-dupdel="${esc(m.id)}">Delete this one</button></p></div>`).join('')}</div></div>`
+            }) => `<div class="dupit ${lv}"><div class="duphd"><span class="duptag ${lv}">${lv === 'certain' ? 'Certain' : 'Likely'}</span><span class="dupnm">${[a, b].map(m => `<span><b>${esc(bTitle(m))}</b><small>${esc(fmtDate(m.date))} · ${m.status === 'pending' ? 'Pending' : 'Approved'}</small></span>`).join('<i aria-hidden="true">and</i>')}</span><button class="btn" type="button" data-dupcmp aria-expanded="false">Compare</button><button class="btn" type="button" data-dupok="${esc(pairKey(a.id, b.id))}">Not a duplicate</button></div>
+    <div class="dupcols" hidden>${[a, b].map(m => `<div class="dupcol">${mdPreview(battleToRead(m), { sub: [fmtDate(m.date), m.status === 'pending' ? 'Pending' : 'Approved', m.by ? 'sent by ' + m.by : ''].filter(Boolean).join(' · ') })}<p><button class="btn danger" type="button" data-dupdel="${esc(m.id)}">Delete this one</button></p></div>`).join('')}</div></div>`
           )
           .join('')
       : '<p class="demo">No duplicates found.</p>';
   }
+  document.addEventListener('click', e => {
+    const c = e.target.closest('[data-dupcmp]');
+    if (!c) return;
+    const box = c.closest('.dupit').querySelector('.dupcols'),
+      open = box.hidden;
+    box.hidden = !open;
+    c.setAttribute('aria-expanded', String(open));
+    c.textContent = open ? 'Hide' : 'Compare';
+  });
   document.addEventListener('click', async e => {
     const t = e.target.closest('[data-dupok],[data-dupdel]');
     if (!t || !ADMIN) return;
@@ -19810,6 +19928,8 @@ The left army is sides[0] and the right army is sides[1].`;
     if (typeof dupRender === 'function') dupRender();
   }
   /* ---------- ETRB tier (Europa Times Ranking Board): set on the line, or taken from its starting tier ---------- */
+  /* ETRB tier (Europa Times Ranking Board), used by Confidence. It is no longer picked by hand:
+     it comes from each line's stored tier (t: 'I' = T1, 'II' = T2), or an older manual choice (etrb). */
   const etrbOf = r => r?.etrb || (r?.t === 'I' ? 'T1' : r?.t === 'II' ? 'T2' : 'none');
   /* ---------- data health: things worth fixing ---------- */
   function healthRender() {
@@ -19841,7 +19961,7 @@ The left army is sides[0] and the right army is sides[1].`;
       [unused, 'line', 'have never fought a battle']
     ];
     const n = items.reduce((q, [a]) => q + a.length, 0);
-    $('hlN').textContent = n ? `(${n})` : '';
+    $('hlN').textContent = n ? `${n}` : '';
     const link = (x, k) =>
       k === 'reg'
         ? `<a href="#g-${gSlug(x)}">${esc(x)}</a>`
@@ -20044,7 +20164,7 @@ The left army is sides[0] and the right army is sides[1].`;
     $('discN').textContent = news.length ? `(${news.length})` : '';
     {
       const pn = state.pending.length + news.length;
-      $('pendN').textContent = pn ? `(${pn})` : '';
+      $('pendN').textContent = pn ? `${pn}` : '';
       $('navAdmin').textContent = pn ? `Admin (${pn})` : 'Admin';
     }
     $('discStat').innerHTML = !st
@@ -20757,6 +20877,46 @@ The left army is sides[0] and the right army is sides[1].`;
     sync();
   })();
 
+    /* admin: long lists show the first rows, with a button for the rest */
+  (() => {
+    const LIM = { gadm: [':scope > *', 24] };
+    const sync = () =>
+      document.querySelectorAll('[data-more]').forEach(b => {
+        const box = $(b.dataset.more),
+          [sel, n] = LIM[b.dataset.more] || [];
+        if (!box) return;
+        const items = box.querySelectorAll(sel);
+        items.forEach((it, k) => it.classList.toggle('limx', k >= n && box.classList.contains('lim')));
+        b.hidden = items.length <= n;
+        if (!b.dataset.lbl) b.dataset.lbl = b.textContent;
+        b.textContent = box.classList.contains('lim') ? `${b.dataset.lbl} (${items.length})` : 'Show fewer';
+      });
+    document.addEventListener('click', e => {
+      const b = e.target.closest('[data-more]');
+      if (!b) return;
+      $(b.dataset.more)?.classList.toggle('lim');
+      sync();
+    });
+    Object.keys(LIM).forEach(id => {
+      const el = $(id);
+      if (el) new MutationObserver(sync).observe(el, { childList: true, subtree: true });
+    });
+    sync();
+  })();
+  document.addEventListener('click', e => {
+    if (!e.target.closest('#atabMoreBtn')) return;
+    aShow += 50;
+    renderAdmin();
+  });
+  ['aq', 'aNat', 'aKind'].forEach(id =>
+    $(id)?.addEventListener(
+      'input',
+      () => {
+        aShow = 25;
+      },
+      true
+    )
+  );
   /* global clicks */
   document.addEventListener('click', e => {
     const t = e.target.closest('button,a');

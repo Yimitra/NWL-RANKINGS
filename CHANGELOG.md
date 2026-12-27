@@ -31,6 +31,9 @@
 - Mandarin: the new text is now translated.
 
 ### Admin
+- The ETRB tier picker is gone from the line editor. Every line keeps its stored tier; the original T1 and T2 lines are listed in `ETRB-TIERS.md`.
+- "SR preview" is now called **Confidence**.
+- Cleaner layout: smaller section headings with count badges, every section in the same box, duplicates as one compact row each (press Compare to see both side by side), Lines 25 at a time with Show more, Regiments 24 at a time with Show all.
 - A jump bar at the top (Inbox, Data, Tools) with counts. Every section is a card you can fold, and the page remembers which ones are open.
 - Army structure: the ✎ on a line opens the full line editor. The instructions are four short points.
 
