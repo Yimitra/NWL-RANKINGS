@@ -13,7 +13,7 @@
 - The category buttons only list the game's own areas (Waterloo, Wagram). Typed battle names no longer make new buttons.
 
 ### Tiers and home page
-- The **leaderboard lists only T4 and higher** (3,500 SR and up), with tier buttons Top, T1–T4. T5 and T6 lines still have their own pages and still show on nation pages, in search and in the home page's rank spread. A note under the table says so.
+- The **leaderboard lists only T5 and higher** (3,000 SR and up), with tier buttons Top, T1–T5. T6 lines still have their own pages and still show on nation pages, in search and in the home page's rank spread.
 - New bronze **T6** tier for lines under 3000 SR.
 - The rank spread shows only the tier names (T6 to T1).
 - The nation flags on the home page and the line cards on a nation page light up on hover instead of moving.
