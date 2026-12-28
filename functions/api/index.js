@@ -30,6 +30,20 @@ export async function onRequestGet({ request, env }) {
       return S.json({ battles, lines, reactions });
     }
     if (action === 'ping') return S.json({ ok: true });
+    if (action === 'shot') {
+      /* a battle's scoreboard screenshot, as a picture */
+      const r = await S.getShot(env.DB, new URL(request.url).searchParams.get('id') || '');
+      if (!r) return new Response('Not found', { status: 404 });
+      const bin = Uint8Array.from(atob(r.data), c => c.charCodeAt(0));
+      return new Response(bin, {
+        headers: {
+          'content-type': r.mime,
+          'cache-control': 'public, max-age=86400',
+          'x-content-type-options': 'nosniff',
+          'access-control-allow-origin': '*'
+        }
+      });
+    }
     return S.json({ error: 'Unknown action' });
   } catch (err) {
     return S.json({ error: String((err && err.message) || err), code: err && err.code });
@@ -63,7 +77,7 @@ export async function onRequestPost({ request, env }) {
     }
     if (a === 'submit') {
       await S.limit(db, 'submit');
-      return S.json(await S.submitBattle(db, body.battle));
+      return S.json(await S.submitBattle(db, body.battle, body.shot));
     }
     if (a === 'report') {
       await S.limit(db, 'report');
@@ -108,7 +122,7 @@ export async function onRequestPost({ request, env }) {
       ]);
       return S.json({ battles, lines, reactions });
     }
-    if (a === 'save') return S.json(await S.writeBattle(db, body.battle));
+    if (a === 'save') return S.json(await S.writeBattle(db, body.battle, undefined, body.shot));
     if (a === 'approve') return S.json(await S.setStatus(db, body.id, 'approved'));
     if (a === 'reject' || a === 'delete') return S.json(await S.deleteBattle(db, body.id));
     if (a === 'lines') return S.json(await S.saveLines(db, body.lines));

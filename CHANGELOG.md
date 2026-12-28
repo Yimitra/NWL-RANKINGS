@@ -12,6 +12,7 @@
 - The category buttons only list the game's own areas (Waterloo, Wagram). Typed battle names no longer make new buttons.
 
 ### Tiers and home page
+- The **leaderboard lists only T4 and higher** (3,500 SR and up), with tier buttons Top, T1–T4. T5 and T6 lines still have their own pages and still show on nation pages, in search and in the home page's rank spread. A note under the table says so.
 - New bronze **T6** tier for lines under 3000 SR.
 - The rank spread shows only the tier names (T6 to T1).
 - The nation flags on the home page and the line cards on a nation page light up on hover instead of moving.
@@ -46,6 +47,13 @@
   - Checked by comparing the final style of every element, old against new, across all pages, three screen widths, Chinese, colour blind mode and the admin pages, plus screenshots.
 
 ### Draws
-- A battle where the two armies finish **less than 400 tickets apart is a draw**. It shows "Draw" and an "=" in the battle list, and SR scores it as half a win.
+- A battle where the two armies finish **less than 400 tickets apart is a draw**. It shows "Draw" and an "=" in the battle list, and the army ahead on tickets gets +1 SR per line, the other army 0.
 - Win rates count a draw as half a win. Records show wins–losses–draws.
+- **Draw SR:** every line on the army that finished ahead on tickets gets +1, and the other army's lines get 0, whoever was the favourite.
 - This changed three existing battles into draws (La Haye Sainte, 92 apart; La Haye Sainte Overflow #1, 216; Overflow #2, 328) and moved six ranked lines' SR by 15 to 53 points.
+
+### Proof for uploaded battles
+- **Upload battle now needs proof:** the scoreboard screenshot, or a link to the Discord message with it. Without either, the form says what is missing and does not send. The server checks this too, so it cannot be skipped. Battles approved from the Discord inbox and edits to saved battles don't need it.
+- Screenshots sent in on the site are now **kept with the battle** (shrunk to 1600 px wide, usually 100–300 KB) in a new `shots` table in the database. The table is made by itself the first time it's needed; there is nothing to set up. "View scoreboard" on the battle opens it, and deleting or rejecting the battle deletes its screenshot too.
+- Pending battles on the Admin page say "has screenshot" and/or "has Discord link".
+

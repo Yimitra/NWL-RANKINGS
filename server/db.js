@@ -33,6 +33,8 @@ export async function ensure(db) {
       `CREATE TABLE IF NOT EXISTS gq (id TEXT PRIMARY KEY, t INTEGER NOT NULL, seen INTEGER NOT NULL, slot INTEGER NOT NULL DEFAULT 0, tries INTEGER NOT NULL DEFAULT 0)`
     ),
     db.prepare(`CREATE TABLE IF NOT EXISTS gcalls (t INTEGER NOT NULL, tk TEXT)`),
+    /* scoreboard screenshots sent in with battles, kept apart so the battle list stays small */
+    db.prepare(`CREATE TABLE IF NOT EXISTS shots (battle TEXT PRIMARY KEY, mime TEXT NOT NULL, data TEXT NOT NULL, at TEXT)`),
     /* indexes: let the database jump straight to the rows it needs as the tables grow */
     db.prepare(`CREATE INDEX IF NOT EXISTS battles_status_date ON battles (status, date)`),
     db.prepare(`CREATE INDEX IF NOT EXISTS reactions_battle ON reactions (battle)`),
@@ -139,27 +141,58 @@ const putBattle = (db, b) =>
       new Date().toISOString()
     );
 
+/* proof of a battle: a link to the Discord message with the screenshot, or the screenshot itself */
+const DISCORD_LINK = /^https:\/\/(?:(?:ptb|canary)\.)?discord(?:app)?\.com\/channels\/\d+\/\d+(?:\/\d+)?\/?$/;
+const SHOT_MAX = 1500000; /* characters of base64, about 1.1 MB of picture */
+function checkShot(shot) {
+  if (!shot) return null;
+  if (!/^image\/(jpeg|png|webp)$/.test(String(shot.mime)) || typeof shot.data !== 'string')
+    throw new ApiError('The screenshot is not a picture');
+  if (shot.data.length > SHOT_MAX) throw new ApiError('The screenshot is too large');
+  if (!/^[A-Za-z0-9+/]+=*$/.test(shot.data)) throw new ApiError('The screenshot is not a picture');
+  return shot;
+}
+const putShot = (db, id, shot) =>
+  db
+    .prepare(
+      `INSERT INTO shots (battle, mime, data, at) VALUES (?, ?, ?, ?)
+   ON CONFLICT(battle) DO UPDATE SET mime = excluded.mime, data = excluded.data, at = excluded.at`
+    )
+    .bind(String(id), shot.mime, shot.data, new Date().toISOString());
+
+export async function getShot(db, id) {
+  return db.prepare(`SELECT mime, data FROM shots WHERE battle = ?`).bind(String(id)).first();
+}
+
 /* anyone: always saved as pending, never overwrites an existing battle */
-export async function submitBattle(db, b) {
+export async function submitBattle(db, b, shot) {
   checkBattle(b);
+  shot = checkShot(shot);
+  if (b.link && !DISCORD_LINK.test(String(b.link).trim())) delete b.link;
+  if (!shot && !b.link)
+    throw new ApiError('Add the scoreboard screenshot, or a Discord link to the message with it.');
   b.status = 'pending';
   b.sent = new Date().toISOString(); /* when it was sent in, by the server's clock */
   b.id = 'p' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
   (b.newRegs || []).forEach(r => {
     if (!/^n/.test(String(r.id))) throw new ApiError('Bad line id');
   });
-  await putBattle(db, b).run();
+  if (shot) b.hasShot = 1;
+  else delete b.hasShot;
+  await db.batch(shot ? [putBattle(db, b), putShot(db, b.id, shot)] : [putBattle(db, b)]);
   return { ok: true, id: b.id, pending: true };
 }
 
 /* admins: add or replace a battle */
-export async function writeBattle(db, b, status) {
+export async function writeBattle(db, b, status, shot) {
   checkBattle(b);
+  shot = checkShot(shot);
+  if (shot) b.hasShot = 1;
   if (status) b.status = status;
   if (b.status !== 'pending') delete b.status;
   const had = await db.prepare(`SELECT 1 AS x FROM battles WHERE id = ?`).bind(String(b.id)).first();
   if (!had && !b.sent) b.sent = new Date().toISOString();
-  await putBattle(db, b).run();
+  await db.batch(shot ? [putBattle(db, b), putShot(db, b.id, shot)] : [putBattle(db, b)]);
   return had ? { ok: true, updated: true } : { ok: true };
 }
 
@@ -172,6 +205,7 @@ export async function setStatus(db, id, status) {
 export async function deleteBattle(db, id) {
   await db.batch([
     db.prepare(`DELETE FROM battles WHERE id = ?`).bind(String(id)),
+    db.prepare(`DELETE FROM shots WHERE battle = ?`).bind(String(id)),
     db.prepare(`DELETE FROM reactions WHERE battle = ?`).bind(String(id))
   ]);
   return { ok: true };

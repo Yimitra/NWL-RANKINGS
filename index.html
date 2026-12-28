@@ -2873,7 +2873,7 @@ html.zh * {
 }
 @media (max-width: 700px) {
   .bands {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(5, minmax(0, 1fr));
     grid-auto-flow: row;
   }
   .band {
@@ -11493,6 +11493,7 @@ new MutationObserver(() => {
   <div class="tools"><input id="q" type="search" placeholder="Filter lines" aria-label="Filter lines"><select id="natF" aria-label="Filter by nation"></select><select id="sortF" aria-label="Sort the leaderboard"><option value="sr">Sort: SR</option><option value="nat">Sort: Nation</option><option value="wl">Sort: Monthly W–L</option><option value="avg">Sort: Avg score</option><option value="last2">Sort: Last 2</option></select><select id="rgF" class="rgsel" aria-label="Region"><option value="EU/NA">EU/NA</option><option value="AS/OC">AS/OC</option></select></div>
   <div class="chips" id="natChips" role="group" aria-label="Filter by nation"></div>
   <div class="scroll"><table class="stack" id="board"><thead><tr><th>#</th><th>Line</th><th><button type="button" class="thsort" data-sort="nat">Nation</button></th><th>Rank</th><th class="num"><button type="button" class="thsort" data-sort="sr">SR</button></th><th class="num"><button type="button" class="thsort" data-sort="wl" id="wlHead">W–L</button></th><th class="num"><button type="button" class="thsort" data-sort="avg">Avg score</button></th><th class="num" title="SR change over the last two battles"><button type="button" class="thsort" data-sort="last2">Last 2</button></th></tr></thead><tbody></tbody></table></div>
+  <p class="demo lbbelow">Only lines at T4 or higher (3,500 SR and up) are listed here. Lower lines still have their own pages: use the search at the top, or their nation's page.</p>
   <h2 class="sub">Unranked</h2>
   <p class="demo">These regiments aren't on the leaderboard yet. An unranked regiment gets its SR after 8 placement battles (about a month of battles), and its rating moves 25% faster during them.</p>
   <div class="place" id="place"></div>
@@ -11676,7 +11677,7 @@ new MutationObserver(() => {
   <div id="srTyp"></div>
   <div class="ex ex5" id="srEx"></div>
   <details class="howmore"><summary>The details</summary>
-  <p>After every battle, each ranked line on the winning army gains SR and each ranked line on the losing army loses SR. The winner is the army with the most tickets, shown next to the laurel above each army name on the scoreboard. If the two armies finish less than 400 tickets apart, the battle is a draw: it counts as half a win, so the favourite loses a little SR and the underdog gains a little. How much a line gains or loses depends on:</p>
+  <p>After every battle, each ranked line on the winning army gains SR and each ranked line on the losing army loses SR. The winner is the army with the most tickets, shown next to the laurel above each army name on the scoreboard. If the two armies finish less than 400 tickets apart, the battle is a draw: each line on the army that finished ahead on tickets gets +1 SR, and the lines on the other army stay the same. How much a line gains or loses depends on:</p>
   <ul class="howl">
     <li>Its own SR. The higher it is, the less a win earns: climbing gets harder the higher you go. Tiers (T1–T6) are only labels; the amounts slide smoothly with SR, so two lines a few points apart are treated almost the same.</li>
     <li>An army's strength is the average SR of its ranked lines. Beating a stronger army earns more, beating a weaker one earns less; losing to a weaker army (an upset) costs more, and losing to a stronger one costs less. Near the top this swing, and the blowout bonus below, are about half as big.</li>
@@ -12408,6 +12409,8 @@ new MutationObserver(() => {
         const cu = S === 0 && ue[id] ? ue[id].reduce((q, x) => q + x, 0) / ue[id].length : 1;
         let d = Math.round(srDelta(cur, S, E, mult, p, mf, cu));
         if (!R[id].placed) d = Math.round(d * PLMULT);
+        /* a draw: the army that finished ahead on tickets gets +1, the other army 0 (whoever was favourite) */
+        if (m.win === 2) d = v.score > o.score ? 1 : 0;
         v.reg[id] = { d, perf: p, mu: mres };
       }
       v.ls.forEach(l => {
@@ -12688,18 +12691,18 @@ new MutationObserver(() => {
     }
     return j;
   }
-  function shrinkShot(f) {
+  function shrinkShot(f, w = 2000, q = 0.92) {
     return new Promise((res, rej) => {
       const u = URL.createObjectURL(f),
         im = new Image();
       im.onload = () => {
-        const k = Math.min(1, 2000 / im.naturalWidth),
+        const k = Math.min(1, w / im.naturalWidth),
           c = document.createElement('canvas');
         c.width = Math.round(im.naturalWidth * k);
         c.height = Math.round(im.naturalHeight * k);
         c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
         URL.revokeObjectURL(u);
-        res({ mime: 'image/jpeg', data: c.toDataURL('image/jpeg', 0.92).split(',')[1] });
+        res({ mime: 'image/jpeg', data: c.toDataURL('image/jpeg', q).split(',')[1] });
       };
       im.onerror = rej;
       im.src = u;
@@ -13803,8 +13806,12 @@ new MutationObserver(() => {
           `<div class="skbat sm">${sk('55%', 15, 'display:block;margin-bottom:6px')}${sk('85%', 12, 'display:block')}</div>`
       ).join('');
   }
+  /* the leaderboard lists T4 and higher; lower lines keep their own pages */
+  const LB_MIN = RANKS.find(r => r[1] === 'T4')[0],
+    LB_RANKS = RANKS.filter(r => r[0] >= LB_MIN);
   function renderBoard() {
-    const RK = C.ranked.filter(r => lineRg(r) === LBRG);
+    if (band && band !== 'Top' && !LB_RANKS.some(r => r[1] === band)) band = null;
+    const RK = C.ranked.filter(r => lineRg(r) === LBRG && C.R[r.id].sr >= LB_MIN);
     const q = norm($('q').value),
       nf = $('natF').value;
     $('rgF').value = LBRG;
@@ -13819,7 +13826,7 @@ new MutationObserver(() => {
       (TN
         ? `<button type="button" class="band" style="--c:${TOPC};color:#1c1c1b" aria-pressed="${band === 'Top'}" data-band="Top"><b>${Math.min(TN, RK.length)}</b>Top ${TN}</button>`
         : '') +
-      RANKS.slice()
+      LB_RANKS.slice()
         .reverse()
         .map(
           r =>
@@ -13903,7 +13910,9 @@ new MutationObserver(() => {
       ? m.img
       : m.shot && ONCLAUDE
         ? '/_blob/' + encodeURIComponent(m.shot)
-        : '';
+        : m.hasShot && CF
+          ? API + '?action=shot&id=' + encodeURIComponent(m.id)
+          : '';
   /* a readable summary of what a battle will do: who won, how likely it was, and each line's SR change */
   function battlePreview(m, ev, nameOf, nNew = 0) {
     const unit = m.sk ? 'score' : 'tickets',
@@ -14172,8 +14181,8 @@ new MutationObserver(() => {
       'SR 越高，越难往上爬：低分战线赢的比输的多，而在顶端，输一场的代价和赢一场差不多。4,600 左右是实际上的巅峰：超过之后，胜利得分迅速减少（4,700 时约 +7，4,800 时约 +5），而失败仍要扣约 20，所以只有几乎从不输的战线才能留在那里。段位（T1–T6）只是标签：得失数值随 SR 平滑变化。',
     'Average line, close battle. "Beat a stronger army": it had a 35% chance to win. "Upset loss": the line\'s army had a 70% chance to win.':
       '普通表现，势均力敌的战斗。“击败更强的军队”：本方胜率为 35%。“爆冷失败”：本方胜率为 70%。',
-    'After every battle, each ranked line on the winning army gains SR and each ranked line on the losing army loses SR. The winner is the army with the most tickets, shown next to the laurel above each army name on the scoreboard. If the two armies finish less than 400 tickets apart, the battle is a draw: it counts as half a win, so the favourite loses a little SR and the underdog gains a little. How much a line gains or loses depends on:':
-      '每场战斗后，胜方每条已定级战线获得 SR，败方每条已定级战线失去 SR。票数最多的军队获胜，票数显示在计分板上每个军队名称上方的桂冠旁。如果双方票数相差不到 400，则为平局：平局算半场胜利，所以热门一方会少掉一点 SR，弱势一方会多得一点。一条战线得失多少取决于：',
+    'After every battle, each ranked line on the winning army gains SR and each ranked line on the losing army loses SR. The winner is the army with the most tickets, shown next to the laurel above each army name on the scoreboard. If the two armies finish less than 400 tickets apart, the battle is a draw: each line on the army that finished ahead on tickets gets +1 SR, and the lines on the other army stay the same. How much a line gains or loses depends on:':
+      '每场战斗后，胜方每条已定级战线获得 SR，败方每条已定级战线失去 SR。票数最多的军队获胜，票数显示在计分板上每个军队名称上方的桂冠旁。如果双方票数相差不到 400，则为平局：票数领先一方的每条战线 +1 SR，另一方的战线不变。一条战线得失多少取决于：',
     'Its own SR. The higher it is, the less a win earns: climbing gets harder the higher you go. Tiers (T1–T6) are only labels; the amounts slide smoothly with SR, so two lines a few points apart are treated almost the same.':
       '它自己的 SR。SR 越高，胜利得分越少：越往上爬越难。段位（T1–T6）只是标签；得失数值随 SR 平滑变化，所以相差几分的两条战线几乎被同等对待。',
     "An army's strength is the average SR of its ranked lines. Beating a stronger army earns more, beating a weaker one earns less; losing to a weaker army (an upset) costs more, and losing to a stronger one costs less. Near the top this swing, and the blowout bonus below, are about half as big.":
@@ -14395,6 +14404,15 @@ new MutationObserver(() => {
     Nation: '国家',
     Regiment: '团',
     'Discord contact': 'Discord 联系方式',
+    "Only lines at T4 or higher (3,500 SR and up) are listed here. Lower lines still have their own pages: use the search at the top, or their nation's page.":
+      '这里只列出 T4 及以上（3,500 SR 及以上）的战线。较低的战线仍有自己的页面：可以用顶部搜索，或在它们的国家页面找到。',
+    'Required, or a Discord link in step 3': '必填，或在第 3 步填 Discord 链接',
+    'Discord message link': 'Discord 消息链接',
+    '(needed if there is no screenshot)': '（没有截图时必填）',
+    'Add the scoreboard screenshot, or a Discord link to the message with it.':
+      '请添加计分板截图，或附上带截图的 Discord 消息链接。',
+    'That Discord link is not a message link. Add the scoreboard screenshot, or copy the message link in Discord.':
+      '这个 Discord 链接不是消息链接。请添加计分板截图，或在 Discord 中复制消息链接。',
     'Send for approval': '提交审核',
     'Known line': '已知战线',
     'How SR works': 'SR 如何运作',
@@ -16616,13 +16634,13 @@ The left army is sides[0] and the right army is sides[1].`;
     const shot = shotFile
       ? `<details class="rvshot" open><summary>Screenshot</summary><img src="${URL.createObjectURL(shotFile)}" alt="The uploaded scoreboard"></details>`
       : draft.manual
-        ? `<div class="addshot"><label class="btn" for="file2"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg>Add scoreboard screenshot</label><span class="optb">Optional</span><input id="file2" type="file" accept="image/*" hidden></div>`
+        ? `<div class="addshot"><label class="btn" for="file2"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg>Add scoreboard screenshot</label><span class="optb">Required, or a Discord link in step 3</span><input id="file2" type="file" accept="image/*" hidden></div>`
         : '';
     $('review').innerHTML =
       `<div class="rvhead"><h3>${d.editId ? 'Edit the battle' : 'Check the battle'}</h3>${d.editId ? '<p class="demo">You are changing a saved battle. Saving replaces it, and every SR is worked out again.</p>' : '<p class="demo">Every battle waits on the Admin page until an admin approves it. Only then does it change anyone\'s SR.</p>'}<p class="demo">${draft.manual ? 'Type in both armies, their tickets and every line. Add or remove rows as needed,' : "Everything below was filled in from the screenshot. Fix anything that's wrong,"} check that each line is in the same row as the line it fought, then save.</p></div><div class="upbox"><div class="uph"><span class="ustep">1</span>Battle details</div>${shot}<div class="row3"><div><label for="dDate">Date</label><input id="dDate" type="date" data-k="date" value="${esc(d.date)}"></div><div><label for="dBattle">Battle</label><input id="dBattle" data-k="battle" value="${esc(d.battle)}"></div><div><label for="dMap">Map</label><input id="dMap" data-k="map" value="${esc(d.map)}" placeholder="La Haye Sainte"></div><div><label for="dSrv">Server <small>(admins only)</small></label><input id="dSrv" data-k="srv" value="${esc(d.srv || '')}" placeholder="Waterloo #2"></div></div>
     <div class="rgpick" role="radiogroup" aria-label="Region"><span class="rgl">Region</span>${REGIONS.map(r => `<button type="button" class="rgb ${r === 'AS/OC' ? 'as' : 'eu'}" role="radio" aria-checked="${d.region === r}" data-region="${r}"><b>${r}</b></button>`).join('')}</div></div>
     <div class="uph uph2"><span class="ustep">2</span>Armies and lines</div><div class="upcols">${side(d.sides[0], 0)}<div class="luvs">vs</div>${side(d.sides[1], 1)}<svg class="vslinks" aria-hidden="true"></svg></div><p class="demo vshint">Each line fought the line in the same row of the other army (row 1 against row 1, and so on). Drag a line up or down to change the order.</p>
-    <div class="upbox"><div class="uph"><span class="ustep">3</span>Result</div><div class="row3"><div><label for="dWin">Winner</label><select id="dWin" data-k="win"><option value="auto" ${d.win === 'auto' ? 'selected' : ''}>Most tickets</option><option value="0" ${d.win === '0' ? 'selected' : ''}>Left army</option><option value="1" ${d.win === '1' ? 'selected' : ''}>Right army</option><option value="2" ${d.win === '2' ? 'selected' : ''}>Draw</option></select></div><div><label for="dBy">Added by</label><input id="dBy" data-k="by" value="${esc(d.by)}" autocomplete="off"></div><div><label for="dContact">Discord contact <small>(optional)</small></label><input id="dContact" data-k="contact" value="${esc(d.contact || '')}" placeholder="Your Discord username" autocomplete="off"><div class="lkhint">Only admins see this, in case they have a question about the battle.</div></div><div><label for="dLink">Discord message link (optional)</label><input id="dLink" data-k="link" inputmode="url" placeholder="https://discord.com/channels/…" value="${esc(d.link || '')}" autocomplete="off"><div class="lkhint" id="lkHint">In Discord, right-click the message with the screenshot → Copy Message Link.</div></div></div>
+    <div class="upbox"><div class="uph"><span class="ustep">3</span>Result</div><div class="row3"><div><label for="dWin">Winner</label><select id="dWin" data-k="win"><option value="auto" ${d.win === 'auto' ? 'selected' : ''}>Most tickets</option><option value="0" ${d.win === '0' ? 'selected' : ''}>Left army</option><option value="1" ${d.win === '1' ? 'selected' : ''}>Right army</option><option value="2" ${d.win === '2' ? 'selected' : ''}>Draw</option></select></div><div><label for="dBy">Added by</label><input id="dBy" data-k="by" value="${esc(d.by)}" autocomplete="off"></div><div><label for="dContact">Discord contact <small>(optional)</small></label><input id="dContact" data-k="contact" value="${esc(d.contact || '')}" placeholder="Your Discord username" autocomplete="off"><div class="lkhint">Only admins see this, in case they have a question about the battle.</div></div><div><label for="dLink">Discord message link <small>(needed if there is no screenshot)</small></label><input id="dLink" data-k="link" inputmode="url" placeholder="https://discord.com/channels/…" value="${esc(d.link || '')}" autocomplete="off"><div class="lkhint" id="lkHint">In Discord, right-click the message with the screenshot → Copy Message Link.</div></div></div>
     <div id="upPrev"></div>
     <p class="upact"><button class="btn pri" id="saveMatch" type="button">${d.editId ? 'Save changes' : d.discId && ADMIN && API ? 'Approve battle' : 'Send for approval'}</button><button class="btn" id="discard" type="button">Discard</button><span id="upMsg" role="status"></span></p></div>`;
     derived();
@@ -17381,6 +17399,15 @@ The left army is sides[0] and the right army is sides[1].`;
         $('upMsg').textContent = 'Every line needs its number of rankers.';
         return;
       }
+      /* proof: a new battle needs its scoreboard screenshot or a link to the Discord message with it
+         (battles from the Discord inbox already come from a Discord post; edits keep what they had) */
+      if (!draft.editId && !draft.discId && !shotFile && !m.link) {
+        $('upMsg').textContent = String(draft.link || '').trim()
+          ? 'That Discord link is not a message link. Add the scoreboard screenshot, or copy the message link in Discord.'
+          : 'Add the scoreboard screenshot, or a Discord link to the message with it.';
+        (document.querySelector('.addshot') || $('dLink'))?.scrollIntoView({ block: 'center' });
+        return;
+      }
       if (ADMIN && draft.editId) {
         const ko = kindOverrides();
         const items = [
@@ -17477,6 +17504,7 @@ The left army is sides[0] and the right army is sides[1].`;
         const k = draft.keep || {};
         if (k.img) m.img = k.img;
         if (k.shot) m.shot = k.shot;
+        if (k.hasShot) m.hasShot = 1;
         if (k.sk) m.sk = k.sk;
         if (k.newRegs) m.newRegs = k.newRegs;
         if (ed.status === 'pending') m.status = 'pending';
@@ -17520,8 +17548,14 @@ The left army is sides[0] and the right army is sides[1].`;
           }))
         };
         $('upMsg').textContent = asSubmit ? 'Sending for approval…' : 'Saving to the sheet…';
+        let shot = null;
+        if (shotFile && CF) {
+          try {
+            shot = await shrinkShot(shotFile, 1600, 0.82);
+          } catch (e) {}
+        }
         try {
-          await apiPost({ action: asSubmit ? 'submit' : 'save', battle: send });
+          await apiPost({ action: asSubmit ? 'submit' : 'save', battle: send, ...(shot ? { shot } : {}) });
         } catch (err) {
           ALL = ALL.filter(r => !added.includes(r));
           relist();
@@ -18005,7 +18039,7 @@ The left army is sides[0] and the right army is sides[1].`;
           .map(m => {
             try {
               const t = m.sides.map(tix);
-              return `<details class="pend"${PENDOPEN.has(m.id) ? ' open' : ''} data-pid="${esc(m.id)}"><summary class="pendsum"><span class="pdate">${esc(fmtDate(m.date))}</span><span class="pmap"><b>${esc(bTitle(m))}</b><small>${rgPill(rgOf(m))}${m.srv ? 'Server ' + esc(m.srv) : ''}${m.by ? ' · sent by ' + esc(m.by) : ''}${m.contact ? ' · Discord ' + esc(m.contact) : ''}</small>${m.sent ? `<small class="psent" title="${esc(new Date(m.sent).toLocaleString())}">Sent ${esc(whenTxt(m.sent))} · ${esc(discWhen(m.sent))}</small>` : ''}</span><span class="parm">${esc(m.sides[0].army || 'Left army')}</span><span class="pscore"><b class="${m.win === 0 ? 'w' : ''}">${fmt(t[0])}</b> vs <b class="${m.win === 1 ? 'w' : ''}">${fmt(t[1])}</b></span><span class="parm r">${esc(m.sides[1].army || 'Right army')}</span><span class="pqa"><button class="btn pri" type="button" data-approve="${esc(m.id)}">Approve</button></span><span class="pchev" aria-hidden="true">▾</span></summary>${mCard(m)}<div class="pendpv">${(() => {
+              return `<details class="pend"${PENDOPEN.has(m.id) ? ' open' : ''} data-pid="${esc(m.id)}"><summary class="pendsum"><span class="pdate">${esc(fmtDate(m.date))}</span><span class="pmap"><b>${esc(bTitle(m))}</b><small>${rgPill(rgOf(m))}${m.srv ? 'Server ' + esc(m.srv) : ''}${m.by ? ' · sent by ' + esc(m.by) : ''}${m.contact ? ' · Discord ' + esc(m.contact) : ''}${shotSrc(m) ? ' · has screenshot' : ''}${okLink(m.link) ? ' · has Discord link' : ''}</small>${m.sent ? `<small class="psent" title="${esc(new Date(m.sent).toLocaleString())}">Sent ${esc(whenTxt(m.sent))} · ${esc(discWhen(m.sent))}</small>` : ''}</span><span class="parm">${esc(m.sides[0].army || 'Left army')}</span><span class="pscore"><b class="${m.win === 0 ? 'w' : ''}">${fmt(t[0])}</b> vs <b class="${m.win === 1 ? 'w' : ''}">${fmt(t[1])}</b></span><span class="parm r">${esc(m.sides[1].army || 'Right army')}</span><span class="pqa"><button class="btn pri" type="button" data-approve="${esc(m.id)}">Approve</button></span><span class="pchev" aria-hidden="true">▾</span></summary>${mCard(m)}<div class="pendpv">${(() => {
                 try {
                   const R = {};
                   for (const id in C.R) R[id] = { ...C.R[id] };
@@ -20017,7 +20051,7 @@ The left army is sides[0] and the right army is sides[1].`;
     by: m.by || '',
     link: m.link || '',
     contact: m.contact || '',
-    keep: { img: m.img, shot: m.shot, sk: m.sk, newRegs: m.newRegs },
+    keep: { img: m.img, shot: m.shot, hasShot: m.hasShot, sk: m.sk, newRegs: m.newRegs },
     sides: m.sides.map(s => {
       const o = {
         army: s.army || '',
