@@ -7,7 +7,7 @@
 - An opened battle is about half as tall, so a whole battle fits on screen. The two armies stay side by side down to 1,041 px wide windows and stack below that.
 - Tags like Artillery and MVP stay inside their row, and line names stay centred.
 - Each battle shows when it was uploaded, in the visitor's own time zone (needs the new `server/db.js`).
-- Battles uploaded in the last 24 hours get a gold **NEW** tag until the visitor has seen them; from their next visit it is gone.
+- Battles uploaded in the last 24 hours get a gold **NEW** tag, for everyone, whether or not they have seen it.
 - The sender's Discord contact under a battle is only shown to admins. Visitors never see it, and the public data doesn't contain it.
 - The category buttons only list the game's own areas (Waterloo, Wagram). Typed battle names no longer make new buttons.
 
@@ -40,6 +40,10 @@
 ### Housekeeping
 - `index.html` and the backend files are formatted for reading, with section headings in the styles. The site looks and works exactly the same; it was checked page by page.
 - Removed code and styles that nothing used any more (the old home page search, podium motion code and leftover style rules).
+- The styles are reorganised: a table of contents at the top, then 17 sections in reading order (page basics, shared parts, header, home, leaderboard, battles, profile, nations, lineup, upload, league, settings, admin, footer, calm mode, animations, phone bar). Each section keeps its screen-size rules with it. A short "Later rules" part at the end holds rules that must stay below the others.
+  - 167 repeated rules merged into one, 19 rules for things that no longer exist removed, 3 needless `!important` removed.
+  - The most used colours have names in `:root` (`--dark-1` to `--dark-12`, `--cream`, `--tan`, `--red`, `--green`, `--eu`, `--as`, `--gold-rgb` and others).
+  - Checked by comparing the final style of every element, old against new, across all pages, three screen widths, Chinese, colour blind mode and the admin pages, plus screenshots.
 
 ### Draws
 - A battle where the two armies finish **less than 400 tickets apart is a draw**. It shows "Draw" and an "=" in the battle list, and SR scores it as half a win.
