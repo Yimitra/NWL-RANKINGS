@@ -109,9 +109,10 @@ export async function listBattles(db, withPending) {
       if (!withPending) {
         delete b.srv;
         delete b.contact;
+        delete b.by;
       }
       return b;
-    }); /* the server name and Discord contact are for admins; the send time is shown to everyone */
+    }); /* the server name, the sender's name and Discord contact are for admins; the send time is shown to everyone */
 }
 
 export async function getBattle(db, id) {

@@ -3,6 +3,7 @@
 ## December 26, 2026
 
 ### Battles
+- **Nation filter on Battles:** a nation picker next to the search shows only battles where either army is that nation, with the number of battles for each nation. It works together with the other filters, and Clear filters resets it.
 - Battle rows: the two scores sit in the middle of the row with a gold triangle pointing at the winner (an "=" for a draw). The region tag sits under the date. Each army's average SR sits under its flags.
 - An opened battle is about half as tall, so a whole battle fits on screen. The two armies stay side by side down to 1,041 px wide windows and stack below that.
 - Tags like Artillery and MVP stay inside their row, and line names stay centred.
@@ -20,6 +21,11 @@
 - The Best in EU/NA podium shows all three cards straight away instead of revealing them one by one. Its rays, glow, tilt and hover effects stay.
 
 ### Layout
+- **New footer:** the logo, © 2026 NWL Stats, a disclaimer that NWL Stats is not endorsed by or affiliated with the developers of Napoleonic Wars, the logo credit, and links to About, Privacy Policy and Terms of Service, in the same lettering as the top menu. The links to the main pages moved out of the footer (they are in the top menu).
+- **New pages:** Privacy Policy (/privacy) and Terms of Service (/terms), each with its own address and Discord preview.
+- **For Google:** the server now makes `/sitemap.xml` by itself, listing every public page: the main pages, every line profile, regiment, nation and approved battle (with the day it was fought). `/robots.txt` points search engines to it and keeps them out of Admin and the data address. Lines, regiments and nations come from the snapshot the site saves whenever an admin saves something, so new ones appear after the next admin save.
+- Privacy Policy and Terms of Service rewritten in the fuller layout of MetaTFT's pages (short version, who we are, what is collected, sharing, keeping, rights incl. EEA/UK and California, children, changes; numbered terms with licence for uploads, prohibited use, liability, indemnification, termination), kept true to what NWL Stats does: no accounts, ads, analytics or cookies.
+- The sender's name on a battle is no longer in the public data, only for admins (it was already hidden on the page).
 - Wider pages on screens 1,440 px and up (up to 1,680 px).
 - The header search bar is centred.
 - Very long names (even with no spaces) wrap or end with "…" instead of spilling out of their boxes.
@@ -32,6 +38,14 @@
 - Mandarin: the new text is now translated.
 
 ### Admin
+- **Army structure, quicker editing:**
+  - ✎ on a line, a regiment or a corps renames it right there, and the new name is **saved straight away**, even while moves are still waiting for Save structure. Waiting moves follow the new names.
+  - ⋯ opens the full editor: the line editor for a line, and a new **regiment editor** for a regiment.
+  - ⇄ on a line merges it into another line (its battles move over). The line editor also has "Merge into another line…".
+- **Regiment editor**, in the same style as the line editor: name, other names, logo, nation and corps for the whole regiment, its stats (lines, battles, win rate, average and best SR), its lines with ✎ and ⇄ for each, and Split up / Delete with lines. It also opens from ✎ in the Admin Regiments list.
+- A confirm box now always opens above any other open window.
+- **New lines in pending battles are marked:** the pending list says how many new lines a battle makes, each new line has a green **New line** tag in the battle, and the edit form says "New line, made by this battle" instead of "Known line". Before, a line made by a pending battle was shown as a known line, which was misleading.
+- **Fixing removed lines:** a deleted line that is still in battles can now be merged into another line (its battles and their SR move over) or brought back as a line. This works from a **Fix** button next to its grey "Removed" tag in any battle (admins only), or from the new **Removed lines** list under Army structure, for the nation picked there.
 - The ETRB tier picker is gone from the line editor. Every line keeps its stored tier; the original T1 and T2 lines are listed in `ETRB-TIERS.md`.
 - "SR preview" is now called **Confidence**.
 - Cleaner layout: smaller section headings with count badges, every section in the same box, duplicates as one compact row each (press Compare to see both side by side), Lines 25 at a time with Show more, Regiments 24 at a time with Show all.

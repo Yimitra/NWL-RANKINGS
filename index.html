@@ -3800,6 +3800,14 @@ html.zh * {
   padding: 2px 7px;
   line-height: 1.4;
 }
+.mc .ln .lnt .suptag.newl,
+.pnew {
+  color: var(--green);
+  border-color: rgb(63 179 122 / 0.6);
+}
+.pnew {
+  font-weight: 600;
+}
 .mrow.elite .mrd {
   color: var(--gold-pale) !important;
   font-weight: 800 !important;
@@ -8142,6 +8150,76 @@ html.zh * {
   align-items: center;
   text-decoration: none;
 }
+/* removed lines: Fix button in battles, list in Army structure, dialog */
+.gonefix {
+  margin-left: 6px;
+  font: 600 11px/1 var(--sans, inherit);
+  padding: 3px 7px;
+  border-radius: 3px;
+  border: 1px solid rgb(var(--gold-rgb) / 0.55);
+  background: rgb(var(--gold-rgb) / 0.12);
+  color: var(--gold);
+  cursor: pointer;
+  vertical-align: middle;
+}
+.gonefix:hover {
+  background: rgb(var(--gold-rgb) / 0.25);
+}
+#orgGone .orgsub {
+  margin: 22px 0 4px;
+  font-size: 15px;
+}
+#orgGone .orgsub i {
+  font-style: normal;
+  color: var(--mute);
+  font-size: 13px;
+  margin-left: 6px;
+}
+.gonelist {
+  display: grid;
+  gap: 6px;
+  margin-top: 8px;
+}
+.goner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+.gonen {
+  flex: 1 1 220px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.gonen small {
+  display: block;
+  color: var(--mute);
+  font-size: 12px;
+}
+.gonef {
+  display: grid;
+  gap: 4px;
+  margin: 12px 0;
+}
+.gonef small {
+  display: block;
+  color: var(--mute);
+  font-size: 12.5px;
+  font-weight: 400;
+}
+.gonefr {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 4px;
+}
+.gonefr input {
+  flex: 1 1 200px;
+  min-width: 0;
+}
 .orgwrap {
   padding-bottom: 8px;
   margin-bottom: 26px;
@@ -8436,6 +8514,10 @@ html.zh * {
   opacity: 1;
   color: var(--red-soft);
 }
+.olmrg:hover {
+  opacity: 1;
+  color: var(--gold);
+}
 .oln.odel {
   border-color: var(--red-dark) !important;
   background: rgb(200 87 75/0.12) !important;
@@ -8661,6 +8743,22 @@ html.zh * {
   border-radius: 6px;
   background: var(--dark-2);
   font-size: 13px;
+}
+.redln {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.redln small {
+  color: var(--mute);
+  font-size: 11.5px;
+}
+.redln .aib {
+  padding: 2px 6px;
+}
+.olmrg,
+.olnm {
+  cursor: pointer;
 }
 .leddng {
   grid-column: 1/-1;
@@ -9641,81 +9739,83 @@ footer {
   font-size: 13px;
   color: var(--mute);
   border-top: 1px solid rgb(var(--gold-rgb) / 0.35);
-  padding: 26px 0;
-}
-footer .wrap {
-  display: flex;
-  gap: 16px;
-  align-items: center;
-}
-footer img {
-  width: 48px;
-  height: auto;
+  padding: 28px 0 30px;
 }
 .fwrap {
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 18px 32px;
-}
-.fbrand {
   display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 14px;
-  text-decoration: none;
-  color: inherit;
-  flex: 1 1 300px;
-  min-width: 0;
-  max-width: 560px;
+  text-align: center;
+  gap: 8px;
 }
-.fbrand img {
+.flogo img {
   width: 45px;
+  height: auto;
 }
-.fbrand .fttl {
-  display: block;
+.fcopy {
+  margin: 2px 0 0;
   font:
-    700 17px Cinzel,
+    700 16px Cinzel,
     Georgia,
     serif;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--ink);
-  text-decoration: none;
 }
-.fbrand small a {
+.fdis {
+  margin: 0;
+  max-width: 860px;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--mute);
+}
+.fdis a {
   color: var(--gold);
   text-decoration: underline;
   text-underline-offset: 2px;
 }
-.fbrand small a:hover {
-  color: #ffd35c;
-}
-.fbrand small {
-  display: block;
-  font-size: 12px;
-  color: var(--mute);
-  margin-top: 4px;
-}
 .fnav {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px 26px;
+  justify-content: center;
+  gap: 0 18px;
+  margin-top: 2px;
 }
 .fnav a {
-  font:
-    700 13px Cinzel,
-    Georgia,
-    serif;
-  letter-spacing: 0.14em;
+  font-family: Cinzel, Georgia, serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--grey-light);
+  color: var(--gold);
   text-decoration: none;
-  min-height: 44px;
+  min-height: 32px;
   display: inline-flex;
   align-items: center;
 }
 .fnav a:hover {
-  color: var(--gold);
+  color: #ffd35c;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
+/* privacy and terms pages */
+.legal {
+  max-width: 820px;
+}
+.legal .upd {
+  color: var(--mute);
+  font-size: 13px;
+  margin-top: -4px;
+}
+.legal ul {
+  margin: 0 0 14px;
+  padding-left: 20px;
+}
+.legal li {
+  margin: 4px 0;
+  line-height: 1.55;
+}
+
 
 /* ===== 15. Calm mode ===== */
 .calm *,
@@ -11068,6 +11168,7 @@ select:not([multiple]) {
   left: 0;
   top: 0;
 }
+.olmrg,
 .oldel {
   flex: none;
   background: none;
@@ -11553,7 +11654,7 @@ new MutationObserver(() => {
 
 <section class="view" id="v-matches">
   <div class="pagehead"><h2>Battles</h2><button class="btn" id="clearDemo" type="button">Remove all sample battles</button></div>
-  <div class="tools"><input id="mq" type="search" placeholder="Find a regiment, army, battle, map or date" aria-label="Search battles"><button class="btn" type="button" id="mExpand">Open all months</button><select id="bRgF" class="rgsel" aria-label="Region"><option value="EU/NA">EU/NA</option><option value="AS/OC">AS/OC</option></select></div>
+  <div class="tools"><input id="mq" type="search" placeholder="Find a regiment, army, battle, map or date" aria-label="Search battles"><select id="bNatF" aria-label="Filter battles by nation"><option value="">All nations</option></select><button class="btn" type="button" id="mExpand">Open all months</button><select id="bRgF" class="rgsel" aria-label="Region"><option value="EU/NA">EU/NA</option><option value="AS/OC">AS/OC</option></select></div>
   <div class="chips" id="bChips" role="group" aria-label="Filter battles"></div>
   <div id="mlist"></div>
 </section>
@@ -11604,9 +11705,10 @@ new MutationObserver(() => {
     </details>
     <h3 class="admgrp">Data</h3>
     <details class="admsec" id="secOrg"><summary><h2 class="sub">Army structure</h2><span class="admchev" aria-hidden="true"></span></summary><div class="mvbox">
-    <ul class="admhelp"><li><b>Move</b>: drag a line onto a regiment or onto another line, a regiment onto a corps, or a line onto “New regiment”. On a phone, tap it, then tap where it goes.</li><li><b>Order</b>: drag a corps by its header (◀ ▶), or a regiment onto another in the same corps (▲ ▼).</li><li><b>Edit</b>: ✎ opens the line editor, 🗑 deletes, the EU/NA · AS/OC tag switches region.</li><li>Moves and order only change when you press <b>Save structure</b>.</li></ul>
+    <ul class="admhelp"><li><b>Move</b>: drag a line onto a regiment or onto another line, a regiment onto a corps, or a line onto “New regiment”. On a phone, tap it, then tap where it goes.</li><li><b>Order</b>: drag a corps by its header (◀ ▶), or a regiment onto another in the same corps (▲ ▼).</li><li><b>Rename</b>: ✎ on a line, regiment or corps. Names are saved straight away, even while you have moves waiting.</li><li><b>Edit</b>: ⋯ opens the full line or regiment editor, ⇄ merges a line into another, 🗑 deletes, the EU/NA · AS/OC tag switches region.</li><li>Moves and order only change when you press <b>Save structure</b>.</li></ul>
     <div class="tools"><select id="orgNat" aria-label="Nation"></select><button class="btn pri" id="orgSave" type="button" disabled>Save structure</button><button class="btn" id="orgUndo" type="button" disabled>Undo all</button><span id="orgMsg" class="demo" role="status"></span></div>
-    <div class="orgwrap"><div class="orgcols" id="org"></div></div></div>
+    <div class="orgwrap"><div class="orgcols" id="org"></div></div>
+    <div id="orgGone"></div></div>
     </details>
     <details class="admsec" id="secLines"><summary><h2 class="sub">Lines</h2><span class="admsn" id="linesN"></span><span class="admchev" aria-hidden="true"></span></summary><div class="mvbox">
     <p class="demo">Change a line's name, nation, regiment, corps or type, merge a duplicate into the right line, or delete it. Merging moves all its battles onto the other line. Deleting removes its page; its rows in old battles stay, greyed out. Changes are saved when you press Save changes.</p>
@@ -11694,9 +11796,107 @@ new MutationObserver(() => {
   <p>The leaderboard's W–L counts only this month's battles and starts fresh each month; all-time totals are on each regiment's profile. “Last 2” is the SR change over the last two battles, which is usually the latest Saturday and Sunday.</p>
   <p>The line with the best score per ranker across both armies gets the battle MVP.</p>
 </section>
+<section class="view how legal" id="v-privacy">
+  <div class="pagehead"><h2>Privacy Policy</h2></div>
+  <p class="upd">Last updated: December 28, 2026</p>
+  <h3 class="howh">The short version</h3>
+  <ul>
+   <li>You can use NWL Stats without an account, and without giving us your name or email address.</li>
+   <li>The site keeps the battles people upload: armies, lines, scores, and a scoreboard screenshot or Discord link as proof.</li>
+   <li>There are no ads, no analytics and no tracking cookies. Your settings stay in your own browser.</li>
+   <li>Screenshots you ask the site to read are sent to Google Gemini (or Mistral as a backup) to read the scoreboard.</li>
+  </ul>
+  <h3 class="howh">Who we are</h3>
+  <p>NWL Stats ("NWL Stats", "we", "us" or "our") runs the website nwlstats.com (the "Site"), a community-made stats website for the Roblox game Napoleonic Wars. This policy explains what information we collect, why we collect it, and the choices you have. If you have questions, contact the NWL Stats staff on Discord.</p>
+  <h3 class="howh">Information you send us</h3>
+  <ul>
+   <li><b>Uploaded battles:</b> the date, map, server, region, the two armies and their nations, and each line's name, rankers, score and stars.</li>
+   <li><b>Proof:</b> a scoreboard screenshot or a link to the Discord message with it. A screenshot is shrunk and kept with the battle.</li>
+   <li><b>Optional details:</b> the name you sign an upload with, and a Discord contact so staff can ask you about it.</li>
+   <li><b>Problem reports:</b> the reason, the details you type and an optional name.</li>
+   <li><b>Reactions:</b> the emoji you pick, with a random code made by your browser so one person can't react twice. It holds no name or personal details.</li>
+  </ul>
+  <h3 class="howh">Reading screenshots</h3>
+  <p>When you ask the site to read a scoreboard screenshot, the picture is sent to Google's Gemini service, or to Mistral if Gemini is busy, to read the names and numbers. They process it under their own terms and privacy policies.</p>
+  <h3 class="howh">Information the Site collects</h3>
+  <p>Like any website, our host receives the information your browser sends when you visit ("Log Data"), such as your IP address, browser type, the pages you open and the time of your visit. It is used to deliver the Site and protect it from abuse. We don't use Google Analytics or any other analytics or advertising tools.</p>
+  <p>We don't use cookies. Your settings (language, colour blind mode, region), your lineup, your reaction code and the reports you have sent are kept in your browser's local storage, on your own device. Only the reaction code is ever sent to us, with a reaction.</p>
+  <h3 class="howh">How we use your information</h3>
+  <ul>
+   <li>To show battle results and build the Site's statistics, such as SR, rankings and records.</li>
+   <li>To let staff check uploads and fix mistakes.</li>
+   <li>To stop spam and abuse, and keep the Site secure.</li>
+   <li>To comply with the law.</li>
+  </ul>
+  <h3 class="howh">Public battles</h3>
+  <p>An uploaded battle becomes public once staff approve it, with its lines, scores and screenshot. Server names, senders' names and Discord contacts, reports, and battles still waiting for approval are only seen by staff. Battles that staff reject are deleted, together with their screenshot.</p>
+  <h3 class="howh">Who we share information with</h3>
+  <ul>
+   <li><b>Service providers</b> that run the Site for us: Cloudflare (hosting and database), Google Gemini and Mistral (reading screenshots) and Discord (where staff collect battles posted in the NWL channel).</li>
+   <li><b>YouTube</b> shows video thumbnails on the League page, and plays a video in privacy-enhanced mode only when you press play.</li>
+   <li><b>Authorities,</b> when the law requires it, or to protect the rights and safety of NWL Stats and its users.</li>
+  </ul>
+  <h3 class="howh">How long we keep information</h3>
+  <p>We keep approved battles and their screenshots for as long as the Site needs them for its results and statistics. Rejected battles are deleted. Reports are kept until staff have dealt with them. Log Data is kept by our host only for as long as it is needed to run and protect the Site.</p>
+  <h3 class="howh">Your choices and rights</h3>
+  <ul>
+   <li><b>Remove or correct data:</b> contact the NWL Stats staff on Discord to remove a battle you uploaded, or your name or contact on one, or to correct it.</li>
+   <li><b>Your browser:</b> you can clear everything the Site keeps on your device in your browser's settings.</li>
+   <li><b>Don't share personal details:</b> please don't put your real name, address, phone number or similar in uploads or reports.</li>
+  </ul>
+  <h3 class="howh">Security</h3>
+  <p>We use reasonable measures to protect your information, such as encrypted connections and a password-protected staff area. No method of sending or storing data over the Internet is 100% secure, so we can't guarantee absolute security.</p>
+  <h3 class="howh">Children</h3>
+  <p>The Site doesn't ask for personal information and isn't meant to collect it from children under 13 (or the minimum age in your country). If you are a parent or guardian and think your child has given us personal information, contact the NWL Stats staff on Discord and we will delete it.</p>
+  <h3 class="howh">Changes to this policy</h3>
+  <p>We may update this policy from time to time. When we do, we change the "Last updated" date above.</p>
+  <h3 class="howh">Contact us</h3>
+  <p>Work in progress.</p>
+</section>
+<section class="view how legal" id="v-terms">
+  <div class="pagehead"><h2>Terms of Service</h2></div>
+  <p class="upd">Effective date: December 28, 2026</p>
+  <h3 class="howh">1. Introduction</h3>
+  <p>Welcome to NWL Stats! These Terms of Service ("Terms") govern your use of the website nwlstats.com (the "Site"), run by NWL Stats ("NWL Stats", "we", "us" or "our"). By using the Site, you agree to these Terms. If you don't agree, please don't use the Site.</p>
+  <h3 class="howh">2. Uploaded battles</h3>
+  <p><b>2.1 What you can upload:</b> only real battles, with an honest scoreboard screenshot or a link to the Discord message with it.</p>
+  <p><b>2.2 Checking and moderation:</b> staff check every upload. We may correct an upload, merge or rename lines, or reject or remove it, without notice. Our decision is final.</p>
+  <p><b>2.3 Your rights:</b> by uploading, you give NWL Stats a free, non-exclusive, worldwide permission to store, show, edit and use the battle and its screenshot to run the Site and build its statistics.</p>
+  <h3 class="howh">3. Data and privacy</h3>
+  <p>Our <a href="#privacy">Privacy Policy</a> explains what we collect and the choices you have. It forms part of these Terms.</p>
+  <h3 class="howh">4. SR and rankings</h3>
+  <p>SR is NWL Stats' own unofficial rating, made with an algorithm that is still being tuned. It can change at any time, including for past battles, and says nothing official about any line, regiment or player.</p>
+  <h3 class="howh">5. Intellectual property</h3>
+  <p><b>5.1 Ownership:</b> the Site's design, code and statistics belong to NWL Stats. Line, regiment and nation names belong to their communities. Napoleonic Wars and its assets belong to their developers, and Roblox belongs to Roblox Corporation. Logo assets are used from the Napoleonic Wars Wiki.</p>
+  <p><b>5.2 Infringement:</b> if you believe something on the Site infringes your rights, contact the NWL Stats staff on Discord and we will look at it promptly.</p>
+  <h3 class="howh">6. Prohibited activities</h3>
+  <ul>
+   <li>Uploading fake, spam or joke battles or reports, or anything illegal, infringing, defamatory or harassing.</li>
+   <li>Trying to get into the staff area, break the Site, or load it so heavily that it slows down for others.</li>
+   <li>Copying the Site's data in bulk with automated tools in a way that harms the Site.</li>
+  </ul>
+  <h3 class="howh">7. Limitation of liability</h3>
+  <p><b>7.1 Disclaimer:</b> we provide the Site and its content "as is" and "as available". We don't promise that any information on the Site is accurate, complete or always available.</p>
+  <p><b>7.2 No liability:</b> to the fullest extent the law allows, we aren't liable for any direct, indirect, incidental, consequential or special damages arising from your use of the Site or its content.</p>
+  <h3 class="howh">8. Indemnification</h3>
+  <p>You agree to hold NWL Stats harmless from any claims, losses or costs that arise from your use of the Site, your breaking these Terms, or your infringing someone else's rights.</p>
+  <h3 class="howh">9. Changes to these Terms</h3>
+  <p>We may change these Terms at any time by posting the new version on the Site. Using the Site after a change means you accept the new Terms.</p>
+  <h3 class="howh">10. Termination</h3>
+  <p>We may remove your uploads or block your access to the Site, without notice, if you break these Terms.</p>
+  <h3 class="howh">11. Severability</h3>
+  <p>If any part of these Terms is found to be invalid or unenforceable, the rest stays in force.</p>
+  <h3 class="howh">12. Entire agreement</h3>
+  <p>These Terms, together with the Privacy Policy, are the whole agreement between you and NWL Stats about the Site.</p>
+  <h3 class="howh">13. Napoleonic Wars</h3>
+  <p>NWL Stats is not endorsed by or affiliated with the developers of Napoleonic Wars, and doesn't reflect the views of anyone officially involved with the game. Roblox is a trademark of Roblox Corporation.</p>
+  <h3 class="howh">14. Contact</h3>
+  <p>Work in progress.</p>
+</section>
+
 </main>
 <div class="ytm" id="shm" hidden role="dialog" aria-modal="true" aria-label="Scoreboard screenshot"><button class="ytbg" type="button" data-shclose="1" aria-label="Close screenshot"></button><div class="shbox"><button class="ytx" type="button" data-shclose="1" aria-label="Close screenshot">×</button><img id="shImg" alt="Scoreboard screenshot used for this battle"><a id="shFull" target="_blank" rel="noopener">Open full size ↗</a></div></div>
-<footer><div class="wrap fwrap"><div class="fbrand"><a href="#home" aria-label="NWL Stats home"><img src="img/logo-icon.png" alt="" width="45" height="40"></a><span><a href="#home" class="fttl">© 2026 NWL Stats</a><small>Logo assets used from the <a href="https://napoleonic-wars-rblx.fandom.com/wiki/Napoleonic_Wars_Wiki" target="_blank" rel="noopener" style="white-space:nowrap">Napoleonic Wars Wiki</a></small></span></div><nav class="fnav" aria-label="Footer"><a href="#leaderboard">Leaderboard</a><a href="#battles">Battles</a><a href="#lineup">Lineup Manager</a><a href="#nations">Nations</a><a href="#league">League</a><a href="#upload">Upload battle</a><a href="#how">About</a><a href="#admin" id="fAdmin" hidden>Admin</a></nav></div></footer>
+<footer><div class="wrap fwrap"><a href="#home" class="flogo" aria-label="NWL Stats home"><img src="img/logo-icon.png" alt="" width="45" height="40"></a><p class="fcopy">© 2026 NWL Stats</p><p class="fdis">NWL Stats is not endorsed by or affiliated with the developers of Napoleonic Wars, and doesn't reflect the views of anyone officially involved with the game.</p><p class="fdis">Logo assets used from the <a href="https://napoleonic-wars-rblx.fandom.com/wiki/Napoleonic_Wars_Wiki" target="_blank" rel="noopener">Napoleonic Wars Wiki</a>.</p><nav class="fnav" aria-label="Footer"><a href="#how">About</a><a href="#privacy">Privacy Policy</a><a href="#terms">Terms of Service</a><a href="#admin" id="fAdmin" hidden>Admin</a></nav></div></footer>
 <script src="config.js"></script>
 <datalist id="regList"></datalist><datalist id="corpsList"></datalist><datalist id="natList"></datalist><datalist id="parList"></datalist>
 
@@ -12829,7 +13029,7 @@ new MutationObserver(() => {
     d == null ? '—' : `<span class="${d > 0 ? 'up' : d < 0 ? 'down' : ''}">${d > 0 ? '+' : ''}${d}</span>`;
   const regLink = id =>
     byId[id]?.del
-      ? `<span class="supl">${esc(byId[id].n)}<span class="suptag">Removed</span></span>`
+      ? `<span class="supl">${esc(byId[id].n)}<span class="suptag">Removed</span>${ADMIN && !byId[id].mergedInto ? `<button type="button" class="gonefix" data-gone="${esc(id)}" title="Merge this removed line into another line, or bring it back">Fix</button>` : ''}</span>`
       : byId[id]?.sup || byId[id]?.fus
         ? `<span class="supl">${esc(byId[id].n)}<span class="suptag">${byId[id].fus ? 'Fusilier line' : SUPN[byId[id].sup] || ''}</span></span>`
         : byId[id]
@@ -14123,7 +14323,11 @@ new MutationObserver(() => {
     REP.items = REP.items.filter(x => x.id !== id);
     repRender();
   });
+  /* lines a pending battle makes: new lines that only exist once it is approved */
+  const madeBy = m => new Set([...(m.newIds || []), ...(m.newRegs || []).map(r => r && r.id)].filter(Boolean));
+  const pendMade = id => state.pending.find(p => madeBy(p).has(id) && !state.matches.some(x => madeBy(x).has(id)));
   function mCard(m) {
+    const made = m.status === 'pending' ? madeBy(m) : null;
     const ev = C.D[m.id],
       mv = C.M[m.id],
       rows = pairRows(m);
@@ -14136,7 +14340,7 @@ new MutationObserver(() => {
         .map(l =>
           !l
             ? '<div class="ln ln-empty" aria-hidden="true"></div>'
-            : `<div class="ln${byId[l.reg]?.sup || isFusLine(l) ? ' supr' : ''}"><span class="lnr">${tierChip(C.T[m.id]?.[l.reg])}</span><span class="r" title="${num(l.players)} players${num(l.cap) ? ' of ' + num(l.cap) : ''}">${num(l.players)}</span><span class="lnn"><span class="lni">${lineIcons(l.reg)}</span><span class="lnt">${regLink(l.reg)}${l === mv ? '<span class="mvp">MVP</span>' : ''}${l.type ? `<span class="small">${esc(l.type)}</span>` : ''}</span></span><span class="st">${starEmblem(l.stars, l === mv)}</span><span class="s">${fmt(num(l.score))}</span><span class="d">${v?.reg[l.reg] ? delta(v.reg[l.reg].d) : ''}</span></div>`
+            : `<div class="ln${byId[l.reg]?.sup || isFusLine(l) ? ' supr' : ''}"><span class="lnr">${tierChip(C.T[m.id]?.[l.reg])}</span><span class="r" title="${num(l.players)} players${num(l.cap) ? ' of ' + num(l.cap) : ''}">${num(l.players)}</span><span class="lnn"><span class="lni">${lineIcons(l.reg)}</span><span class="lnt">${regLink(l.reg)}${made?.has(l.reg) ? '<span class="suptag newl" title="This battle makes this line. It only becomes a line when the battle is approved.">New line</span>' : ''}${l === mv ? '<span class="mvp">MVP</span>' : ''}${l.type ? `<span class="small">${esc(l.type)}</span>` : ''}</span></span><span class="st">${starEmblem(l.stars, l === mv)}</span><span class="s">${fmt(num(l.score))}</span><span class="d">${v?.reg[l.reg] ? delta(v.reg[l.reg].d) : ''}</span></div>`
         )
         .join('')}</div>`;
     });
@@ -14404,6 +14608,27 @@ new MutationObserver(() => {
     Nation: '国家',
     Regiment: '团',
     'Discord contact': 'Discord 联系方式',
+    "NWL Stats is not endorsed by or affiliated with the developers of Napoleonic Wars, and doesn't reflect the views of anyone officially involved with the game.": 'NWL Stats 未获得 Napoleonic Wars 开发者的认可，也与其无关，不代表任何官方参与该游戏人员的观点。',
+    'Logo assets used from the ': '徽标素材来自 ',
+    'Privacy Policy': '隐私政策',
+    'Terms of Service': '服务条款',
+    'Pages': '页面',
+    'Lines': '战线',
+    'Last updated December 28, 2026': '最后更新：2026 年 12 月 28 日',
+    'Regiment name': '团名',
+    'Lines in this regiment': '本团的战线',
+    'Merge into another line…': '合并到另一条战线…',
+    'Used for every line of the regiment. Use a square image, ideally 500×500 px.': '用于本团的每条战线。请使用正方形图片，最好 500×500 像素。',
+    'New line': '新战线',
+    'New line, made by this battle · it becomes a line when that battle is approved': '新战线，由这场战斗创建 · 这场战斗通过审核后才会成为战线',
+    Fix: '修复',
+    'Removed lines': '已删除的战线',
+    'Merge into a line…': '合并到战线…',
+    'Merge into a line': '合并到战线',
+    'Bring back': '恢复',
+    'Bring back as a line': '恢复为战线',
+    'Or bring it back': '或者恢复它',
+    'Its battles move to that line, which then gets the SR for them.': '它的战斗会移到那条战线，SR 也算给那条战线。',
     "Only lines at T4 or higher (3,500 SR and up) are listed here. Lower lines still have their own pages: use the search at the top, or their nation's page.":
       '这里只列出 T4 及以上（3,500 SR 及以上）的战线。较低的战线仍有自己的页面：可以用顶部搜索，或在它们的国家页面找到。',
     'Required, or a Discord link in step 3': '必填，或在第 3 步填 Discord 链接',
@@ -14720,6 +14945,11 @@ new MutationObserver(() => {
       BF.region = e.target.value;
       BF.area = '';
       BF.elite = false;
+      BF.nat = '';
+      renderMatches();
+    }
+    if (e.target.id === 'bNatF') {
+      BF.nat = e.target.value;
       renderMatches();
     }
   });
@@ -14752,6 +14982,12 @@ new MutationObserver(() => {
       });
       const ns = Object.keys(nc).sort((a, b) => nc[b] - nc[a] || a.localeCompare(b)),
         as = Object.keys(ac).sort((a, b) => ac[b] - ac[a]);
+      /* nation picker: battles where either army is that nation */
+      if (BF.nat && !nc[BF.nat]) BF.nat = '';
+      if ($('bNatF'))
+        $('bNatF').innerHTML =
+          `<option value="">All nations</option>` +
+          ns.map(n => `<option value="${esc(n)}"${BF.nat === n ? ' selected' : ''}>${esc(n)} (${nc[n]})</option>`).join('');
       $('bChips').innerHTML =
         `<button type="button" class="chip${!BF.nat && !BF.area && !BF.elite ? ' on' : ''}" data-bf="all">All battles<i>${ms.length}</i></button>` +
         (ec
@@ -17262,8 +17498,15 @@ The left army is sides[0] and the right army is sides[1].`;
         const el = $('st' + i + '_' + j);
         if (!el) return;
         const r = findReg(l.name);
-        el.className = 'stat ' + (r ? 'ok' : l.name.trim() ? 'new' : '');
-        if (r) {
+        const pm = r && pendMade(r.id);
+        el.className = 'stat ' + (r && !pm ? 'ok' : l.name.trim() ? 'new' : '');
+        if (pm) {
+          el.textContent =
+            (pm.id === draft.editId
+              ? 'New line, made by this battle'
+              : 'New line from another pending battle (' + bTitle(pm) + ')') +
+            ' · it becomes a line when that battle is approved';
+        } else if (r) {
           el.textContent =
             'Known line' +
             (r.c ? ' · ' + r.c : '') +
@@ -17635,8 +17878,8 @@ The left army is sides[0] and the right army is sides[1].`;
         d = document.createElement('div');
         d.id = 'cfm';
         d.className = 'cfm';
-        document.body.appendChild(d);
       }
+      document.body.appendChild(d); /* last, so it sits above any other open window */
       d.innerHTML = `<div class="cfmbox" role="dialog" aria-modal="true" aria-labelledby="cfmT"><h3 id="cfmT">${esc(title)}</h3>${items.length ? `<ul>${items.map(x => `<li>${x}</li>`).join('')}</ul>` : ''}<p class="demo">${danger ? 'This cannot be undone.' : 'Check this is right. There is no undo after you confirm.'}</p><div class="cfmb"><button class="btn ${danger ? 'dng' : 'pri'}" type="button" data-cfm="1">${esc(ok)}</button><button class="btn" type="button" data-cfm="0">Cancel</button></div></div>`;
       d.hidden = false;
       const k = e => {
@@ -18039,7 +18282,10 @@ The left army is sides[0] and the right army is sides[1].`;
           .map(m => {
             try {
               const t = m.sides.map(tix);
-              return `<details class="pend"${PENDOPEN.has(m.id) ? ' open' : ''} data-pid="${esc(m.id)}"><summary class="pendsum"><span class="pdate">${esc(fmtDate(m.date))}</span><span class="pmap"><b>${esc(bTitle(m))}</b><small>${rgPill(rgOf(m))}${m.srv ? 'Server ' + esc(m.srv) : ''}${m.by ? ' · sent by ' + esc(m.by) : ''}${m.contact ? ' · Discord ' + esc(m.contact) : ''}${shotSrc(m) ? ' · has screenshot' : ''}${okLink(m.link) ? ' · has Discord link' : ''}</small>${m.sent ? `<small class="psent" title="${esc(new Date(m.sent).toLocaleString())}">Sent ${esc(whenTxt(m.sent))} · ${esc(discWhen(m.sent))}</small>` : ''}</span><span class="parm">${esc(m.sides[0].army || 'Left army')}</span><span class="pscore"><b class="${m.win === 0 ? 'w' : ''}">${fmt(t[0])}</b> vs <b class="${m.win === 1 ? 'w' : ''}">${fmt(t[1])}</b></span><span class="parm r">${esc(m.sides[1].army || 'Right army')}</span><span class="pqa"><button class="btn pri" type="button" data-approve="${esc(m.id)}">Approve</button></span><span class="pchev" aria-hidden="true">▾</span></summary>${mCard(m)}<div class="pendpv">${(() => {
+              return `<details class="pend"${PENDOPEN.has(m.id) ? ' open' : ''} data-pid="${esc(m.id)}"><summary class="pendsum"><span class="pdate">${esc(fmtDate(m.date))}</span><span class="pmap"><b>${esc(bTitle(m))}</b><small>${rgPill(rgOf(m))}${m.srv ? 'Server ' + esc(m.srv) : ''}${m.by ? ' · sent by ' + esc(m.by) : ''}${m.contact ? ' · Discord ' + esc(m.contact) : ''}${shotSrc(m) ? ' · has screenshot' : ''}${okLink(m.link) ? ' · has Discord link' : ''}${(() => {
+                const k = [...madeBy(m)].filter(id => m.sides.some(sd => sd.lines.some(l => l.reg === id))).length;
+                return k ? ` · <b class="pnew">${k} new line${k > 1 ? 's' : ''}</b>` : '';
+              })()}</small>${m.sent ? `<small class="psent" title="${esc(new Date(m.sent).toLocaleString())}">Sent ${esc(whenTxt(m.sent))} · ${esc(discWhen(m.sent))}</small>` : ''}</span><span class="parm">${esc(m.sides[0].army || 'Left army')}</span><span class="pscore"><b class="${m.win === 0 ? 'w' : ''}">${fmt(t[0])}</b> vs <b class="${m.win === 1 ? 'w' : ''}">${fmt(t[1])}</b></span><span class="parm r">${esc(m.sides[1].army || 'Right army')}</span><span class="pqa"><button class="btn pri" type="button" data-approve="${esc(m.id)}">Approve</button></span><span class="pchev" aria-hidden="true">▾</span></summary>${mCard(m)}<div class="pendpv">${(() => {
                 try {
                   const R = {};
                   for (const id in C.R) R[id] = { ...C.R[id] };
@@ -18139,7 +18385,7 @@ The left army is sides[0] and the right army is sides[1].`;
           const ls = gs[p],
             r0 = ls.find(z => picSrc(z)) || ls[0],
             rgs = [...new Set(ls.map(lineRg))];
-          return `<div class="gcard"><div class="ghd"><span class="gpic">${regPic(r0, 44)}</span><div class="gid"><input aria-label="Regiment name" data-gren="${esc(p)}" value="${esc(p)}"><small>${flag(r0.nat)}${esc(r0.nat || 'Unknown')}${r0.c ? ' · ' + esc(r0.c) : ''}</small></div><span class="apill">${ls.length} line${ls.length === 1 ? '' : 's'}</span></div>
+          return `<div class="gcard"><div class="ghd"><span class="gpic">${regPic(r0, 44)}</span><div class="gid"><input aria-label="Regiment name" data-gren="${esc(p)}" value="${esc(p)}"><small>${flag(r0.nat)}${esc(r0.nat || 'Unknown')}${r0.c ? ' · ' + esc(r0.c) : ''}</small></div><span class="apill">${ls.length} line${ls.length === 1 ? '' : 's'}</span><button type="button" class="aib" data-red="${esc(p)}" title="Open the regiment editor" aria-label="Edit regiment ${esc(p)}">✎</button></div>
       <div class="glines">${ls
         .slice(0, 5)
         .map(z => `<a class="gln" href="#${z.id}">${regPic(z, 18)}<span>${esc(z.n)}</span></a>`)
@@ -18278,6 +18524,85 @@ The left army is sides[0] and the right army is sides[1].`;
     ORG.sel = null;
     renderOrg();
   };
+  /* Army structure renames are saved at once, even while moves are still waiting for Save structure */
+  const orgNote = t => $('orgMsg') && ($('orgMsg').textContent = t);
+  const orgErr = err =>
+    orgNote(err?.code === 'auth' ? 'Your admin sign-in ran out. Sign in again.' : 'Could not save: ' + (err?.message || err));
+  async function orgRenameLine(id, nm) {
+    const r = byId[id];
+    if (!r || !nm || nm === r.n) return renderOrg();
+    if (ALL.some(z => z !== r && !z.del && norm(z.n) === norm(nm))) {
+      orgNote('Another line already has that name.');
+      return renderOrg();
+    }
+    const old = r.n;
+    r.n = nm;
+    if (ORG.W[id]) ORG.W[id] = { ...ORG.W[id], n: nm };
+    try {
+      await pushLines([r]);
+    } catch (err) {
+      r.n = old;
+      if (ORG.W[id]) ORG.W[id] = { ...ORG.W[id], n: old };
+      orgErr(err);
+      return renderOrg();
+    }
+    relist();
+    save(`${old} renamed to ${nm}`);
+    orgNote(`Saved: ${old} → ${nm}`);
+  }
+  async function orgRenameReg(old, nm) {
+    if (!nm || nm === old) return renderOrg();
+    const saved = ALL.filter(z => !z.del && z.par === old);
+    if (ALL.some(z => !z.del && z.par === nm) || Object.values(ORG.W).some(w => w.par === nm)) {
+      orgNote('Another regiment already has that name. Drag the lines onto it instead.');
+      return renderOrg();
+    }
+    saved.forEach(z => (z.par = nm));
+    for (const id in ORG.W) if (ORG.W[id].par === old) ORG.W[id] = { ...ORG.W[id], par: nm };
+    for (const n in ORG.rorder) for (const c in ORG.rorder[n]) ORG.rorder[n][c] = ORG.rorder[n][c].map(x => (x === old ? nm : x));
+    try {
+      await pushLines(saved);
+    } catch (err) {
+      saved.forEach(z => (z.par = old));
+      for (const id in ORG.W) if (ORG.W[id].par === nm) ORG.W[id] = { ...ORG.W[id], par: old };
+      orgErr(err);
+      return renderOrg();
+    }
+    relist();
+    save(`Regiment renamed to ${nm}`);
+    orgNote(`Saved: ${old} → ${nm}`);
+  }
+  async function orgRenameCorps(old, nm) {
+    const saved = orgLines().filter(z => z.c === old);
+    saved.forEach(z => (z.c = nm));
+    orgLines().forEach(z => {
+      const w = ORG.W[z.id];
+      if (w && w.c === old) ORG.W[z.id] = { ...w, c: nm };
+    });
+    ORG.newCorps.forEach(x => {
+      if (x.c === old) x.c = nm;
+    });
+    const st = ORG.order[ORG.nat];
+    if (st) {
+      const i = st.indexOf(old);
+      if (i >= 0) st[i] = nm;
+    }
+    for (const c in ORG.rorder[ORG.nat] || {})
+      if (c === old) {
+        ORG.rorder[ORG.nat][nm] = ORG.rorder[ORG.nat][c];
+        delete ORG.rorder[ORG.nat][c];
+      }
+    try {
+      await pushLines(saved);
+    } catch (err) {
+      saved.forEach(z => (z.c = old));
+      orgErr(err);
+      return renderOrg();
+    }
+    relist();
+    save(`Corps renamed to ${nm}`);
+    orgNote(`Saved: ${old} → ${nm}`);
+  }
   function renderOrg() {
     const sel = $('orgNat');
     if (!sel) return;
@@ -18294,7 +18619,7 @@ The left army is sides[0] and the right army is sides[1].`;
       corps = orgCorps(ls);
     const dirty = new Set(orgDirty());
     const chip = r =>
-      `<span class="oln${orgGet(r).del ? ' odel' : dirty.has(r.id) ? ' moved' : ''}${ORG.sel?.id === r.id ? ' picked' : ''}" draggable="true" data-odrag="line" data-id="${esc(r.id)}">${regPic(r, 18)}<span>${esc(orgGet(r).n || r.n)}</span><button type="button" class="olren" data-olren="${esc(r.id)}" title="Edit line" aria-label="Edit ${esc(r.n)}">✎</button><button type="button" class="oldel" data-odel="${esc(r.id)}" title="${orgGet(r).del ? 'Keep line' : 'Delete line'}" aria-label="${orgGet(r).del ? 'Keep' : 'Delete'} ${esc(r.n)}">${orgGet(r).del ? '↺' : '🗑'}</button>${(() => {
+      `<span class="oln${orgGet(r).del ? ' odel' : dirty.has(r.id) ? ' moved' : ''}${ORG.sel?.id === r.id ? ' picked' : ''}" draggable="true" data-odrag="line" data-id="${esc(r.id)}">${regPic(r, 18)}<span class="olnm">${esc(orgGet(r).n || r.n)}</span><button type="button" class="olren" data-olnm="${esc(r.id)}" title="Rename (saved straight away)" aria-label="Rename ${esc(r.n)}">✎</button><button type="button" class="olmrg" data-olren="${esc(r.id)}" title="Open the line editor" aria-label="Open the editor for ${esc(r.n)}">⋯</button><button type="button" class="olmrg" data-omerge="${esc(r.id)}" title="Merge into another line" aria-label="Merge ${esc(r.n)} into another line">⇄</button><button type="button" class="oldel" data-odel="${esc(r.id)}" title="${orgGet(r).del ? 'Keep line' : 'Delete line'}" aria-label="${orgGet(r).del ? 'Keep' : 'Delete'} ${esc(r.n)}">${orgGet(r).del ? '↺' : '🗑'}</button>${(() => {
         const g = orgGet(r).rg || lineRg(r);
         return `<button type="button" class="orgb ${g === 'AS/OC' ? 'as' : 'eu'}" data-orgb="${esc(r.id)}" title="Region: ${g} (click to switch)" aria-label="Region ${g}, click to switch">${g === 'AS/OC' ? 'AS/OC' : 'EU/NA'}</button>`;
       })()}</span>`;
@@ -18321,7 +18646,7 @@ The left army is sides[0] and the right army is sides[1].`;
         const RO = orgRegOrder(c, regs);
         return RO.map(
           (p, ri) =>
-            `<div class="oreg${ORG.sel?.par === p && ORG.sel.kind === 'reg' ? ' picked' : ''}" draggable="true" data-odrag="reg" data-par="${esc(p)}" data-odrop="reg" data-c="${esc(c)}"><div class="orh"><span class="grip">⠿</span><span class="orgrn">${esc(p)}</span><i>${regs[p].length}</i><span class="omv"><button type="button" data-ormv="-1" data-c="${esc(c)}" data-par="${esc(p)}" ${ri <= 0 ? 'disabled' : ''} aria-label="Move ${esc(p)} up">▲</button><button type="button" data-ormv="1" data-c="${esc(c)}" data-par="${esc(p)}" ${ri >= RO.length - 1 ? 'disabled' : ''} aria-label="Move ${esc(p)} down">▼</button></span></div><div class="olns">${regs[p].map(chip).join('')}</div></div>`
+            `<div class="oreg${ORG.sel?.par === p && ORG.sel.kind === 'reg' ? ' picked' : ''}" draggable="true" data-odrag="reg" data-par="${esc(p)}" data-odrop="reg" data-c="${esc(c)}"><div class="orh"><span class="grip">⠿</span><span class="orgrn">${esc(p)}</span><i>${regs[p].length}</i><button type="button" class="oren" data-orgrn="${esc(p)}" title="Rename (saved straight away)" aria-label="Rename regiment ${esc(p)}">✎</button>${ALL.some(z => !z.del && z.par === p) ? `<button type="button" class="oren" data-red="${esc(p)}" title="Open the regiment editor" aria-label="Open the editor for ${esc(p)}">⋯</button>` : ''}<span class="omv"><button type="button" data-ormv="-1" data-c="${esc(c)}" data-par="${esc(p)}" ${ri <= 0 ? 'disabled' : ''} aria-label="Move ${esc(p)} up">▲</button><button type="button" data-ormv="1" data-c="${esc(c)}" data-par="${esc(p)}" ${ri >= RO.length - 1 ? 'disabled' : ''} aria-label="Move ${esc(p)} down">▼</button></span></div><div class="olns">${regs[p].map(chip).join('')}</div></div>`
         ).join('');
       })()}
       ${solo.length ? `<div class="osolo"><div class="orh sub">No regiment</div><div class="olns">${solo.map(chip).join('')}</div></div>` : ''}
@@ -18331,6 +18656,21 @@ The left army is sides[0] and the right army is sides[1].`;
       `<div class="onone">${col('')}</div><div class="ocorps">` +
       corps.map(col).join('') +
       `<div class="ocol oadd"><div class="och"><b>New corps</b></div><form class="onc" id="orgNewC"><input name="c" placeholder="Corps name" aria-label="New corps name" autocomplete="off"><button class="btn" type="submit">Add</button></form><p class="demo">An empty corps stays until you save; drag regiments or lines into it.</p></div></div>`;
+    {
+      /* removed lines of this nation that still have battle rows: merge them into a line, or bring them back */
+      const gone = ALL.filter(r => r.del && !r.mergedInto && (canonNat(r.nat) === ORG.nat || !r.nat))
+        .map(r => [r, goneRows(r.id)])
+        .filter(x => x[1])
+        .sort((a, b) => b[1] - a[1] || a[0].n.localeCompare(b[0].n));
+      $('orgGone').innerHTML = gone.length
+        ? `<h3 class="orgsub">Removed lines <i>${gone.length}</i></h3><p class="demo">Deleted lines that are still in battles. Their rows are greyed out and count for nobody. Merge one into the right line to give that line its battles, or bring it back as a line of its own.</p><div class="gonelist">${gone
+            .map(
+              ([r, n]) =>
+                `<div class="goner"><span class="gonen">${esc(r.n)}<small>${n} battle${n > 1 ? 's' : ''}${r.par ? ' · ' + esc(r.par) : ''}${!r.nat ? ' · no nation' : ''}</small></span><button type="button" class="btn" data-gone="${esc(r.id)}">Merge into a line…</button><button type="button" class="btn" data-gonebk="${esc(r.id)}">Bring back</button></div>`
+            )
+            .join('')}</div>`
+        : '';
+    }
     const n = dirty.size;
     $('orgSave').disabled = !n;
     $('orgUndo').disabled = !n && !ORG.newCorps.length;
@@ -18550,6 +18890,63 @@ The left army is sides[0] and the right army is sides[1].`;
   });
   document.addEventListener('click', e => {
     if (!e.target.closest('#org')) return;
+    const ln = e.target.closest('[data-olnm]'),
+      rn = e.target.closest('[data-orgrn]');
+    if (!ln && !rn) return;
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    const host = ln ? ln.closest('.oln') : rn.closest('.orh'),
+      el = host.querySelector(ln ? '.olnm' : '.orgrn'),
+      cur = el.textContent;
+    host.querySelectorAll('button').forEach(b => (b.hidden = true));
+    host.setAttribute('draggable', 'false');
+    host.closest('[draggable]')?.setAttribute('draggable', 'false');
+    el.innerHTML = `<form class="onc olrf"><input value="${esc(cur)}" aria-label="${ln ? 'Line' : 'Regiment'} name"><button class="btn" type="submit">OK</button></form>`;
+    const f = el.querySelector('form'),
+      i = f.querySelector('input');
+    i.focus();
+    i.select();
+    let done = false;
+    const go = () => {
+      if (done) return;
+      done = true;
+      const nm = i.value.trim();
+      if (!nm || nm === cur) return renderOrg();
+      if (ln) orgRenameLine(ln.dataset.olnm, nm);
+      else orgRenameReg(rn.dataset.orgrn, nm);
+    };
+    f.onsubmit = ev => {
+      ev.preventDefault();
+      go();
+    };
+    i.onkeydown = ev => {
+      if (ev.key === 'Escape') {
+        done = true;
+        renderOrg();
+      }
+    };
+    i.onblur = () => setTimeout(go, 120);
+  });
+  document.addEventListener('click', e => {
+    if (!e.target.closest('#org')) return;
+    if (e.target.closest('.olrf')) {
+      e.stopPropagation();
+      return;
+    }
+    const om = e.target.closest('[data-omerge]');
+    if (om) {
+      e.preventDefault();
+      e.stopPropagation();
+      goneOpen(om.dataset.omerge);
+      return;
+    }
+    const rd = e.target.closest('[data-red]');
+    if (rd) {
+      e.preventDefault();
+      e.stopPropagation();
+      redOpen(rd.dataset.red);
+      return;
+    }
     const db = e.target.closest('[data-odel]');
     if (db) {
       e.preventDefault();
@@ -18639,18 +19036,7 @@ The left army is sides[0] and the right army is sides[1].`;
           renderOrg();
           return;
         }
-        orgLines()
-          .filter(r => orgGet(r).c === old)
-          .forEach(r => (ORG.W[r.id] = { ...orgGet(r), c: nm }));
-        ORG.newCorps.forEach(x => {
-          if (x.c === old) x.c = nm;
-        });
-        const st = ORG.order[ORG.nat];
-        if (st) {
-          const i = st.indexOf(old);
-          if (i >= 0) st[i] = nm;
-        }
-        renderOrg();
+        orgRenameCorps(old, nm);
       };
       return;
     }
@@ -18819,7 +19205,7 @@ The left army is sides[0] and the right army is sides[1].`;
      <div class="ledf" data-f="par"><label for="ledP">Regiment</label><div class="ledac"><input id="ledP" value="${esc(r.par || '')}" placeholder="Search regiments…" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="ledPL"><ul id="ledPL" class="ledsug" role="listbox"></ul></div><small class="ledhint" id="ledPH"></small></div>
      <div class="ledf ledsibs"><label>Other lines in this regiment</label><div id="ledSib"></div></div>
     </section>
-    <section class="leddng"><h3>Danger zone</h3><p class="demo">Deleting removes the line from the rankings, nation page and Army structure. Battles it fought in stay, with its name as plain text.</p><button type="button" class="btn dng" id="ledDel">Delete this line</button></section>
+    <section class="leddng"><h3>Danger zone</h3><p class="demo">Merging moves all its battles onto another line and removes this one. Deleting removes the line from the rankings, nation page and Army structure; battles it fought in stay, with its name greyed out.</p><div class="gonefr"><button type="button" class="btn" id="ledMrg">Merge into another line…</button><button type="button" class="btn dng" id="ledDel">Delete this line</button></div></section>
    </form>
    <div class="ledft"><span class="demo" id="ledMsg" role="status"></span><button type="button" class="btn" data-ledclose>Cancel</button><button type="button" class="btn pri" id="ledSave">Save changes</button></div>
   </div>`;
@@ -19028,6 +19414,13 @@ The left army is sides[0] and the right army is sides[1].`;
       ledSync();
       return;
     }
+    if (e.target.id === 'ledMrg') {
+      const id = LED.id;
+      if (ledChanges().length && !(await askConfirm('Close without saving?', ledChanges().map(c => c.t), 'Discard changes'))) return;
+      ledClose();
+      goneOpen(id);
+      return;
+    }
     if (e.target.id === 'ledDel') {
       const r = byId[LED.id];
       const n = state.matches.filter(m => m.sides.some(sd => sd.lines.some(l => l.reg === r.id))).length;
@@ -19134,6 +19527,10 @@ The left army is sides[0] and the right army is sides[1].`;
         ALL.push(r);
         LED.isNew = false;
       }
+      if (ORG.W[r.id]) {
+        const w = ORG.W[r.id];
+        ORG.W[r.id] = { ...w, n: r.n, ...(ch.some(c => c.f === 'par') ? { par: r.par || '' } : {}), ...(ch.some(c => c.f === 'c') ? { c: r.c || '' } : {}) };
+      }
       ledClose();
       relist();
       save(wasNew ? 'Line added' : 'Line saved');
@@ -19146,6 +19543,270 @@ The left army is sides[0] and the right army is sides[1].`;
       return;
     }
     ledSync();
+  });
+  /* ---- admin: regiment editor, the same style as the line editor ---- */
+  const RED = { par: null, file: null, rm: false, newC: false };
+  const redLines = p => ALL.filter(z => !z.del && z.par === p);
+  function redOpen(p) {
+    const ls = redLines(p);
+    if (!ADMIN || !ls.length) return;
+    RED.par = p;
+    RED.file = null;
+    RED.rm = false;
+    RED.newC = false;
+    let d = $('red');
+    if (!d) {
+      d = document.createElement('div');
+      d.id = 'red';
+      d.className = 'ledov';
+      document.body.appendChild(d);
+    }
+    const r0 = ls.find(z => picSrc(z)) || ls[0],
+      nat = canonNat(r0.nat) || 'Unknown',
+      nats = [...new Set([...TEAMS, nat])].sort((a, b) => a.localeCompare(b));
+    const X = ls.map(z => C.R[z.id] || {}),
+      bids = new Set();
+    state.matches.forEach(m => {
+      if (m.sides.some(sd => sd.lines.some(l => ls.some(z => z.id === l.reg)))) bids.add(m.id);
+    });
+    const w = X.reduce((q, x) => q + (x.w || 0), 0),
+      dr = X.reduce((q, x) => q + (x.d || 0), 0),
+      g = X.reduce((q, x) => q + (x.g || 0), 0),
+      ranked = ls.filter(z => C.R[z.id]?.placed && !z.fus && !z.sup),
+      best = ranked.length ? Math.max(...ranked.map(z => C.R[z.id].sr)) : null,
+      avg = ranked.length ? Math.round(ranked.reduce((q, z) => q + C.R[z.id].sr, 0) / ranked.length) : null;
+    d.innerHTML = `<div class="ledbox" role="dialog" aria-modal="true" aria-labelledby="redT">
+   <div class="ledhd"><div class="ledpic" id="redPic"></div><div class="ledid"><div class="ledtags" id="redTags"></div><h2 id="redT"></h2><small id="redSub"></small></div><div class="ledsr"><b>${best ?? '—'}</b><small>best SR</small></div><button type="button" class="ledx" data-redclose aria-label="Close">×</button></div>
+   <div class="ledstats">${[
+     ['Lines', ls.length],
+     ['Battles', bids.size],
+     ['Win rate', g ? winPct(w, dr, g) + '%' : '—'],
+     ['Average SR', avg ?? '—'],
+     ['Ranked lines', ranked.length],
+     ['MVP', X.reduce((q, x) => q + (x.mvp || 0), 0)]
+   ]
+     .map(([a, b]) => `<div><small>${a}</small><b>${b}</b></div>`)
+     .join('')}</div>
+   <form class="ledbody" id="redF" autocomplete="off">
+    <section><h3>Profile</h3>
+     <div class="ledf" data-f="n"><label for="redN">Regiment name</label><input id="redN" name="n" value="${esc(p)}" required></div>
+     <div class="ledf" data-f="aka"><label for="redA">Other names</label><input id="redA" name="aka" value="${esc(parAka(p).join(', '))}" placeholder="Other names people use for this regiment"><small class="ledhint">Hidden from visitors. Search and the upload autocorrect use them. Separate with commas.</small></div>
+     <div class="ledf" data-f="pic"><label>Logo</label><div class="ledlogo"><label class="btn" for="redFile">Upload logo</label><input id="redFile" type="file" accept="image/*" hidden><button type="button" class="btn" id="redRm">Remove logo</button></div><small class="ledhint">Used for every line of the regiment. Use a square image, ideally 500×500 px.</small></div>
+    </section>
+    <section><h3>Army</h3>
+     <div class="ledf" data-f="nat"><label for="redNat">Nation</label><select id="redNat" name="nat">${nats.map(n => `<option ${n === nat ? 'selected' : ''}>${esc(n)}</option>`).join('')}</select></div>
+     <div class="ledf" data-f="c"><label for="redC">Corps</label><select id="redC" name="c"></select><input id="redCn" class="ledcn" placeholder="New corps name" aria-label="New corps name" hidden></div>
+     <div class="ledf ledsibs"><label>Lines in this regiment</label><div id="redLs">${ls
+       .map(
+         z =>
+           `<span class="ledsib redln">${regPic(z, 20)}<span>${esc(z.n)}</span><small>${C.R[z.id]?.placed && !z.fus && !z.sup ? C.R[z.id].sr + ' SR' : esc(kName(kindOf(z)))}</small><button type="button" class="aib" data-redled="${esc(z.id)}" title="Open the line editor" aria-label="Edit ${esc(z.n)}">✎</button><button type="button" class="aib" data-redmrg="${esc(z.id)}" title="Merge into another line" aria-label="Merge ${esc(z.n)}">⇄</button></span>`
+       )
+       .join('')}</div></div>
+    </section>
+    <section class="leddng"><h3>Danger zone</h3><p class="demo">Splitting keeps every line but takes them out of the regiment. Deleting removes the regiment and all its lines; their battles stay, greyed out.</p><div class="gonefr"><button type="button" class="btn" data-gsplit="${esc(p)}">Split up</button><button type="button" class="btn dng" data-gdel="${esc(p)}">Delete with lines</button></div></section>
+   </form>
+   <div class="ledft"><span class="demo" id="redMsg" role="status"></span><button type="button" class="btn" data-redclose>Cancel</button><button type="button" class="btn pri" id="redSave">Save changes</button></div>
+  </div>`;
+    d.hidden = false;
+    document.body.classList.add('ledlock');
+    redCorpsOpts(r0.c || '');
+    redSync();
+    $('redN').focus();
+  }
+  function redCorpsOpts(cur) {
+    const nat = canonNat($('redNat').value) || 'Unknown',
+      cs = [...new Set(ALL.filter(z => !z.del && canonNat(z.nat) === nat && z.c).map(z => z.c))];
+    if (cur && !cs.includes(cur)) cs.push(cur);
+    cs.sort((a, b) => corpsRank(a) - corpsRank(b) || a.localeCompare(b));
+    $('redC').innerHTML =
+      `<option value="">No corps</option>` +
+      cs.map(c => `<option ${c === cur && !RED.newC ? 'selected' : ''}>${esc(c)}</option>`).join('') +
+      `<option value="__new" ${RED.newC ? 'selected' : ''}>＋ New corps…</option>`;
+    $('redCn').hidden = !RED.newC;
+  }
+  const redVal = () => ({
+    n: $('redN').value.trim(),
+    aka: akaList($('redA').value),
+    nat: canonNat($('redNat').value) || 'Unknown',
+    c: RED.newC ? $('redCn').value.trim() : $('redC').value
+  });
+  function redChanges() {
+    const ls = redLines(RED.par),
+      r0 = ls.find(z => picSrc(z)) || ls[0],
+      v = redVal(),
+      out = [];
+    if (!r0) return out;
+    const oc = [...new Set(ls.map(z => z.c || ''))];
+    if (v.n && v.n !== RED.par) out.push({ f: 'n', t: chg('Regiment name', RED.par, v.n) });
+    if (v.aka.join(', ') !== parAka(RED.par).join(', '))
+      out.push({ f: 'aka', t: chg('Other names', parAka(RED.par).join(', '), v.aka.join(', ')) });
+    if (ls.some(z => (canonNat(z.nat) || 'Unknown') !== v.nat)) out.push({ f: 'nat', t: chg('Nation', r0.nat, v.nat) });
+    if (oc.length > 1 || oc[0] !== v.c) out.push({ f: 'c', t: chg('Corps', oc.join(' / '), v.c) });
+    if (RED.file) out.push({ f: 'pic', t: `<b>Logo:</b> replaced with ${esc(RED.file.name)}` });
+    else if (RED.rm) out.push({ f: 'pic', t: '<b>Logo:</b> removed' });
+    return out;
+  }
+  function redSync() {
+    const ls = redLines(RED.par),
+      r0 = ls.find(z => picSrc(z)) || ls[0];
+    if (!r0) return;
+    const v = redVal();
+    const pic = RED.file ? URL.createObjectURL(RED.file) : RED.rm ? '' : picSrc(r0);
+    $('redPic').innerHTML = pic
+      ? `<img src="${pic}" alt="" width="96" height="96">`
+      : `<span>${esc((v.n || '?').slice(0, 1))}</span>`;
+    $('redT').textContent = v.n || 'Unnamed regiment';
+    $('redTags').innerHTML = `${flag(v.nat)}<span>${esc(v.nat)}</span><span class="ledk">Regiment</span>`;
+    $('redSub').textContent = `${v.c || 'No corps'} · ${ls.length} line${ls.length === 1 ? '' : 's'}`;
+    const ch = redChanges();
+    document.querySelectorAll('#redF .ledf[data-f]').forEach(el => el.classList.toggle('chg', ch.some(c => c.f === el.dataset.f)));
+    $('redSave').disabled = !ch.length;
+    $('redSave').textContent = ch.length ? `Save changes (${ch.length})` : 'Save changes';
+    $('redRm').disabled = !ls.some(z => picSrc(z)) && !RED.file;
+  }
+  const redClose = () => {
+    const d = $('red');
+    if (d) d.hidden = true;
+    if (!$('led') || $('led').hidden) document.body.classList.remove('ledlock');
+    RED.par = null;
+  };
+  async function redSave() {
+    const old = RED.par,
+      ls = redLines(old),
+      v = redVal(),
+      ch = redChanges(),
+      msg = $('redMsg');
+    if (!ch.length) return;
+    if (!v.n) {
+      msg.textContent = 'The name cannot be empty.';
+      return;
+    }
+    if (v.n !== old && ALL.some(z => !z.del && z.par === v.n)) {
+      msg.textContent = 'Another regiment already has that name.';
+      return;
+    }
+    if (RED.newC && !v.c) {
+      msg.textContent = 'Type a name for the new corps.';
+      return;
+    }
+    if (!(await askConfirm('Save these changes?', [...ch.map(c => c.t), ...(ls.length > 1 ? [`Applies to all ${ls.length} lines of this regiment.`] : [])])))
+      return;
+    let pic = null;
+    if (RED.file) {
+      msg.textContent = 'Uploading logo…';
+      try {
+        pic = API ? await logoData(RED.file) : (await (await window.claude?.use?.('assets')).upload(await shrinkLogo(RED.file))).id;
+      } catch (err) {
+        msg.textContent = String(err?.message || 'Could not upload the logo');
+        return;
+      }
+    }
+    const before = ls.map(z => JSON.stringify(z));
+    ls.forEach(z => {
+      z.par = v.n;
+      z.nat = v.nat;
+      if (v.c) z.c = v.c;
+      else delete z.c;
+      if (v.aka.length) z.gaka = v.aka;
+      else delete z.gaka;
+      if (pic) z.pic = pic;
+      if (RED.rm && !pic) {
+        delete z.pic;
+        delete z.im;
+        delete z.imFrom;
+      }
+    });
+    msg.textContent = 'Saving…';
+    try {
+      await pushLines(ls);
+    } catch (err) {
+      ls.forEach((z, i) => {
+        Object.keys(z).forEach(k => delete z[k]);
+        Object.assign(z, JSON.parse(before[i]));
+      });
+      msg.textContent = err?.code === 'auth' ? 'Your admin sign-in ran out. Sign in again.' : 'Could not save: ' + (err?.message || err);
+      return;
+    }
+    /* keep moves that are still waiting in Army structure in step */
+    for (const id in ORG.W)
+      if (ORG.W[id].par === old) ORG.W[id] = { ...ORG.W[id], par: v.n, ...(ch.some(c => c.f === 'c') ? { c: v.c } : {}) };
+    for (const n in ORG.rorder) for (const c in ORG.rorder[n]) ORG.rorder[n][c] = ORG.rorder[n][c].map(x => (x === old ? v.n : x));
+    redClose();
+    relist();
+    save('Regiment saved');
+  }
+  document.addEventListener('click', async e => {
+    const ob = e.target.closest('[data-red]');
+    if (ob && !e.target.closest('#org')) {
+      e.preventDefault();
+      redOpen(ob.dataset.red);
+      return;
+    }
+    if (!RED.par || !e.target.closest('#red')) return;
+    if (e.target.closest('[data-redclose]') || e.target.id === 'red') {
+      if (redChanges().length && !(await askConfirm('Close without saving?', redChanges().map(c => c.t), 'Discard changes'))) return;
+      redClose();
+      return;
+    }
+    const le = e.target.closest('[data-redled]'),
+      lm = e.target.closest('[data-redmrg]');
+    if (le || lm) {
+      if (redChanges().length && !(await askConfirm('Close without saving?', redChanges().map(c => c.t), 'Discard changes'))) return;
+      redClose();
+      if (le) ledOpen(le.dataset.redled);
+      else goneOpen(lm.dataset.redmrg);
+      return;
+    }
+    const gs = e.target.closest('[data-gsplit],[data-gdel]');
+    if (gs) {
+      const g = RED.par,
+        n = redLines(g).length,
+        del = !!gs.dataset.gdel;
+      if (
+        !(await askConfirm(
+          del ? 'Delete this regiment?' : 'Split up this regiment?',
+          [
+            del
+              ? `<b>${esc(g)}</b> and all ${n} of its lines are removed from the site. Their battles stay.`
+              : `<b>${esc(g)}</b>: its ${n} lines become separate regiments.`
+          ],
+          del ? 'Delete regiment' : 'Split up',
+          true
+        ))
+      )
+        return;
+      redClose();
+      admGroup(g, del ? 'del' : 'split');
+      return;
+    }
+    if (e.target.id === 'redRm') {
+      RED.file = null;
+      RED.rm = true;
+      $('redFile').value = '';
+      redSync();
+      return;
+    }
+    if (e.target.id === 'redSave') redSave();
+  });
+  document.addEventListener('change', e => {
+    if (!RED.par) return;
+    if (e.target.id === 'redFile' && e.target.files[0]) {
+      RED.file = e.target.files[0];
+      RED.rm = false;
+      redSync();
+    } else if (e.target.id === 'redC') {
+      RED.newC = e.target.value === '__new';
+      $('redCn').hidden = !RED.newC;
+      if (RED.newC) $('redCn').focus();
+      redSync();
+    } else if (e.target.id === 'redNat') {
+      RED.newC = false;
+      redCorpsOpts('');
+      redSync();
+    }
+  });
+  document.addEventListener('input', e => {
+    if (RED.par && e.target.closest('#redF')) redSync();
   });
   document.addEventListener('focusin', e => {
     if (LED.id && e.target.id === 'ledP') ledRegSug();
@@ -19889,6 +20550,101 @@ The left army is sides[0] and the right army is sides[1].`;
   async function pushLines(list) {
     if (API && list.length) await apiPost({ action: 'lines', lines: list });
   }
+  /* removed lines: how many battle rows they still have, and fixing them */
+  function goneRows(id) {
+    let n = 0;
+    state.matches.concat(state.pending).forEach(m => {
+      if (m.sides.some(sd => sd.lines.some(l => l.reg === id))) n++;
+    });
+    return n;
+  }
+  function goneOpen(id) {
+    const r = byId[id];
+    if (!r || !ADMIN || r.mergedInto) return;
+    const live = !r.del;
+    let d = $('goneDlg');
+    if (!d) {
+      d = document.createElement('div');
+      d.id = 'goneDlg';
+      d.className = 'cfm';
+      document.body.appendChild(d);
+    }
+    const n = goneRows(id),
+      twin = live ? null : findReg(r.n);
+    d.innerHTML = `<div class="cfmbox" role="dialog" aria-modal="true" aria-labelledby="goneT"><h3 id="goneT">${live ? 'Merge ' : ''}${esc(r.n)}</h3><p class="demo">${live ? `It is in ${n} battle${n === 1 ? '' : 's'}. Merging moves them all onto the line you pick, and removes ${esc(r.n)}. Use this for a duplicate or a renamed line.` : `This line was deleted. It is still in ${n} battle${n === 1 ? '' : 's'}, greyed out and counting for nobody.`}</p>
+      <form id="goneMf" class="gonef"><label for="goneTo"><b>Merge into a line</b><small>Its battles move to that line, which then gets the SR for them.</small></label><div class="gonefr"><input id="goneTo" list="regList" autocomplete="off" placeholder="Pick a line…" value="${twin ? esc(twin.n) : ''}"><button class="btn pri" type="submit">Merge</button></div></form>
+      ${live ? '' : `<div class="gonef"><b>Or bring it back</b><small>It becomes a line again${r.par ? ' in ' + esc(r.par) : ''}, with its own page and its battles.${twin ? ` A line called “${esc(twin.n)}” already exists, so merging is probably what you want.` : ''}</small><div class="gonefr"><button class="btn" type="button" data-gonebk="${esc(id)}">Bring back as a line</button></div></div>`}
+      <p class="demo" id="goneMsg" role="status"></p><div class="cfmb"><button class="btn" type="button" data-goneclose="1">Close</button></div></div>`;
+    d.hidden = false;
+    const close = () => {
+      d.hidden = true;
+      removeEventListener('keydown', key);
+    };
+    const key = e => e.key === 'Escape' && close();
+    addEventListener('keydown', key);
+    d.onclick = e => {
+      if (e.target === d || e.target.closest('[data-goneclose]')) close();
+    };
+    $('goneMf').onsubmit = async e => {
+      e.preventDefault();
+      const to = findReg($('goneTo').value);
+      if (!to || to.id === id) {
+        $('goneMsg').textContent = 'Pick a line from the list.';
+        return;
+      }
+      if (!(await askConfirm(`Merge into ${to.n}?`, [`<b>${esc(r.n)}</b> → <b>${esc(to.n)}</b>: ${n} battle${n === 1 ? '' : 's'} move over.`], 'Merge', true))) return;
+      $('goneMsg').textContent = 'Merging…';
+      try {
+        await goneMerge(id, to);
+        close();
+      } catch (err) {
+        $('goneMsg').textContent = err?.code === 'auth' ? 'Your admin sign-in ran out. Sign in again.' : 'Could not merge: ' + (err?.message || err);
+      }
+    };
+    setTimeout(() => $('goneTo')?.focus(), 30);
+  }
+  async function goneMerge(id, to) {
+    const from = byId[id];
+    if (API) await apiPost({ action: 'merge', from: id, to: to.id });
+    state.matches.concat(state.pending).forEach(m =>
+      m.sides.forEach(s =>
+        s.lines.forEach(l => {
+          if (l.reg === id) l.reg = to.id;
+        })
+      )
+    );
+    from.del = 1;
+    from.mergedInto = to.id;
+    await pushLines([from]);
+    delete ORG.W[id];
+    relist();
+    save(`${from.n} merged into ${to.n}`);
+  }
+  async function goneBack(id) {
+    const r = byId[id];
+    if (!r || !r.del) return;
+    if (!(await askConfirm(`Bring back ${r.n}?`, [`It becomes a line again${r.par ? ' in <b>' + esc(r.par) + '</b>' : ''}, with its own page and its battles.`], 'Bring back')))
+      return;
+    delete r.del;
+    try {
+      await pushLines([r]);
+    } catch (err) {
+      r.del = 1;
+      note(err?.code === 'auth' ? 'Your admin sign-in ran out. Sign in again.' : 'Could not bring it back: ' + (err?.message || err));
+      return;
+    }
+    $('goneDlg') && ($('goneDlg').hidden = true);
+    relist();
+    save(`${r.n} is a line again`);
+  }
+  document.addEventListener('click', e => {
+    const g = e.target.closest('[data-gone],[data-gonebk]');
+    if (!g || !ADMIN) return;
+    e.preventDefault();
+    e.stopPropagation();
+    if (g.dataset.gonebk) goneBack(g.dataset.gonebk);
+    else goneOpen(g.dataset.gone);
+  }, true);
   async function admSaveAll() {
     const msg = $('admMsg');
     {
@@ -20925,7 +21681,9 @@ The left army is sides[0] and the right army is sides[1].`;
     'upload',
     'admin',
     'how',
-    'settings'
+    'settings',
+    'privacy',
+    'terms'
   ];
   /* Cloudflare: battles, profiles, regiments and nations get clean addresses (?b= ?l= ?g= ?n=) that show a Discord preview */
   const QKEYS = [
@@ -20945,7 +21703,9 @@ The left army is sides[0] and the right army is sides[1].`;
     'upload',
     'admin',
     'how',
-    'settings'
+    'settings',
+    'privacy',
+    'terms'
   ];
   function curHash() {
     if (location.hash.length > 1) return location.hash.slice(1);
@@ -20993,7 +21753,9 @@ The left army is sides[0] and the right army is sides[1].`;
     admin: 'Admin',
     how: 'About',
     about: 'About',
-    settings: 'Settings'
+    settings: 'Settings',
+    privacy: 'Privacy Policy',
+    terms: 'Terms of Service'
   };
   function setTitle(h) {
     let t = '';

@@ -1,7 +1,15 @@
 /* NWL Stats on Cloudflare Workers: the data API, link previews, and every other file served as-is. */
 import * as API from './functions/api/index.js';
 import { pollAndRecord, inWindow } from './server/discord.js';
-import { battlePreview, linePreview, nationPreview, regimentPreview, sitePreview } from './server/preview.js';
+import {
+  battlePreview,
+  linePreview,
+  nationPreview,
+  regimentPreview,
+  sitePreview,
+  sitemapXml,
+  robotsTxt
+} from './server/preview.js';
 
 export default {
   async fetch(request, env) {
@@ -12,12 +20,15 @@ export default {
       ];
       return handler ? handler({ request, env }) : new Response('Method not allowed', { status: 405 });
     }
+    /* for search engines */
+    if (path === '/sitemap.xml') return sitemapXml({ request, env });
+    if (path === '/robots.txt') return robotsTxt({ request });
     /* the home page and every page address (/profile/…, /battle/…, /regiment/…, /nation/…) get the site with that page's preview tags */
     if (
       (path === '/' ||
         path === '/index.html' ||
         /^\/(profile|battle|regiment|nation)\/[^/]/.test(path) ||
-        /^\/(leaderboard|battles|lineup|nations|league|upload|admin|how|about|settings)\/?$/.test(path)) &&
+        /^\/(leaderboard|battles|lineup|nations|league|upload|admin|how|about|settings|privacy|terms)\/?$/.test(path)) &&
       (request.method === 'GET' || request.method === 'HEAD')
     )
       return sitePreview({ request, env });

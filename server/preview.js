@@ -216,6 +216,8 @@ export async function sitePreview({ request, env }) {
     upload: ['Upload a battle', 'Send in an end-of-battle scoreboard.'],
     how: ['About', 'What NWL Stats is and how SR is won and lost.'],
     settings: ['Settings', 'Language and other options for NWL Stats.'],
+    privacy: ['Privacy Policy', 'What NWL Stats keeps and why.'],
+    terms: ['Terms of Service', 'The rules for using NWL Stats.'],
     about: ['About', 'What NWL Stats is and how SR is won and lost.'],
     admin: ['Admin', 'Staff tools for NWL Stats.']
   };
@@ -267,3 +269,54 @@ export const regimentPreview = ({ request, env, params }) =>
   shortLink(request, env, 'g', String(params.slug || ''));
 export const nationPreview = ({ request, env, params }) =>
   shortLink(request, env, 'n', String(params.slug || ''));
+
+/* ---------- for search engines: /sitemap.xml lists every public page, /robots.txt points to it ---------- */
+
+const SECTIONS = ['leaderboard', 'battles', 'lineup', 'nations', 'league', 'upload', 'about', 'privacy', 'terms'];
+const xmlEsc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+export async function sitemapXml({ request, env }) {
+  const origin = new URL(request.url).origin;
+  const urls = [{ loc: '/', pri: '1.0' }, ...SECTIONS.map(s => ({ loc: '/' + s, pri: '0.8' }))];
+  try {
+    if (env.DB) await ensure(env.DB);
+    const snap = await snapshot(env);
+    /* line profiles (fusilier lines have no page of their own) */
+    for (const [id, x] of Object.entries(snap.lines || {})) {
+      if (!x || x.fus) continue;
+      const s = urlSlug(x.n);
+      urls.push({ loc: `/profile/${encodeURIComponent(id)}${s ? '/' + s : ''}`, pri: '0.6' });
+    }
+    for (const slug of Object.keys(snap.regs || {})) urls.push({ loc: `/regiment/${encodeURIComponent(slug)}`, pri: '0.6' });
+    for (const slug of Object.keys(snap.nations || {})) urls.push({ loc: `/nation/${encodeURIComponent(slug)}`, pri: '0.6' });
+    /* approved battles, with the day they were fought */
+    if (env.DB) {
+      const { results } = await env.DB.prepare(`SELECT id, date FROM battles WHERE status != 'pending' ORDER BY date DESC LIMIT 40000`).all();
+      for (const r of results || [])
+        urls.push({
+          loc: `/battle/${encodeURIComponent(r.id)}`,
+          pri: '0.4',
+          mod: /^\d{4}-\d{2}-\d{2}$/.test(String(r.date || '')) ? r.date : ''
+        });
+    }
+  } catch (e) {}
+  const body =
+    '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+    urls
+      .map(
+        u =>
+          `  <url><loc>${xmlEsc(origin + u.loc)}</loc>${u.mod ? `<lastmod>${u.mod}</lastmod>` : ''}<priority>${u.pri}</priority></url>`
+      )
+      .join('\n') +
+    '\n</urlset>\n';
+  return new Response(body, {
+    headers: { 'content-type': 'application/xml; charset=utf-8', 'cache-control': 'public, max-age=3600' }
+  });
+}
+
+export function robotsTxt({ request }) {
+  const origin = new URL(request.url).origin;
+  return new Response(`User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /api\n\nSitemap: ${origin}/sitemap.xml\n`, {
+    headers: { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'public, max-age=86400' }
+  });
+}
