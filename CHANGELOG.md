@@ -44,7 +44,7 @@
   - ⇄ on a line merges it into another line (its battles move over). The line editor also has "Merge into another line…".
 - **Regiment editor**, in the same style as the line editor: name, other names, logo, nation and corps for the whole regiment, its stats (lines, battles, win rate, average and best SR), its lines with ✎ and ⇄ for each, and Split up / Delete with lines. It also opens from ✎ in the Admin Regiments list.
 - A confirm box now always opens above any other open window.
-- **New lines in pending battles are marked:** the pending list says how many new lines a battle makes, each new line has a green **New line** tag in the battle, and the edit form says "New line, made by this battle" instead of "Known line". Before, a line made by a pending battle was shown as a known line, which was misleading.
+- **New lines in pending battles are marked:** the pending list says how many new lines a battle makes, each new line has a small green **NEW** under its flag in the battle (beside the pictures on phones), and the edit form says "New line, made by this battle" instead of "Known line". Before, a line made by a pending battle was shown as a known line, which was misleading.
 - **Fixing removed lines:** a deleted line that is still in battles can now be merged into another line (its battles and their SR move over) or brought back as a line. This works from a **Fix** button next to its grey "Removed" tag in any battle (admins only), or from the new **Removed lines** list under Army structure, for the nation picked there.
 - The ETRB tier picker is gone from the line editor. Every line keeps its stored tier; the original T1 and T2 lines are listed in `ETRB-TIERS.md`.
 - "SR preview" is now called **Confidence**.
@@ -70,4 +70,4 @@
 - **Upload battle now needs proof:** the scoreboard screenshot, or a link to the Discord message with it. Without either, the form says what is missing and does not send. The server checks this too, so it cannot be skipped. Battles approved from the Discord inbox and edits to saved battles don't need it.
 - Screenshots sent in on the site are now **kept with the battle** (shrunk to 1600 px wide, usually 100–300 KB) in a new `shots` table in the database. The table is made by itself the first time it's needed; there is nothing to set up. "View scoreboard" on the battle opens it, and deleting or rejecting the battle deletes its screenshot too.
 - Pending battles on the Admin page say "has screenshot" and/or "has Discord link".
-
+- Tags under a line's name (Fusilier line, MVP, type) now sit side by side in one row, so two tags never cover each other.

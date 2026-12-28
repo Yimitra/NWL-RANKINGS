@@ -3630,6 +3630,39 @@ html.zh * {
 .mc .ln .lni:empty {
   display: none;
 }
+/* a line made by a pending battle: NEW under its flag */
+.mc .ln .lni {
+  position: relative;
+}
+.mc .ln .lni .lnnew {
+  position: absolute;
+  top: calc(100% + 3px);
+  left: 0;
+  width: 26px;
+  box-sizing: border-box;
+  text-align: center;
+  font: 700 8.5px/1.45 Archivo, sans-serif;
+  letter-spacing: 0.04em;
+  color: var(--green);
+  border: 1px solid rgb(63 179 122 / 0.6);
+  border-radius: 3px;
+  background: rgb(63 179 122 / 0.1);
+}
+@media (min-width: 641px) {
+  .mc .sdr .ln .lni .lnnew {
+    left: auto;
+    right: 0;
+  }
+}
+@media (max-width: 640px) {
+  /* phones: the pictures sit above the name, so NEW goes beside them */
+  .mc .ln .lni .lnnew {
+    position: static;
+    width: auto;
+    padding: 1px 6px;
+    font-size: 10px;
+  }
+}
 .mc .ln .lni img {
   vertical-align: middle;
 }
@@ -3643,6 +3676,7 @@ html.zh * {
 .mc .ln .lni > * {
   margin: 0 !important;
 }
+.mc .ln .lnt .lntags,
 .mc .ln .lnt .suptag,
 .mc .ln .lnt .mvp,
 .mc .ln .lnt > .small {
@@ -3657,6 +3691,26 @@ html.zh * {
 }
 .mc .ln .lnt .supl {
   display: block;
+}
+.mc .ln .lnt .lntags {
+  display: flex !important;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.mc .sdr .ln .lnt .lntags {
+  justify-content: flex-end;
+}
+@media (max-width: 640px) {
+  .mc .sdr .ln .lnt .lntags {
+    justify-content: flex-start;
+  }
+}
+.mc .ln .lnt .lntags.lntags.lntags > :is(.suptag, .mvp, .small) {
+  position: static !important;
+  display: inline-block !important;
+  margin: 0 !important;
+  vertical-align: 0;
 }
 .mc .sides.gl0 {
   background: radial-gradient(
@@ -4180,6 +4234,7 @@ html.zh * {
   .mc .ln > .st {
     display: none;
   }
+  .mc .ln .lnt .lntags,
   .mc .ln .lnt .suptag,
   .mc .ln .lnt .mvp,
   .mc .ln .lnt > .small {
@@ -4188,6 +4243,7 @@ html.zh * {
     margin-top: 5px !important;
   }
 }
+.mc .ln .lnt .lntags,
 .mc .ln .lnt .suptag,
 .mc .ln .lnt .mvp,
 .mc .ln .lnt > .small {
@@ -4282,7 +4338,7 @@ html.zh * {
   }
 }
 @media (min-width: 641px) {
-  .mc .ln > .lnn:has(.suptag, .mvp, .lnt > .small) {
+  .mc .ln > .lnn:has(.lntags, .lnnew, .suptag, .mvp, .lnt > .small) {
     padding-top: 30px;
     padding-bottom: 30px;
   }
@@ -4382,6 +4438,7 @@ html.zh * {
   .mc .sdr .ln .lnt {
     text-align: right;
   }
+  .mc .sdr .ln .lnt .lntags,
   .mc .sdr .ln .lnt .suptag,
   .mc .sdr .ln .lnt .mvp,
   .mc .sdr .ln .lnt > .small {
@@ -4517,12 +4574,13 @@ html.zh * {
     padding: 1px 5px;
     line-height: 1.3;
   }
+  .mrow[open] .mc .ln .lnt .lntags,
   .mrow[open] .mc .ln .lnt .suptag,
   .mrow[open] .mc .ln .lnt .mvp,
   .mrow[open] .mc .ln .lnt > .small {
     margin-top: 2px !important;
   }
-  .mrow[open] .mc .ln > .lnn:has(.suptag, .mvp, .lnt > .small) {
+  .mrow[open] .mc .ln > .lnn:has(.lntags, .lnnew, .suptag, .mvp, .lnt > .small) {
     padding-top: 18px;
     padding-bottom: 18px;
   }
@@ -14340,7 +14398,14 @@ new MutationObserver(() => {
         .map(l =>
           !l
             ? '<div class="ln ln-empty" aria-hidden="true"></div>'
-            : `<div class="ln${byId[l.reg]?.sup || isFusLine(l) ? ' supr' : ''}"><span class="lnr">${tierChip(C.T[m.id]?.[l.reg])}</span><span class="r" title="${num(l.players)} players${num(l.cap) ? ' of ' + num(l.cap) : ''}">${num(l.players)}</span><span class="lnn"><span class="lni">${lineIcons(l.reg)}</span><span class="lnt">${regLink(l.reg)}${made?.has(l.reg) ? '<span class="suptag newl" title="This battle makes this line. It only becomes a line when the battle is approved.">New line</span>' : ''}${l === mv ? '<span class="mvp">MVP</span>' : ''}${l.type ? `<span class="small">${esc(l.type)}</span>` : ''}</span></span><span class="st">${starEmblem(l.stars, l === mv)}</span><span class="s">${fmt(num(l.score))}</span><span class="d">${v?.reg[l.reg] ? delta(v.reg[l.reg].d) : ''}</span></div>`
+            : `<div class="ln${byId[l.reg]?.sup || isFusLine(l) ? ' supr' : ''}"><span class="lnr">${tierChip(C.T[m.id]?.[l.reg])}</span><span class="r" title="${num(l.players)} players${num(l.cap) ? ' of ' + num(l.cap) : ''}">${num(l.players)}</span><span class="lnn"><span class="lni">${lineIcons(l.reg)}${made?.has(l.reg) ? `<span class="lnnew" title="This battle makes this line. It only becomes a line when the battle is approved.">${LANG === 'zh' ? '新' : 'NEW'}</span>` : ''}</span><span class="lnt">${(() => {
+              /* every tag under the name sits in one row, so two tags never cover each other */
+              const tg = [];
+              const nm = regLink(l.reg).replace(/<span class="suptag">[^<]*<\/span>/g, t => (tg.push(t), ''));
+              if (l === mv) tg.push('<span class="mvp">MVP</span>');
+              if (l.type) tg.push(`<span class="small">${esc(l.type)}</span>`);
+              return nm + (tg.length ? `<span class="lntags">${tg.join('')}</span>` : '');
+            })()}</span></span><span class="st">${starEmblem(l.stars, l === mv)}</span><span class="s">${fmt(num(l.score))}</span><span class="d">${v?.reg[l.reg] ? delta(v.reg[l.reg].d) : ''}</span></div>`
         )
         .join('')}</div>`;
     });

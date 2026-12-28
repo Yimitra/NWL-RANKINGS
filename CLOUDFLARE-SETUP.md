@@ -132,6 +132,6 @@ The site makes its own `sitemap.xml` (every public page) and `robots.txt`. To te
 
 1. Go to Google Search Console (search.google.com/search-console) and sign in with a Google account.
 2. Add a property for **nwlstats.com**. The "Domain" kind asks you to add a TXT record in Cloudflare (DNS → Records → Add record); Search Console shows the exact text to paste.
-3. When it says verified, open **Sitemaps**, type `sitemap.xml` and press Submit.
+3. When it says verified, open **Sitemaps**, type the full address `https://nwlstats.com/sitemap.xml` (a Domain property needs the whole address) and press Submit.
 
 Google then visits the pages over the following days and weeks. Nothing needs to be done again: new lines, regiments and battles are added to the sitemap by themselves.
