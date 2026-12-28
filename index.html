@@ -11846,7 +11846,7 @@ new MutationObserver(() => {
   </ul>
   <p>Low-rated lines win more than they lose, so they climb quickly. At the top a loss costs about as much as a win, so staying there takes a steady record. Every win earns at least about a third of the usual amount and at most 1.8 times it (about 1.4 times near the top); very large losses are softened (only half of anything past about twice the usual loss counts).</p>
   <p>A line that loses to a stronger opponent loses less: the line it was matched against (or, without a matchup, the enemy army's average) is compared with its own SR, and the bigger the gap, the smaller the loss, down to about half. A T4 line beaten by a T3 line it was expected to lose to drops far less than its army's result alone would say.</p>
-  <p>Lines are usually matched row by row on the scoreboard (row 1 against row 1, and so on), and staff can change who fought whom when they check a battle. A line wins its matchup if it scored more per ranker than the line it faced. Winning and beating your matchup earns more; winning but losing it earns less. Losing but beating your matchup costs less; losing and losing it costs more. This is a small effect, 5% to 12%, bigger when the opposing line has the higher SR, so a mistake in who fought whom barely matters.</p>
+  <p>Lines are usually matched row by row on the scoreboard (row 1 against row 1, and so on), and staff can change who fought whom when they check a battle. A line wins its matchup if it scored more per ranker than the line it faced. The matchup counts a lot. Winning the battle and your matchup earns 30% more; winning the battle but losing your matchup earns only about a third. Losing the battle and your matchup costs 30% more; losing the battle but winning your matchup costs only a tenth, because that line did its job. The full effect needs a clear matchup, 12% or more per ranker; a closer one counts for less (a 6% gap counts half).</p>
   </details>
   <p>Artillery, cavalry, fusilier and corps lines are not considered for rankings and are greyed out. Fusilier lines are still included in their regiment's info, however.</p>
   <p>The 13 highest-rated lines show their ladder position, like #4, instead of a rank title.</p>
@@ -12074,7 +12074,7 @@ new MutationObserver(() => {
   ]);
   const clampSR = (x, a, b) => Math.max(a, Math.min(b, x));
   /* one line's SR change. S: 1 win, 0 loss, .5 draw. E: the chance its army had to win. mg: winning margin (share of tickets).
-   p: own score per ranker against its army (.8–1.2). mf: matchup (±5–12%). cu: underdog cushion on losses (.5–1). */
+   p: own score per ranker against its army (.8–1.2). mf: matchup (×0.10–1.30, applied in evalMatch). cu: underdog cushion on losses (.5–1). */
   function srDelta(cur, S, E, mg, p = 1, mf = 1, cu = 1) {
     /* near the top, upsets and blowouts count about half as much, and a single win can earn at most about 1.4 times the usual */
     const W = WINAT(cur),
@@ -12586,9 +12586,14 @@ new MutationObserver(() => {
   const PERFK = 0.5,
     PERFMIN = 0.8,
     PERFMAX = 1.2;
-  /* beating or losing the line it was matched against moves the result by 5% to 12% (more for an upset) */
-  const MUMIN = 0.05,
-    MUMAX = 0.12;
+  /* the line it was matched against counts a lot: the SR change is multiplied by
+     ×1.30 won battle and won matchup, ×0.35 won battle but lost it,
+     ×1.30 lost battle and lost matchup, ×0.10 lost battle but won it.
+     The full effect needs a 12% gap in score per ranker; a smaller gap gets a share (6% = half). */
+  const MU_GAP = 0.12,
+    MU_AGREE = 0.3,
+    MU_WONLOST = 0.65,
+    MU_LOSTWON = 0.9;
   /* the smallest share of a loss an outmatched line keeps (losing to a much stronger opponent costs about half) */
   const CUSHMIN = 0.5;
   function evalMatch(m, R) {
@@ -12647,10 +12652,9 @@ new MutationObserver(() => {
         const a = num(l.players) ? num(l.score) / num(l.players) : 0,
           b = num(ol.players) ? num(ol.score) / num(ol.players) : 0;
         if (a === b) return;
-        const le = 1 / (1 + 10 ** ((srOf(ol) - R[l.reg].sr) / DIV)),
-          won = a > b,
-          x = MUMIN + (MUMAX - MUMIN) * (won ? 1 - le : le);
-        (mu[l.reg] ??= []).push({ won, x, opp: ol.reg, r: b ? a / b : 9 });
+        const won = a > b,
+          g = Math.min(1, Math.abs(a - b) / Math.max(a, b) / MU_GAP);
+        (mu[l.reg] ??= []).push({ won, g, opp: ol.reg, r: b ? a / b : 9 });
       });
       v.reg = {};
       for (const id in by) {
@@ -12660,11 +12664,23 @@ new MutationObserver(() => {
           mres = null;
         if (mu[id]) {
           const u = mu[id];
-          mf = u.reduce((q, z) => q + (z.won === S >= E ? 1 + z.x : 1 - z.x), 0) / u.length;
+          mf =
+            u.reduce(
+              (q, z) =>
+                q + (z.won === (S === 1) ? 1 + MU_AGREE * z.g : 1 - (S === 1 ? MU_WONLOST : MU_LOSTWON) * z.g),
+              0
+            ) / u.length;
           mres = u.map(z => ({ won: z.won, opp: z.opp }));
         }
         const cu = S === 0 && ue[id] ? ue[id].reduce((q, x) => q + x, 0) / ue[id].length : 1;
-        let d = Math.round(srDelta(cur, S, E, mult, p, mf, cu));
+        /* the matchup goes after the usual minimum, so it can shrink a change below it; the usual maximum still holds */
+        let d = srDelta(cur, S, E, mult, p, 1, cu) * mf;
+        if (S === 1) d = Math.min(d, (1 + 0.8 * UPSETAT(cur)) * WINAT(cur));
+        else if (S === 0) {
+          const cap = 2.2 * LOSSAT(cur);
+          if (-d > cap) d = -(cap + (-d - cap) * 0.5);
+        }
+        d = Math.round(d);
         if (!R[id].placed) d = Math.round(d * PLMULT);
         /* a draw: the army that finished ahead on tickets gets +1, the other army 0 (whoever was favourite) */
         if (m.win === 2) d = v.score > o.score ? 1 : 0;
@@ -14465,8 +14481,8 @@ new MutationObserver(() => {
       '低分战线赢的比输的多，所以上升很快。在顶端，输一场的代价和赢一场差不多，所以要留在那里需要稳定的战绩。每场胜利至少获得平常的约三分之一，最多 1.8 倍（顶端约 1.4 倍）；特别大的失败会被缓和（超过平常两倍左右的部分只计一半）。',
     "A line that loses to a stronger opponent loses less: the line it was matched against (or, without a matchup, the enemy army's average) is compared with its own SR, and the bigger the gap, the smaller the loss, down to about half. A T4 line beaten by a T3 line it was expected to lose to drops far less than its army's result alone would say.":
       '输给更强对手的战线扣分更少：会把与之对位的战线（没有对位时用敌方军队的平均值）与它自己的 SR 比较，差距越大，扣分越少，最低约为一半。一条本就被预期会输给 T3 战线的 T4 战线，被击败时扣的分远少于只看军队结果时的扣分。',
-    'Lines are usually matched row by row on the scoreboard (row 1 against row 1, and so on), and staff can change who fought whom when they check a battle. A line wins its matchup if it scored more per ranker than the line it faced. Winning and beating your matchup earns more; winning but losing it earns less. Losing but beating your matchup costs less; losing and losing it costs more. This is a small effect, 5% to 12%, bigger when the opposing line has the higher SR, so a mistake in who fought whom barely matters.':
-      '战线通常按计分板上的行对位（第 1 行对第 1 行，依此类推），工作人员审核战斗时可以调整谁对谁。人均得分高于对位战线即赢得对位。赢得战斗且赢得对位得分更多；赢得战斗但输掉对位得分更少。输掉战斗但赢得对位扣分更少；输掉战斗且输掉对位扣分更多。这个影响很小，5% 到 12%，对方 SR 更高时更大，所以对位填错几乎没有影响。',
+    'Lines are usually matched row by row on the scoreboard (row 1 against row 1, and so on), and staff can change who fought whom when they check a battle. A line wins its matchup if it scored more per ranker than the line it faced. The matchup counts a lot. Winning the battle and your matchup earns 30% more; winning the battle but losing your matchup earns only about a third. Losing the battle and your matchup costs 30% more; losing the battle but winning your matchup costs only a tenth, because that line did its job. The full effect needs a clear matchup, 12% or more per ranker; a closer one counts for less (a 6% gap counts half).':
+      '战线通常按计分板上的行对位（第 1 行对第 1 行，依此类推），工作人员审核战斗时可以调整谁对谁。人均得分高于对位战线即赢得对位。对位影响很大。赢得战斗且赢得对位，得分多 30%；赢得战斗但输掉对位，只得约三分之一。输掉战斗且输掉对位，扣分多 30%；输掉战斗但赢得对位，只扣十分之一，因为这条战线完成了任务。人均得分差距达到 12% 或以上才算完全效果；差距更小则效果更小（差 6% 算一半）。',
     "Artillery, cavalry, fusilier and corps lines are not considered for rankings and are greyed out. Fusilier lines are still included in their regiment's info, however.":
       '炮兵、骑兵、燧发枪和军团战线不参与排名，并以灰色显示。不过燧发枪战线仍会计入所属团的信息中。',
     'The 13 highest-rated lines show their ladder position, like #4, instead of a rank title.':
