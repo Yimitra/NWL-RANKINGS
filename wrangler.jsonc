@@ -3,6 +3,9 @@
   "name": "nwl-stats",
   "main": "worker.js",
   "compatibility_date": "2026-12-01",
+  // keep the Text variables you add in the dashboard (DISCORD_CHANNEL_ID, DISCORD_SCHEDULE …);
+  // without this, every deploy from GitHub wipes them. Secrets are always kept.
+  "keep_vars": true,
   // the site's files (img/, flags/ …) are served straight from the repo;
   // the home page (for link previews) and anything that isn't a file (/api, /b/…) go to worker.js
   "assets": { "directory": "./", "binding": "ASSETS", "run_worker_first": ["/", "/index.html"] },

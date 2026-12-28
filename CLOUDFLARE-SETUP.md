@@ -109,6 +109,7 @@ The NWL Stats bot reads battle posts in one Discord channel (posted there by the
 1. In Cloudflare (**Workers & Pages → nwl-stats → Settings → Variables and Secrets**), add:
    - `DISCORD_BOT_TOKEN`, type **Secret**: the bot's token from discord.com/developers
    - `DISCORD_CHANNEL_ID`, type **Text**: right-click the channel in Discord → Copy Channel ID (turn on Developer Mode first)
+     (Text variables stay after each deploy because `wrangler.jsonc` has `"keep_vars": true`. Don't remove that line.)
    - Optional: `DISCORD_SCHEDULE`, type **Text**, set to `always` to check every minute on every day. Leave it out to check only over the weekend.
 
 **When it checks:** every minute from **Friday 12:00 UTC to Monday 06:00 UTC** (Friday 7 AM to Monday 1 AM Detroit time, which also covers the whole weekend in Asia and Oceania). On weekdays it does nothing and costs nothing. Posts made during the week are not lost: the first weekend check picks them all up. You can also press **Check now** in Admin at any time.
