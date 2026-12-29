@@ -239,10 +239,10 @@ export async function sitePreview({ request, env }) {
   let html = await page.text();
   /* pages live at /profile/… etc., so the site's own files are always looked up from the top */
   html = html.replace(/<head>/i, '<head>\n<base href="/">');
-  html = html.replace(
-    /<title>[^<]*<\/title>/,
-    `<title>${pg || (sect && ST[sect]) ? esc(m.title) + ' · NWL Stats' : 'NWL Stats'}</title>\n${tags(url.origin, clean, m)}\n<link rel="canonical" href="${esc(clean)}">`
-  );
+  const head =
+    `<title>${pg || (sect && ST[sect]) ? esc(m.title) + ' · NWL Stats' : 'NWL Stats'}</title>\n${tags(url.origin, clean, m)}\n<link rel="canonical" href="${esc(clean)}">`;
+  /* a function replacer, so a $ in an (already escaped) title can't act as a replacement pattern */
+  html = html.replace(/<title>[^<]*<\/title>/, () => head);
   const headers = new Headers(page.headers);
   headers.set('content-type', 'text/html; charset=utf-8');
   headers.set('cache-control', 'public, max-age=60');

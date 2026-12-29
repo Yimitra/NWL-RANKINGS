@@ -11836,7 +11836,7 @@ new MutationObserver(() => {
   <div id="srTyp"></div>
   <div class="ex ex5" id="srEx"></div>
   <details class="howmore"><summary>The details</summary>
-  <p>After every battle, each ranked line on the winning army gains SR and each ranked line on the losing army loses SR. The winner is the army with the most tickets, shown next to the laurel above each army name on the scoreboard. If the two armies finish less than 400 tickets apart, the battle is a draw: each line on the army that finished ahead on tickets gets +1 SR, and the lines on the other army stay the same. How much a line gains or loses depends on:</p>
+  <p>After every battle, each ranked line on the winning army gains SR and each ranked line on the losing army loses SR. The winner is the army with the most tickets, shown next to the laurel above each army name on the scoreboard. If the two armies finish less than 400 tickets apart, the battle is a draw. In a draw the line matchups decide SR: a line that beat the line it faced gains, a line that was beaten loses, on both armies. The army that finished ahead on tickets is favoured, so its lines gain a little more and lose less — winning the tie is still worth more than losing it. The bigger the ticket gap, the more the draw leans toward a real result: the losing side is mitigated less and drops more, a near-even tie stays gentle for both. In a win or a loss, how much a line gains or loses depends on:</p>
   <ul class="howl">
     <li>Its own SR. The higher it is, the less a win earns: climbing gets harder the higher you go. Tiers (T1–T6) are only labels; the amounts slide smoothly with SR, so two lines a few points apart are treated almost the same.</li>
     <li>An army's strength is the average SR of its ranked lines. Beating a stronger army earns more, beating a weaker one earns less; losing to a weaker army (an upset) costs more, and losing to a stronger one costs less. Near the top this swing, and the blowout bonus below, are about half as big.</li>
@@ -12594,6 +12594,13 @@ new MutationObserver(() => {
     MU_AGREE = 0.3,
     MU_WONLOST = 0.65,
     MU_LOSTWON = 0.9;
+  /* a draw: the line matchups are the main driver, and the army ahead on tickets is favoured.
+     DRAW_MU: how big a clear matchup swings a draw (share of a normal result).
+     DRAW_TILT: the army ahead on tickets tilts up, the other down.
+     DRAW_CUSH: and the army ahead on tickets loses less. */
+  const DRAW_MU = 0.55,
+    DRAW_TILT = 0.2,
+    DRAW_CUSH = 0.55;
   /* the smallest share of a loss an outmatched line keeps (losing to a much stronger opponent costs about half) */
   const CUSHMIN = 0.5;
   function evalMatch(m, R) {
@@ -12682,8 +12689,20 @@ new MutationObserver(() => {
         }
         d = Math.round(d);
         if (!R[id].placed) d = Math.round(d * PLMULT);
-        /* a draw: the army that finished ahead on tickets gets +1, the other army 0 (whoever was favourite) */
-        if (m.win === 2) d = v.score > o.score ? 1 : 0;
+        /* a draw: the line matchups decide SR on both armies; the army ahead on tickets is favoured and loses less.
+           the bigger the ticket gap (closer to the draw cutoff), the more the draw leans toward a real result —
+           the behind army is mitigated less and loses more, the ahead army gains a bit more */
+        if (m.win === 2) {
+          const dw = (WINAT(cur) + LOSSAT(cur)) / 2,
+            ahead = v.score > o.score,
+            mgf = Math.min(1, Math.abs(tk[0] - tk[1]) / DRAW_GAP);
+          let ms = 0;
+          if (mu[id]) ms = mu[id].reduce((q, z) => q + (z.won ? z.g : -z.g), 0) / mu[id].length;
+          let dd = DRAW_MU * dw * ms + (ahead ? 1 : -1) * DRAW_TILT * dw * mgf;
+          if (dd < 0 && ahead) dd *= DRAW_CUSH;
+          d = Math.round(dd);
+          if (!R[id].placed) d = Math.round(d * PLMULT);
+        }
         v.reg[id] = { d, perf: p, mu: mres };
       }
       v.ls.forEach(l => {
@@ -13516,12 +13535,12 @@ new MutationObserver(() => {
     c && CORPS_ICONS[c]
       ? `<img class="cicon" src="${CORPS_ICONS[c]}" alt="" title="${esc(c)}" width="18" height="18">`
       : '';
-  const UIC = t => `<span class="uic" title="${t}">?</span>`;
+  const UIC = t => `<span class="uic" title="${esc(t)}">?</span>`;
   const lineIcons = id => {
     const r = byId[id] || {};
     return (
       (flag(r.nat) || UIC('Unknown nation')) +
-      (corpsIcon(r.c) || UIC(r.c ? esc(r.c) + ' (no icon yet)' : 'Unknown corps'))
+      (corpsIcon(r.c) || UIC(r.c ? r.c + ' (no icon yet)' : 'Unknown corps'))
     );
   };
   const natLink = name => {
@@ -14465,8 +14484,8 @@ new MutationObserver(() => {
       'SR 越高，越难往上爬：低分战线赢的比输的多，而在顶端，输一场的代价和赢一场差不多。4,600 左右是实际上的巅峰：超过之后，胜利得分迅速减少（4,700 时约 +7，4,800 时约 +5），而失败仍要扣约 20，所以只有几乎从不输的战线才能留在那里。段位（T1–T6）只是标签：得失数值随 SR 平滑变化。',
     'Average line, close battle. "Beat a stronger army": it had a 35% chance to win. "Upset loss": the line\'s army had a 70% chance to win.':
       '普通表现，势均力敌的战斗。“击败更强的军队”：本方胜率为 35%。“爆冷失败”：本方胜率为 70%。',
-    'After every battle, each ranked line on the winning army gains SR and each ranked line on the losing army loses SR. The winner is the army with the most tickets, shown next to the laurel above each army name on the scoreboard. If the two armies finish less than 400 tickets apart, the battle is a draw: each line on the army that finished ahead on tickets gets +1 SR, and the lines on the other army stay the same. How much a line gains or loses depends on:':
-      '每场战斗后，胜方每条已定级战线获得 SR，败方每条已定级战线失去 SR。票数最多的军队获胜，票数显示在计分板上每个军队名称上方的桂冠旁。如果双方票数相差不到 400，则为平局：票数领先一方的每条战线 +1 SR，另一方的战线不变。一条战线得失多少取决于：',
+    'After every battle, each ranked line on the winning army gains SR and each ranked line on the losing army loses SR. The winner is the army with the most tickets, shown next to the laurel above each army name on the scoreboard. If the two armies finish less than 400 tickets apart, the battle is a draw. In a draw the line matchups decide SR: a line that beat the line it faced gains, a line that was beaten loses, on both armies. The army that finished ahead on tickets is favoured, so its lines gain a little more and lose less — winning the tie is still worth more than losing it. The bigger the ticket gap, the more the draw leans toward a real result: the losing side is mitigated less and drops more, a near-even tie stays gentle for both. In a win or a loss, how much a line gains or loses depends on:':
+      '每场战斗后，胜方每条已定级战线获得 SR，败方每条已定级战线失去 SR。票数最多的军队获胜，票数显示在计分板上每个军队名称上方的桂冠旁。如果双方票数相差不到 400，则为平局。平局时由战线对位决定 SR：击败对位战线的一方得分，被击败的一方失分，两军皆然。票数领先的一方更受青睐，其战线多得一点、少失一点——赢得平局仍比输掉平局更划算。票数差距越大，平局越接近真正的胜负：落后一方得到的缓和越少、失分越多；而接近平手的平局对双方都较温和。在胜负分明的战斗中，一条战线得失多少取决于：',
     'Its own SR. The higher it is, the less a win earns: climbing gets harder the higher you go. Tiers (T1–T6) are only labels; the amounts slide smoothly with SR, so two lines a few points apart are treated almost the same.':
       '它自己的 SR。SR 越高，胜利得分越少：越往上爬越难。段位（T1–T6）只是标签；得失数值随 SR 平滑变化，所以相差几分的两条战线几乎被同等对待。',
     "An army's strength is the average SR of its ranked lines. Beating a stronger army earns more, beating a weaker one earns less; losing to a weaker army (an upset) costs more, and losing to a stronger one costs less. Near the top this swing, and the blowout bonus below, are about half as big.":
